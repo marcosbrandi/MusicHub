@@ -2,7 +2,7 @@
 
 **Canonical repository:** https://github.com/marcosbrandi/MusicHub  
 **Default/canonical branch:** `master`  
-**Status:** Public repository; MIT-licensed; initial solution scaffold committed; local build/run validation pending  
+**Status:** Public repository; MIT-licensed; scaffold committed; GitHub Actions restore/build/test passed; local Docker/Aspire validation pending  
 **Last reconciled:** 2026-12-17
 
 ## 1. Repository state
@@ -17,9 +17,9 @@
 - MIT was approved and added as `LICENSE` in commit `0184bc863fa04d1bc4da759cbc7554c83ebffc84`; README license reference updated in `7ff72e1383c74b57da7c0e68445def7066fa24cb`.
 - Foundation publication notes updated in `391dcd5f263adebd99974950372ca13c95513fd2`.
 - Pre-publication review of the initial tracked files/history found no obvious credentials or private runtime configuration. Existing commit author metadata includes an email address and is public.
-- Initial scaffold commits: 4e2a973 (solution baseline), 7b5ab85 (core/API projects), 43e687b (Blazor shell), f4bbb34 (AppHost/test projects), da94b7e (markers/error page), c5a1764 (smoke tests/development guide), f9f95ef (marker syntax correction), 8b4522f (Aspire .NET project integration), 29739ea (CI workflow), ad4a176 (README status), f2b6df8 (memory reconciliation), ba2eb54 (CI reconciliation), 5f83444 (Blazor layout correction).
+- Initial scaffold commits: 4e2a973 (solution baseline), 7b5ab85 (core/API projects), 43e687b (Blazor shell), f4bbb34 (AppHost/test projects), da94b7e (markers/error page), c5a1764 (smoke tests/development guide), f9f95ef (marker syntax correction), 8b4522f (Aspire .NET project integration), 29739ea (CI workflow), ad4a176 (README status), f2b6df8 (memory reconciliation), ba2eb54 (CI reconciliation), 5f83444 (Blazor layout correction), a9d42f9 (memory reconciliation), d1ae73d (CI diagnosis reconciliation).
 
-The latest branch head before this memory update is a9d42f9e4ddfd2e32b3754bc7ae18fa20638fed2. The first CI runs (29739ea, ad4a176, f2b6df8 and ba2eb54) failed during Build because MainLayout lacked the LayoutComponentBase inheritance; the issue was corrected in 5f83444. CI runs for 5f83444 and a9d42f9 were still in progress at the last check. Restore succeeded on the corrected run; Build and Test have not yet completed. The scaffold has not been built or run locally and is not yet validated or production-ready.
+The latest verified branch head before this documentation update is d1ae73d08a3319df864f863b00fa73137b258758. Initial CI runs failed during Build because MainLayout lacked LayoutComponentBase inheritance; this was corrected in commit 5f83444. GitHub Actions run #7 for d1ae73d completed successfully on 2026-12-17: Restore, Build and Test all passed. This validates the repository on GitHub-hosted Ubuntu/.NET 11 CI. No local build, Docker run or Aspire topology validation has been performed; the scaffold is not yet production-ready.
 
 ## 2. Product and architecture authority
 
@@ -89,7 +89,7 @@ The initial architecture is a modular monolith. No project per provider, no sepa
 | Provider configuration schema | Open design |
 | Initial provider selection | Requires official API/terms validation |
 | Auth-Gateway integration contract | Requires cross-project verification |
-| CI build/test workflow | Committed; GitHub Actions runs in progress, no result yet |
+| CI build/test workflow | Passed on GitHub Actions run #7 (Restore, Build, Test) for d1ae73d |
 | Docker/Aspire scaffold | Scaffolded; local validation pending |
 
 ## 7. Remaining design and validation gates
@@ -109,13 +109,20 @@ Do not silently decide:
 
 ## 8. Next steps
 
-1. Observe the current GitHub Actions runs and resolve any restore/build/test failures.
-2. Run local restore/build/test and resolve any additional compile or package issues.
-3. Validate the Aspire topology with Docker and inspect API and Web endpoints.
-4. Inspect current Auth-Gateway contracts before defining authentication integration.
-5. Design Discovery contracts and provider configuration as separate decisions before implementing live providers.
+1. Review the proposed Discovery API contract in [discovery-api-proposal.md](docs/architecture/discovery-api-proposal.md); it is not yet approved.
+2. Inspect current Auth-Gateway contracts before defining consumer authentication integration.
+3. Finalize Discovery DTOs, pagination and capability semantics before implementing endpoints.
+4. Validate official provider APIs and terms before selecting live integrations.
+5. Run local restore/build/test, then validate Docker + Aspire topology and API/Web endpoints.
 
-## 9. Public-release status
+## 9. Current Discovery API design
+
+- `docs/architecture/discovery-api-proposal.md` is a working proposal only, not an accepted ADR or stable public contract.
+- It proposes versioned artist/title/track search routes, an effective-provider endpoint, normalized provider-grouped results, provider-specific opaque continuation tokens and partial-failure reporting.
+- No provider has been selected and no live adapter is implemented.
+- Discovery candidates remain unconfirmed; consumer applications own approval and persistence of catalog associations.
+
+## 10. Public-release status
 
 - Public visibility was applied by the owner and verified through GitHub repository metadata on 2026-12-17.
 - MIT license is committed as `LICENSE`.
@@ -123,7 +130,7 @@ Do not silently decide:
 - Re-run the content/history review if additional files are added before publication.
 - Repository metadata currently reports `visibility: public` and `default_branch: master`.
 
-## 10. Update protocol
+## 11. Update protocol
 
 For every substantive change:
 - Update this file on the branch where the work occurs.
