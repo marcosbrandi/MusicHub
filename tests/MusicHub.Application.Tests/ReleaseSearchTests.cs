@@ -1,3 +1,4 @@
+using Xunit;
 using MusicHub.Application.Discovery;
 using MusicHub.Contracts.Discovery;
 
