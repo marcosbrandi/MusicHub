@@ -175,3 +175,11 @@ or MusicHub runtime capability was implemented by this decision.
 - Key open decisions remain: route/entity naming for Title vs Release vs Album; final field set and nullability; status/error taxonomy; limits/token lifetime; behavior when no provider is enabled; Auth-Gateway consumer authentication contract; and provider API/terms validation.
 - Current master scaffold remains marker-only for discovery; no live provider adapter or discovery endpoint was added.
 - Master CI run #16 passed for commit `9b635d48691d01b3f58b5f672857c3e20d457d93`. This is not validation of this design branch.
+
+
+## Discovery API naming decision — 2026-12-17
+
+- The project owner approved `Release` as the public MusicHub concept for provider catalog objects such as albums, EPs and singles.
+- Use `releases` in plural route/collection names; the search route is `POST /api/v1/discovery/releases/search`.
+- This is independent of RockPedia's `Title` domain model; do not import or rename RockPedia terminology into MusicHub.
+- Recorded in the Discovery API proposal on `design/discovery-api-contract-review` / PR #3. This approval is limited to public entity/route naming; remaining DTO fields, status/error taxonomy, pagination limits, authentication contract and provider validation remain under review. No Discovery endpoint or DTO implementation is authorized by this naming decision alone.
