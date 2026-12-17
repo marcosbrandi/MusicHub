@@ -12,9 +12,9 @@
 - Branches observed: `master` and `main`.
 - `master` contains the initial documentation foundation; `main` remains at the original initialization commit.
 - `main` head: `2a3d3996c1c1b9dc8e78b6c48c992cac46c0fb88`.
-- `master` head immediately before this memory reconciliation: `7b6764dd6117fada2b5365d0a0156b8619193d23`.
+- `master` head immediately before this memory reconciliation: `3ca1fe01191f3463f369bbb83946e2c74fcd7848`.
 - The initial README was created in commit `2a3d3996c1c1b9dc8e78b6c48c992cac46c0fb88`.
-- The repository foundation added `AGENTS.md`, `PROJECT_MEMORY.md`, `docs/architecture/foundation.md` and an expanded `README.md`.
+- The repository foundation added `AGENTS.md`, `PROJECT_MEMORY.md`, `docs/architecture/foundation.md`, `docs/architecture/solution-structure-proposal.md` and an expanded `README.md`.
 - No solution, projects, tests, provider adapters or runtime workflows are implemented yet.
 
 The branch map and commit SHAs must be refreshed after every repository write. Do not treat this snapshot as current after subsequent commits.
@@ -44,7 +44,7 @@ The consolidated baseline is [Foundation](docs/architecture/foundation.md). Conf
 - OpenAPI
 - No JavaScript unless a genuine Blazor/.NET limitation requires an explicitly justified exception
 
-The precise solution/project layout must be aligned with RockPedia's current conventions before scaffolding. The current RockPedia repository uses a `.slnx` solution, `src/` and `tests/`, and documentation grouped under `docs/architecture`, `docs/decisions` and `docs/development`. This is a reference, not a requirement to copy RockPedia-specific projects.
+The precise solution/project layout remains a proposal in [Solution structure proposal](docs/architecture/solution-structure-proposal.md). It was informed by the current RockPedia repository, which uses a `.slnx` solution, `src/` and `tests/`, and documentation grouped under `docs/architecture`, `docs/decisions` and `docs/development`. RockPedia also uses root-level `Directory.Build.props`, a pinned SDK, Aspire tool manifest, Dockerfile-backed API/Web workloads and PostgreSQL in its AppHost. These are reference conventions, not a requirement to copy RockPedia-specific projects or runtime behavior.
 
 ## 4. Cross-project dependencies
 
@@ -59,6 +59,7 @@ The precise solution/project layout must be aligned with RockPedia's current con
 | Repository created | Complete |
 | `master` set as default branch | Verified |
 | Foundation document | Added at `docs/architecture/foundation.md`; duplicate decision numbering corrected |
+| Solution structure | Documented as proposal; awaiting owner approval |
 | README | Expanded with scope, architecture baseline and documentation links |
 | Repository instructions | Initial `AGENTS.md` added |
 | Persistent project memory | Initialized and reconciled |
@@ -75,7 +76,7 @@ The precise solution/project layout must be aligned with RockPedia's current con
 
 Use section 15 of [Foundation](docs/architecture/foundation.md) as the authoritative open-decision list. In particular, do not silently decide:
 
-- Exact solution/project layout and API hosting shape.
+- Whether to approve or revise the proposed solution/project layout and API hosting shape.
 - Discovery API routes, contracts, pagination and versioning.
 - Provider capability taxonomy and configuration schema.
 - Initial provider set and the supported capabilities of each provider.
@@ -88,10 +89,10 @@ Use section 15 of [Foundation](docs/architecture/foundation.md) as the authorita
 
 ## 7. Next steps
 
-1. Verify the documentation baseline and branch state on `master`.
-2. Compare RockPedia's current solution, project boundaries, Aspire and Docker conventions with MusicHub's needs; document only reusable conventions.
-3. Resolve the minimum architecture decisions needed for the initial solution scaffold.
-4. Define provider API feasibility and Auth-Gateway integration boundaries before implementing real provider access.
+1. Review and approve/revise the solution structure proposal.
+2. Resolve the minimum API, provider-execution and persistence boundaries needed for the initial scaffold.
+3. Verify Auth-Gateway integration contracts and provider API feasibility before implementing real provider access.
+4. Record accepted structure in an ADR and update Foundation.
 5. Create the solution scaffold and CI validation only after the project boundaries are agreed.
 
 ## 8. Update protocol
