@@ -19,7 +19,7 @@
 - Pre-publication review of the initial tracked files/history found no obvious credentials or private runtime configuration. Existing commit author metadata includes an email address and is public.
 - Initial scaffold commits: 4e2a973 (solution baseline), 7b5ab85 (core/API projects), 43e687b (Blazor shell), f4bbb34 (AppHost/test projects), da94b7e (markers/error page), c5a1764 (smoke tests/development guide), f9f95ef (marker syntax correction), 8b4522f (Aspire .NET project integration), 29739ea (CI workflow), ad4a176 (README status), f2b6df8 (memory reconciliation), ba2eb54 (CI reconciliation), 5f83444 (Blazor layout correction).
 
-The latest branch head before this memory update is 5f83444e599ac94f1b446b032d40b8384dd51820. The scaffold has not been built or run locally. GitHub Actions CI runs were observed for commits 29739ea, ad4a176 and f2b6df8; all were still in progress at the last check. Do not report the scaffold as tested or production-ready. Refresh branch head after future writes.
+The latest branch head before this memory update is a9d42f9e4ddfd2e32b3754bc7ae18fa20638fed2. The first CI runs (29739ea, ad4a176, f2b6df8 and ba2eb54) failed during Build because MainLayout lacked the LayoutComponentBase inheritance; the issue was corrected in 5f83444. CI runs for 5f83444 and a9d42f9 were still in progress at the last check. Restore succeeded on the corrected run; Build and Test have not yet completed. The scaffold has not been built or run locally and is not yet validated or production-ready.
 
 ## 2. Product and architecture authority
 
