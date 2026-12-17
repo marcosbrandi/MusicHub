@@ -201,3 +201,22 @@ or MusicHub runtime capability was implemented by this decision.
 - The default provider access policy deliberately returns no eligible providers until a reviewed provider grant/configuration source is wired. No real provider adapter, credentials, Auth-Gateway code, or AI-Gateway dependency is introduced.
 - Artist and Track contracts exist, but their use cases/endpoints are not yet implemented.
 - GitHub Actions CI run #33 for branch head a79d81fdde19b87eda900c543cb5026a3b2fff55 completed Restore, Build and Test successfully (the workflow was still completing its final checkout cleanup at the last status read). The tested code/test commit 433a6eba454cb73279ab22b72835bbb4344eec0d also passed Restore, Build and Test in run #32. No local build, Docker or Aspire validation has been performed.
+
+
+## Provider Registry foundation — 2026-12-17
+
+This section supersedes earlier status statements above that described the Discovery API as unapproved/unimplemented and provider configuration as wholly open. Earlier sections are retained as historical decision chronology.
+
+- New branch: `design/provider-registry-foundation`, based on PR #3 head commit `2b995c83a4f70cde83a307c0ee72d92f37a0884a`. PR #3 remains open/Draft and unchanged by this branch.
+- The Provider Registry foundation is being developed in Draft PR #4; master remains unchanged.
+- Added `docs/architecture/provider-registry.md` as the initial registry and grant model.
+- Added Contracts `ProviderSummary` and `ProviderCatalogResponse`.
+- Added Application `IProviderRegistry` and capability constants: `artists.search`, `releases.search`, `tracks.search`.
+- Added configuration-backed Infrastructure registry using `IOptionsMonitor`. It intersects global provider enablement, declared capabilities and explicit application grants; grants can be scoped to individual capabilities.
+- Added startup configuration validation for duplicate/malformed provider keys, unsupported or duplicate capabilities, non-HTTPS websites, duplicate consumer grants, unknown provider references and capabilities not declared by a provider.
+- Added authenticated `GET /api/v1/providers`, returning only providers and capabilities granted to the authenticated consumer. The Release search use case now requests the `releases.search` capability from the same grant source.
+- Default `src/MusicHub.Api/appsettings.json` contains empty provider and grant arrays. No real provider is enabled or granted.
+- The consumer authentication scheme remains closed by default pending a reviewed Auth-Gateway contract. No Auth-Gateway or AI-Gateway code was changed.
+- This is a configuration-managed registry foundation, not yet an admin CRUD UI or PostgreSQL-backed management subsystem. Persistent administrative management, audit history and UI require a separately reviewed persistence and authorization design.
+- The configuration contains provider metadata/capabilities/grants only; no secrets, provider tokens, arbitrary endpoint mappings or external credentials.
+- Tests added for grant filtering, capability scoping, consumer isolation and invalid configuration. GitHub Actions CI for the PR #4 head has not yet been reconciled. Do not claim CI/local/Docker/Aspire validation until verified.
