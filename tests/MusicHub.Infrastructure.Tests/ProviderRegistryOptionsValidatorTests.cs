@@ -1,3 +1,4 @@
+using MusicHub.Application.Providers;
 using MusicHub.Infrastructure.Providers;
 using Xunit;
 
@@ -16,8 +17,8 @@ public sealed class ProviderRegistryOptionsValidatorTests
         {
             Providers =
             [
-                new() { Key = "catalog", DisplayName = "Catalog", Capabilities = ["releases.search"] },
-                new() { Key = "CATALOG", DisplayName = "Catalog Duplicate", Capabilities = ["releases.search"] }
+                new() { Key = "catalog", DisplayName = "Catalog", Capabilities = [ProviderCapabilities.ReleaseSearch] },
+                new() { Key = "CATALOG", DisplayName = "Catalog Duplicate", Capabilities = [ProviderCapabilities.ReleaseSearch] }
             ]
         };
 
@@ -29,18 +30,48 @@ public sealed class ProviderRegistryOptionsValidatorTests
     {
         var options = new ProviderRegistryOptions
         {
-            ApplicationGrants = [new() { ConsumerId = "app-one", ProviderKeys = ["missing"] }]
+            ApplicationGrants =
+            [
+                new()
+                {
+                    ConsumerId = "app-one",
+                    Providers = [new() { ProviderKey = "missing", Capabilities = [ProviderCapabilities.ReleaseSearch] }]
+                }
+            ]
         };
 
         Assert.False(ProviderRegistryOptionsValidator.IsValid(options));
     }
 
     [Fact]
-    public void RejectsUnknownCapabilities()
+    public void RejectsCapabilitiesNotDeclaredByProvider()
     {
         var options = new ProviderRegistryOptions
         {
-            Providers = [new() { Key = "catalog", DisplayName = "Catalog", Capabilities = ["tracks.play"] }]
+            Providers = [new() { Key = "catalog", DisplayName = "Catalog", Capabilities = [ProviderCapabilities.ReleaseSearch] }],
+            ApplicationGrants =
+            [
+                new()
+                {
+                    ConsumerId = "app-one",
+                    Providers = [new() { ProviderKey = "catalog", Capabilities = [ProviderCapabilities.TrackSearch] }]
+                }
+            ]
+        };
+
+        Assert.False(ProviderRegistryOptionsValidator.IsValid(options));
+    }
+
+    [Fact]
+    public void RejectsNonHttpsWebsites()
+    {
+        var options = new ProviderRegistryOptions
+        {
+            Providers =
+            [
+                new() { Key = "catalog", DisplayName = "Catalog", Website = "http://catalog.example",
+                    Capabilities = [ProviderCapabilities.ReleaseSearch] }
+            ]
         };
 
         Assert.False(ProviderRegistryOptionsValidator.IsValid(options));
