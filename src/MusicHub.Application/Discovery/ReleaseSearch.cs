@@ -1,0 +1,147 @@
+using MusicHub.Contracts.Discovery;
+
+namespace MusicHub.Application.Discovery;
+
+public sealed record ReleaseProviderSearchRequest(
+    string? Query,
+    int PageSize,
+    ReleaseSearchContext? Context,
+    string? ContinuationToken);
+
+public interface IReleaseSearchProvider
+{
+    ProviderReference Provider { get; }
+    Task<ProviderSearchResult<ReleaseSearchResult>> SearchAsync(
+        ReleaseProviderSearchRequest request, CancellationToken cancellationToken);
+}
+
+public interface IConsumerProviderAccess
+{
+    Task<IReadOnlySet<string>> GetEnabledProviderKeysAsync(
+        string consumerId, CancellationToken cancellationToken);
+}
+
+public interface IContinuationTokenProtector
+{
+    string Protect(string consumerId, string operation, string searchFingerprint,
+        string providerKey, string providerToken, DateTimeOffset expiresAt);
+    bool TryUnprotect(string token, string consumerId, string operation,
+        string searchFingerprint, string providerKey, out string providerToken);
+}
+
+public sealed class ProviderNotAvailableException : Exception;
+
+public sealed class InvalidDiscoveryRequestException(string code, string message) : Exception(message)
+{
+    public string Code { get; } = code;
+}
+
+public sealed class SearchReleasesHandler(
+    IEnumerable<IReleaseSearchProvider> providers,
+    IConsumerProviderAccess access,
+    IContinuationTokenProtector tokenProtector)
+{
+    public const int DefaultPageSize = 20;
+    public const int MaximumPageSize = 50;
+    private static readonly TimeSpan TokenLifetime = TimeSpan.FromMinutes(15);
+
+    public async Task<DiscoverySearchResponse<ReleaseSearchResult>> HandleAsync(
+        ReleaseSearchRequest request, string consumerId, string correlationId,
+        CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrWhiteSpace(consumerId))
+            throw new InvalidDiscoveryRequestException("consumer_identity_missing", "Consumer identity is required.");
+
+        var query = string.IsNullOrWhiteSpace(request.Query) ? null : request.Query.Trim();
+        var context = request.Context;
+        if (query is null && context is null)
+            throw new InvalidDiscoveryRequestException("search_criteria_required", "A query or release context is required.");
+        if (context?.ReleaseYear is < 1000 or > 9999)
+            throw new InvalidDiscoveryRequestException("invalid_release_year", "Release year must be between 1000 and 9999.");
+        if (context?.CountryCode is { Length: > 0 } country && (country.Length != 2 || country.Any(c => !char.IsAsciiLetter(c))))
+            throw new InvalidDiscoveryRequestException("invalid_country_code", "Country code must contain two ASCII letters.");
+
+        var pageSize = request.PageSize ?? DefaultPageSize;
+        if (pageSize is < 1 or > MaximumPageSize)
+            throw new InvalidDiscoveryRequestException("invalid_page_size", $"Page size must be between 1 and {MaximumPageSize}.");
+
+        var allProviders = providers.ToDictionary(p => p.Provider.Key, StringComparer.OrdinalIgnoreCase);
+        var enabledKeys = await access.GetEnabledProviderKeysAsync(consumerId, cancellationToken);
+        var effectiveKeys = enabledKeys.Where(allProviders.ContainsKey).Order(StringComparer.OrdinalIgnoreCase).ToArray();
+
+        if (request.Providers is { Count: > 0 })
+        {
+            var requested = request.Providers.Select(p => p.Trim()).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+            if (requested.Any(p => !enabledKeys.Contains(p) || !allProviders.ContainsKey(p)))
+                throw new ProviderNotAvailableException();
+            effectiveKeys = requested.Order(StringComparer.OrdinalIgnoreCase).ToArray();
+        }
+
+        var fingerprint = CreateFingerprint(query, context, pageSize, effectiveKeys);
+        if (request.ContinuationTokens is not null)
+        {
+            foreach (var pair in request.ContinuationTokens)
+            {
+                if (!effectiveKeys.Contains(pair.Key, StringComparer.OrdinalIgnoreCase) ||
+                    !tokenProtector.TryUnprotect(pair.Value, consumerId, "releases.search", fingerprint, pair.Key, out _))
+                    throw new InvalidDiscoveryRequestException("invalid_continuation_token", "Continuation token is invalid or expired.");
+            }
+        }
+
+        var results = new List<ProviderSearchResult<ReleaseSearchResult>>();
+        foreach (var key in effectiveKeys)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            var provider = allProviders[key];
+            request.ContinuationTokens?.TryGetValue(key, out var protectedToken);
+            string? providerToken = null;
+            if (protectedToken is not null &&
+                !tokenProtector.TryUnprotect(protectedToken, consumerId, "releases.search", fingerprint, key, out providerToken))
+                throw new InvalidDiscoveryRequestException("invalid_continuation_token", "Continuation token is invalid or expired.");
+
+            ProviderSearchResult<ReleaseSearchResult> result;
+            try
+            {
+                result = await provider.SearchAsync(
+                    new ReleaseProviderSearchRequest(query, pageSize, context, providerToken), cancellationToken);
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) { throw; }
+            catch (TimeoutException)
+            {
+                result = new(provider.Provider, [], ProviderSearchStatus.TemporarilyUnavailable,
+                    Error: new("provider_timeout", "The provider did not respond in time."));
+            }
+            catch (HttpRequestException)
+            {
+                result = new(provider.Provider, [], ProviderSearchStatus.TemporarilyUnavailable,
+                    Error: new("provider_unavailable", "The provider is temporarily unavailable."));
+            }
+            catch
+            {
+                result = new(provider.Provider, [], ProviderSearchStatus.Failed,
+                    Error: new("provider_error", "The provider could not complete the search."));
+            }
+
+            var continuation = result.ContinuationToken is null ? null :
+                tokenProtector.Protect(consumerId, "releases.search", fingerprint, key,
+                    result.ContinuationToken, DateTimeOffset.UtcNow.Add(TokenLifetime));
+            results.Add(result with { ContinuationToken = continuation });
+        }
+
+        return new(results, correlationId);
+    }
+
+    private static string CreateFingerprint(string? query, ReleaseSearchContext? context,
+        int pageSize, IReadOnlyList<string> providers)
+    {
+        var canonical = System.Text.Json.JsonSerializer.Serialize(new
+        {
+            Query = query?.ToUpperInvariant(),
+            Context = context,
+            PageSize = pageSize,
+            Providers = providers.Order(StringComparer.OrdinalIgnoreCase).ToArray()
+        });
+        return Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
+            System.Text.Encoding.UTF8.GetBytes(canonical)));
+    }
+}
