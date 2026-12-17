@@ -220,3 +220,17 @@ This section supersedes earlier status statements above that described the Disco
 - This is a configuration-managed registry foundation, not yet an admin CRUD UI or PostgreSQL-backed management subsystem. Persistent administrative management, audit history and UI require a separately reviewed persistence and authorization design.
 - The configuration contains provider metadata/capabilities/grants only; no secrets, provider tokens, arbitrary endpoint mappings or external credentials.
 - Tests added for grant filtering, capability scoping, consumer isolation and invalid configuration. GitHub Actions CI for the PR #4 head has not yet been reconciled. Do not claim CI/local/Docker/Aspire validation until verified.
+
+
+## Provider Registry persistence and administration proposal — 2026-12-17
+
+- New branch: design/provider-registry-persistence-admin, based on PR #4 head 4d01b07036b053d066b0d062a71f1c4dc9310bab. This work is a documentation-only design proposal in Draft PR #5; PRs #3 and #4 remain open and unchanged, and master remains unchanged.
+- Added docs/architecture/provider-registry-persistence-admin.md. It proposes a PostgreSQL logical model with ProviderDefinition, ProviderCapability, ApplicationProviderGrant, ApplicationProviderGrantCapability and append-only ProviderRegistryAuditEntry records.
+- The proposal requires provider keys to be immutable, capability keys to come from the application/runtime-supported vocabulary, grants to be capability-scoped, and effective access to intersect provider enablement, declarations, application grants and runtime adapter availability.
+- Administrative changes and sanitized audit entries must commit atomically. Audit data must exclude credentials, tokens, authorization headers and raw provider payloads. Use optimistic concurrency; prefer disable/revoke over destructive deletion.
+- Administrative authorization must rely on a trusted validated principal or reviewed server-side authorization decision. Caller-supplied ConsumerId/IsAdmin/role/permission is never authoritative. No production admin write endpoint may be exposed while consumer/admin authentication remains closed or the Auth-Gateway contract is unreviewed.
+- Provider secrets and user-delegated OAuth tokens remain outside the registry tables. No Auth-Gateway code or contract was changed; no AI-Gateway dependency was introduced.
+- Candidate admin routes are explicitly proposals, not approved API contracts. The MudBlazor admin UI is also future work and is not a security boundary; all API operations must enforce authorization independently.
+- The design identifies an explicit configuration-to-PostgreSQL source transition as a prerequisite; configuration and database grants must not be silently merged.
+- CI run #35 (GitHub Actions run ID 50140802955) for PR #4 head 4d01b07036b053d066b0d062a71f1c4dc9310bab completed successfully: Restore, Build and Test passed. This does not validate the new documentation-only PR #5. No local build, Docker or Aspire run is claimed.
+- Next gate: owner review of the persistence model, authorization boundary, capability governance, migration/seed strategy and configuration transition. Do not implement database CRUD/admin UI until those decisions and the trusted authorization contract are resolved.
