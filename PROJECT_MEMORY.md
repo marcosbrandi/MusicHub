@@ -165,3 +165,13 @@ or MusicHub runtime capability was implemented by this decision.
 - The future Application port and Infrastructure adapter are deliberately not implemented yet: credential custody, broker-versus-token delivery, consumer grants and user-delegated flows must be agreed before defining concrete interfaces or DTOs.
 - Application-level credentials and user-delegated provider connections are distinct. Auth-Gateway is expected to own secure credential custody/authorization; MusicHub executes music API calls, normalizes responses and provides Discovery.
 - No Auth-Gateway code, phase or PR was changed as part of this MusicHub work.
+
+
+## Discovery API contract review — 2026-12-17
+
+- Began a focused review branch `design/discovery-api-contract-review` from master commit `9b635d48691d01b3f58b5f672857c3e20d457d93`.
+- Expanded `docs/architecture/discovery-api-proposal.md` with candidate normalized fields for Artist/Title-or-Release/Track results, provider outcome semantics, pagination/validation recommendations, HTTP-versus-provider error handling and the consumer-authentication boundary.
+- These additions are recommendations for owner review only. They do not approve the public API contract or authorize endpoint/DTO implementation.
+- Key open decisions remain: route/entity naming for Title vs Release vs Album; final field set and nullability; status/error taxonomy; limits/token lifetime; behavior when no provider is enabled; Auth-Gateway consumer authentication contract; and provider API/terms validation.
+- Current master scaffold remains marker-only for discovery; no live provider adapter or discovery endpoint was added.
+- Master CI run #16 passed for commit `9b635d48691d01b3f58b5f672857c3e20d457d93`. This is not validation of this design branch.
