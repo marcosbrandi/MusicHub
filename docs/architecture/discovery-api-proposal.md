@@ -20,7 +20,7 @@ It should:
 
 It should not:
 - create or confirm associations with a consumer's catalog records;
-- import or modify Artist, Release, Track or track records;
+- import or modify consumer catalog records such as artists, releases or tracks;
 - play, proxy or host audio;
 - require user-delegated OAuth merely to search a public catalog;
 - make AI or AI-Gateway a dependency.
@@ -38,7 +38,7 @@ Use a versioned REST boundary and POST for search operations because structured 
 | POST | `/api/v1/discovery/tracks/search` | Search individual provider tracks/recordings |
 | GET | `/api/v1/providers` | Return providers and capabilities effective for the authenticated consumer application |
 
-The three search routes are proposed as the initial MVP. Provider detail retrieval (artist/title/track by provider key and external ID) should be a later slice unless a concrete first consumer workflow demonstrates it is required immediately.
+The three search routes are proposed as the initial MVP. Provider detail retrieval (artist/release/track by provider key and external ID) should be a later slice unless a concrete first consumer workflow demonstrates it is required immediately.
 
 The route and public entity name are `releases`, covering albums, EPs, singles and other provider release/catalog objects.
 
@@ -220,7 +220,7 @@ The following fields are a concrete starting point for contract review, not an a
 | `url` | URI? | Public provider page |
 | `images` | ArtworkImage[] | Artwork URLs and dimensions |
 
-The name of this entity and route remains open: `releases`, `releases` or `albums`. The public contract must describe the provider's catalog object, not import RockPedia's Title/Release domain model.
+The approved public entity and route name is `Release` / `releases`, covering albums, EPs, singles and other provider release/catalog objects. The public contract describes the provider's catalog object and does not import RockPedia's `Title` domain model.
 
 ### Track result
 
