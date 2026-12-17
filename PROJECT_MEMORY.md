@@ -2,18 +2,18 @@
 
 **Canonical repository:** https://github.com/marcosbrandi/MusicHub  
 **Default/canonical branch:** `master`  
-**Status:** Architecture accepted; MIT-licensed; public visibility approved but not yet applied; scaffold not yet created  
+**Status:** Public repository; MIT-licensed; architecture accepted; scaffold not yet created  
 **Last reconciled:** 2026-12-17
 
 ## 1. Repository state
 
-- Repository: GitHub repository `marcosbrandi/MusicHub`; currently private. The project owner approved changing it to public after release preparation.
+- Repository: GitHub repository `marcosbrandi/MusicHub`; public visibility verified through GitHub repository metadata on 2026-12-17.
 - Default branch: `master` (verified through GitHub repository metadata).
 - Branches observed during initial setup: `master` and `main`; `master` is canonical. Do not delete `main` without explicit authorization.
 - Initial README commit: `2a3d3996c1c1b9dc8e78b6c48c992cac46c0fb88`.
 - Initial documentation foundation was added to `master` in subsequent commits.
 - Architecture decision ADR-0001 was added on 2026-12-17.
-- Public visibility was approved on 2026-12-17; repository remains private until the owner applies the visibility setting in GitHub.
+- Public visibility was applied by the owner and verified on 2026-12-17. The repository is now public.
 - MIT was approved and added as `LICENSE` in commit `0184bc863fa04d1bc4da759cbc7554c83ebffc84`; README license reference updated in `7ff72e1383c74b57da7c0e68445def7066fa24cb`.
 - Foundation publication notes updated in `391dcd5f263adebd99974950372ca13c95513fd2`.
 - Pre-publication review of tracked files and available commit history found documentation only and no obvious credentials or private runtime configuration. Existing commit author metadata includes an email address and will be visible if published.
@@ -116,13 +116,13 @@ Do not silently decide:
 5. Add CI build/test validation for pull requests and `master`.
 6. Design Discovery contracts and provider configuration as separate decisions before implementing live providers.
 
-## 9. Public-release preparation
+## 9. Public-release status
 
-- Public visibility is approved but has not been applied; the repository is currently private.
+- Public visibility was applied by the owner and verified through GitHub repository metadata on 2026-12-17.
 - MIT license is committed as `LICENSE`.
 - Existing commit author metadata includes an email address; publication exposes it. Do not rewrite history without explicit authorization.
 - Re-run the content/history review if additional files are added before publication.
-- The available GitHub integration supports repository metadata reads but does not expose a repository-visibility update operation. The owner must change visibility in GitHub repository settings.
+- Repository metadata currently reports `visibility: public` and `default_branch: master`.
 
 ## 10. Update protocol
 
