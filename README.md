@@ -19,7 +19,6 @@ RockPedia remains the system of record for its own catalog and confirmed associa
 ## Architecture baseline
 
 - .NET 11 / C# 15
-- C#
 - Clean Architecture + Vertical Slices
 - Blazor and MudBlazor
 - PostgreSQL
@@ -32,12 +31,17 @@ The canonical integration branch is `master`.
 ## Project documentation
 
 - [Foundation and current decisions](docs/architecture/foundation.md) — project scope, boundaries, provider integration, configuration, security requirements and open decisions.
-- [Solution structure proposal](docs/architecture/solution-structure-proposal.md) — proposed project boundaries and repository layout; awaiting owner approval.
+- [Accepted solution structure](docs/architecture/solution-structure-proposal.md) — project boundaries and repository layout, accepted by ADR-0001.
+- [Architecture decision ADR-0001](docs/decisions/ADR-0001-initial-solution-architecture.md) — modular-monolith architecture and project dependency rules.
 - [Project memory](PROJECT_MEMORY.md) — repository state, verified work, decisions, branch status and next steps.
 - [Agent and contributor instructions](AGENTS.md) — repository workflow and engineering constraints.
 
 ## Current status
 
-Repository foundation and documentation are being established. The solution structure is documented as a proposal and has not yet been approved or scaffolded. API contracts, provider capabilities, the initial provider set and Auth-Gateway integration remain subject to the design/validation gates recorded in the foundation document.
+The foundation and initial solution architecture are documented and accepted. The repository has not yet been scaffolded: no application projects, provider integrations, API runtime or CI workflows are implemented.
 
-No provider integration or production runtime should be considered implemented until it is present in the repository and validated.
+API contracts, provider capabilities, the initial provider set and Auth-Gateway integration remain subject to the design and validation gates recorded in the foundation document.
+
+## License
+
+The repository license is to be confirmed before public release.
