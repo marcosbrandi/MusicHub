@@ -17,9 +17,9 @@
 - MIT was approved and added as `LICENSE` in commit `0184bc863fa04d1bc4da759cbc7554c83ebffc84`; README license reference updated in `7ff72e1383c74b57da7c0e68445def7066fa24cb`.
 - Foundation publication notes updated in `391dcd5f263adebd99974950372ca13c95513fd2`.
 - Pre-publication review of the initial tracked files/history found no obvious credentials or private runtime configuration. Existing commit author metadata includes an email address and is public.
-- Initial scaffold commits: 4e2a973 (solution baseline), 7b5ab85 (core/API projects), 43e687b (Blazor shell), f4bbb34 (AppHost/test projects), da94b7e (assembly markers/error page), c5a1764 (smoke tests/development guide).
+- Initial scaffold commits: 4e2a973 (solution baseline), 7b5ab85 (core/API projects), 43e687b (Blazor shell), f4bbb34 (AppHost/test projects), da94b7e (markers/error page), c5a1764 (smoke tests/development guide), f9f95ef (marker syntax correction), 8b4522f (Aspire .NET project integration), 29739ea (CI workflow), ad4a176 (README status), f2b6df8 (memory reconciliation).
 
-The latest implementation commit before this memory update is 29739eaa21bdbeaa3503bdc53e9b35d058aba5ae. The scaffold has not been built or run locally; GitHub Actions had not reported a run at the time of reconciliation. Do not report it as tested or production-ready. Refresh branch head after future writes.
+The latest branch head before this memory update is f2b6df8608b60d88e0c93a70f253346f27d2408a. The scaffold has not been built or run locally. GitHub Actions CI runs were observed for commits 29739ea, ad4a176 and f2b6df8; all were still in progress at the last check. Do not report the scaffold as tested or production-ready. Refresh branch head after future writes.
 
 ## 2. Product and architecture authority
 
@@ -89,7 +89,7 @@ The initial architecture is a modular monolith. No project per provider, no sepa
 | Provider configuration schema | Open design |
 | Initial provider selection | Requires official API/terms validation |
 | Auth-Gateway integration contract | Requires cross-project verification |
-| CI build/test workflows | Not started |
+| CI build/test workflow | Committed; GitHub Actions runs in progress, no result yet |
 | Docker/Aspire scaffold | Scaffolded; local validation pending |
 
 ## 7. Remaining design and validation gates
@@ -109,12 +109,11 @@ Do not silently decide:
 
 ## 8. Next steps
 
-1. Verify the installed/released .NET 11 SDK and Aspire tooling available for the scaffold target.
-2. Inspect current Auth-Gateway contracts before defining authentication integration.
-3. Run local restore/build/test and resolve any compile or package issues.
-4. Validate the Aspire topology with Docker and inspect the API and Web endpoints.
-5. Add CI build/test validation for pull requests and `master`.
-6. Design Discovery contracts and provider configuration as separate decisions before implementing live providers.
+1. Observe the current GitHub Actions runs and resolve any restore/build/test failures.
+2. Run local restore/build/test and resolve any additional compile or package issues.
+3. Validate the Aspire topology with Docker and inspect API and Web endpoints.
+4. Inspect current Auth-Gateway contracts before defining authentication integration.
+5. Design Discovery contracts and provider configuration as separate decisions before implementing live providers.
 
 ## 9. Public-release status
 
