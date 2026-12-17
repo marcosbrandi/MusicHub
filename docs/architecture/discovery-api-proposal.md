@@ -20,7 +20,7 @@ It should:
 
 It should not:
 - create or confirm associations with a consumer's catalog records;
-- import or modify Artist, Title, Release, Song or track records;
+- import or modify Artist, Release, Track or track records;
 - play, proxy or host audio;
 - require user-delegated OAuth merely to search a public catalog;
 - make AI or AI-Gateway a dependency.
@@ -34,13 +34,13 @@ Use a versioned REST boundary and POST for search operations because structured 
 | Method | Route | Purpose |
 |---|---|---|
 | POST | `/api/v1/discovery/artists/search` | Search artists |
-| POST | `/api/v1/discovery/titles/search` | Search albums, EPs, singles and other provider title entities |
+| POST | `/api/v1/discovery/releases/search` | Search albums, EPs, singles and other provider release entities |
 | POST | `/api/v1/discovery/tracks/search` | Search individual provider tracks/recordings |
 | GET | `/api/v1/providers` | Return providers and capabilities effective for the authenticated consumer application |
 
 The three search routes are proposed as the initial MVP. Provider detail retrieval (artist/title/track by provider key and external ID) should be a later slice unless a concrete first consumer workflow demonstrates it is required immediately.
 
-Route names and whether `titles` should instead be named `albums` remain open for review.
+The route and public entity name are `releases`, covering albums, EPs, singles and other provider release/catalog objects.
 
 ## 3. Search request
 
@@ -52,7 +52,7 @@ A common request shape is proposed for all three search operations:
   "providers": ["spotify", "deezer"],
   "context": {
     "artistName": "Pink Floyd",
-    "titleName": "The Wall",
+    "releaseName": "The Wall",
     "releaseYear": 1979,
     "trackNumber": 6,
     "durationMs": 382000,
@@ -75,7 +75,7 @@ Contract rules:
 - `pageSize` is a requested maximum, subject to server/provider limits.
 - `continuationTokens` is opaque to consumers and holds independent continuation state per provider. Consumers must treat it as an uninterpreted value and pass it back unchanged.
 
-The exact field set should be kept focused on useful cross-provider search hints. Provider-specific parameters should not leak into the common request DTO.
+Release is the public MusicHub catalog concept; it is intentionally independent of RockPedia's domain terminology. The exact field set should be kept focused on useful cross-provider search hints. Provider-specific parameters should not leak into the common request DTO.
 
 ## 4. Search response
 
@@ -96,7 +96,7 @@ Proposed response shape:
           "name": "Comfortably Numb",
           "url": "https://provider.example/track/provider-item-id",
           "artistName": "Pink Floyd",
-          "titleName": "The Wall",
+          "releaseName": "The Wall",
           "trackNumber": 6,
           "durationMs": 382000,
           "releaseDate": "1979-11-30",
@@ -126,13 +126,13 @@ Important semantics:
 - `externalId` and `url` identify the provider's specific item/recording. They do not prove equivalence to a composition or consumer catalog entity.
 - Raw provider payloads are not returned in public responses by default. Diagnostics may retain a sanitized, access-controlled trace separately.
 
-The normalized item should use entity-specific contracts: `ArtistSearchResult`, `TitleSearchResult` and `TrackSearchResult` (names illustrative). Because each route already identifies the searched entity type, repeating `entityType` on every item is unnecessary. Shared provider identity and common metadata can be factored into small reusable value contracts, without forcing unrelated fields into one oversized DTO.
+The normalized item should use entity-specific contracts: `ArtistSearchResult`, `ReleaseSearchResult` and `TrackSearchResult` (names illustrative). Because each route already identifies the searched entity type, repeating `entityType` on every item is unnecessary. Shared provider identity and common metadata can be factored into small reusable value contracts, without forcing unrelated fields into one oversized DTO.
 
 ## 5. Provider capability discovery
 
 `GET /api/v1/providers` should return only providers that are globally enabled and enabled for the authenticated consumer application, together with capabilities usable by that application.
 
-A provider's capability list should distinguish search support by entity type (artists, titles, tracks) and may later include detail lookup, artwork, identifiers and user-authorized features. The taxonomy is not finalized by this proposal.
+A provider's capability list should distinguish search support by entity type (artists, releases, tracks) and may later include detail lookup, artwork, identifiers and user-authorized features. The taxonomy is not finalized by this proposal.
 
 The consumer's configured provider list remains the allowlist. A caller cannot invoke a provider merely by naming it in a request.
 
@@ -203,7 +203,7 @@ The following fields are a concrete starting point for contract review, not an a
 | `url` | URI? | Public provider page for this artist |
 | `images` | ArtworkImage[] | Provider artwork URLs and dimensions |
 
-### Title/release result
+### Release result
 
 | Field | Suggested type | Meaning |
 |---|---|---|
@@ -220,7 +220,7 @@ The following fields are a concrete starting point for contract review, not an a
 | `url` | URI? | Public provider page |
 | `images` | ArtworkImage[] | Artwork URLs and dimensions |
 
-The name of this entity and route remains open: `titles`, `releases` or `albums`. The public contract must describe the provider's catalog object, not import RockPedia's Title/Release domain model.
+The name of this entity and route remains open: `releases`, `releases` or `albums`. The public contract must describe the provider's catalog object, not import RockPedia's Title/Release domain model.
 
 ### Track result
 
@@ -294,9 +294,9 @@ The current Auth-Gateway OIDC implementation does not yet define the generic Oth
 
 ## 9. Decisions still required
 
-- Approve or revise route names and the split between artists, titles and tracks.
+- Route naming is approved: `/api/v1/discovery/releases/search` represents provider release/catalog objects, including albums, EPs and singles.
 - Approve the recommended provider-grouped response or request a flattened alternative.
-- Approve distinct Artist/Title/Track result DTOs and their normalized fields.
+- Approve distinct Artist/Release/Track result DTOs and their normalized fields.
 - Decide exact capability taxonomy and status/error enums.
 - Set page-size limits and continuation-token lifetime.
 - Decide whether provider detail endpoints are needed in the first consumer workflow.
@@ -304,3 +304,8 @@ The current Auth-Gateway OIDC implementation does not yet define the generic Oth
 - Validate provider API availability, terms, rate limits and permitted use before selecting integrations.
 
 Until these are reviewed, this document is a proposal and must not be treated as an approved public API contract.
+
+
+## 10. Approved naming decision — 2026-12-17
+
+The project owner approved `Release` as the public MusicHub concept for provider catalog objects representing albums, EPs, singles and similar releases. The collection and route use the plural `releases`; the search route is `POST /api/v1/discovery/releases/search`. This is MusicHub terminology and does not rename or redefine RockPedia's `Title` domain entity. Other contract details in this proposal remain recommendations/open decisions until separately approved.
