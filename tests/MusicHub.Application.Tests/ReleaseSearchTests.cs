@@ -44,7 +44,7 @@ public sealed class ReleaseSearchTests
 
         var result = Assert.Single(response.Results);
         Assert.Equal(ProviderSearchStatus.TemporarilyUnavailable, result.Status);
-        Assert.Equal("provider_timeout", result.Error?.Code);
+        Assert.Equal("provider_unavailable", result.Error?.Code);
     }
 
     [Fact]
