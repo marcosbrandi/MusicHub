@@ -335,3 +335,19 @@ The following is the proposed baseline for the first Discovery API contract. Onl
 9. Provider detail lookup is deferred from the first MVP; add it only when a concrete consumer workflow requires it.
 
 These recommendations do not resolve the Auth-Gateway consumer authentication contract or select/authorize any real provider. Both remain separate validation gates.
+
+
+## 12. Owner approval and implementation status — 2026-12-17
+
+The project owner approved the consolidated recommendations in section 11. They are now the accepted baseline for the initial Discovery API contract. This supersedes the earlier statements in sections 9 and 11 that the recommendations were awaiting approval.
+
+The first implementation slice is the Release search route. The current branch implements typed discovery DTOs for Artist, Release and Track; the Release search application port/orchestrator; provider-grouped outcomes; request validation; opaque Data Protection continuation tokens scoped to consumer, operation, normalized search and provider; the protected API route; and application-level tests.
+
+Implementation constraints:
+- The API uses a closed-by-default authentication scheme until a reviewed Auth-Gateway consumer identity contract is available. No credentials or claims are fabricated, and unauthenticated requests are rejected.
+- The default provider access implementation denies all providers. This intentionally produces a valid HTTP 200 response with an empty results collection until a separately reviewed provider grant/configuration source is connected.
+- No live provider adapter, provider credential, Auth-Gateway code or AI-Gateway dependency is introduced.
+- Artist and Track contracts are defined, but their endpoints and use cases are later vertical slices.
+- The API returns sanitized provider-level outcomes for timeout/network/unknown provider exceptions and does not expose exception text.
+
+Remaining independent gates: Auth-Gateway consumer authentication contract; provider definition/grant/configuration model; validation of official provider APIs, terms, quotas and permitted use. These do not block deterministic application-level contract tests.
