@@ -124,19 +124,47 @@ RockPedia's catalog relationships.
 
 ### 3.3 Auth-Gateway
 
-Auth-Gateway remains the centralized authority for application
-authentication, OAuth authorization and token lifecycle.
+Auth-Gateway is the centralized authority for consumer application
+identity and authentication. However, its current dynamic external
+provider registry is specifically an **upstream OpenID Connect (OIDC)
+sign-in registry**. The implementation inspected on 2026-12-17 uses an
+OIDC adapter, OIDC discovery/authorization-code flow and ExternalIdentity
+records. It is not a generic music-catalog API credential vault or a
+generic OAuth 2.0 integration engine.
 
-It has two distinct roles in this ecosystem:
+The following boundaries must be respected:
 
-1.  **Application-level provider credentials:** MusicHub uses centrally
-    configured application credentials to access public provider catalog
-    APIs where supported.
-2.  **Optional user-delegated authorization:** A consumer may request a
-    user's personal provider authorization for features that require
-    access to that user's account.
+- Auth-Gateway's upstream OIDC provider instances (for example, identity
+  sign-in sources) are not MusicHub catalog providers (for example,
+  music search/catalog APIs). They are different concepts and registries.
+- Auth-Gateway's per-client provider allowlist controls which identity
+  providers may appear in that OIDC client's sign-in experience. It does
+  not configure or authorize MusicHub's music catalog providers.
+- The current OIDC provider client-secret storage is for authenticating
+  Auth-Gateway to an upstream identity provider. It does not establish
+  support for arbitrary music API keys or application-level music API
+  credentials.
+- The current BFF token/session lifecycle is for the consumer's
+  authentication session with Auth-Gateway. It must not be assumed to be
+  a generic store or refresh engine for unrelated music-provider tokens.
 
-These two forms of authorization must never be conflated.
+Two future integration needs therefore require explicit design before
+MusicHub depends on Auth-Gateway for them:
+
+1. **Application-level music API credentials:** secure storage, rotation,
+   retrieval and use of provider application credentials (API keys,
+   OAuth client credentials or equivalent). This may become a separate
+   Auth-Gateway capability or another explicitly approved secret boundary;
+   it is not covered by the existing OIDC provider registry.
+2. **Optional user-delegated music authorization:** provider-specific
+   OAuth 2.0 authorization, scopes, callback handling, token custody,
+   refresh/rotation and revocation for a user's music account. This is
+   distinct from OIDC identity federation and needs a dedicated contract
+   and protocol adapters.
+
+Public provider track URLs do not require personal authorization when
+the provider makes them publicly accessible. These future capabilities
+must never be conflated with the consumer application's own login.
 
 ### 3.4 AI-Gateway
 
@@ -311,9 +339,10 @@ available to the authenticated consumer.
 Application configuration and personal user connections are separate
 concerns.
 
-A user may have connected one provider account but not another.
-User-delegated connections are optional and managed through
-Auth-Gateway.
+A user may have connected one music-provider account but not another.
+User-delegated connections are optional. Their management through
+Auth-Gateway is a future integration requirement, not a capability that
+can be assumed from its current OIDC identity-provider implementation.
 
 Users should be able to choose between two display preferences:
 
@@ -446,8 +475,10 @@ The design should address:
 
 -   Consumer application authentication and authorization.
 -   Separation of application credentials from user-delegated tokens.
--   Secret isolation and secure references to Auth-Gateway-managed
-    credentials.
+-   Secret isolation and an explicitly chosen credential-management
+    boundary. Do not assume the current Auth-Gateway OIDC provider
+    registry manages MusicHub API credentials or user music-provider
+    tokens.
 -   Provider endpoint validation and SSRF prevention.
 -   Timeouts, retries, rate limits and quotas.
 -   Provider-specific failure handling.

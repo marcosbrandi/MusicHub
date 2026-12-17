@@ -68,7 +68,7 @@ The initial architecture is a modular monolith. No project per provider, no sepa
 
 ## 5. Cross-project dependencies
 
-- **Auth-Gateway:** identity, application-level provider credentials, OAuth and user-delegated token lifecycle. Consult its live `PROJECT_MEMORY.md` before changing shared contracts.
+- **Auth-Gateway:** current master implements upstream OIDC identity federation (OIDC discovery/authorization-code sign-in, ExternalIdentity, and OIDC client/provider policies). This is not the same as MusicHub catalog providers, generic music API credentials, or arbitrary user-delegated music OAuth tokens. Its OIDC provider client secret is used for identity federation; its BFF token custody concerns the consumer's Auth-Gateway login session. Do not assume either is a generic music-provider credential vault/token service. Application-level music API credentials and user-delegated music OAuth require a separately designed Auth-Gateway capability/contract or another explicitly approved secret boundary. The Auth-Gateway per-client provider allowlist is for identity sign-in providers, not MusicHub provider enablement. Consult its live `PROJECT_MEMORY.md` and docs before any shared-contract change.
 - **RockPedia:** first consumer; owns catalog records and confirmed provider associations. Consult its live `PROJECT_MEMORY.md` before changing consumer integration contracts.
 - **AI-Gateway:** no initial MusicHub core dependency. Future AI capability, if ever approved, must be optional and separately scoped.
 
@@ -110,7 +110,7 @@ Do not silently decide:
 ## 8. Next steps
 
 1. Review and approve/revise the provider-grouped response recommendation and route/DTO shape in [discovery-api-proposal.md](docs/architecture/discovery-api-proposal.md); it remains a proposal.
-2. Inspect current Auth-Gateway contracts before defining consumer authentication integration.
+2. Design the separate boundary for application-level music API credentials and optional user-delegated music OAuth; current Auth-Gateway OIDC federation does not provide these generically.
 3. Finalize Discovery DTOs, pagination and capability semantics before implementing endpoints.
 4. Validate official provider APIs and terms before selecting live integrations.
 5. Run local restore/build/test, then validate Docker + Aspire topology and API/Web endpoints.
@@ -120,6 +120,7 @@ Do not silently decide:
 - `docs/architecture/discovery-api-proposal.md` is a working proposal only, not an accepted ADR or stable public contract.
 - It proposes versioned artist/title/track search routes, an effective-provider endpoint, normalized provider-grouped results, provider-specific opaque continuation tokens and partial-failure reporting. Provider-grouped responses are the recommended shape because they preserve provenance, independent pagination and provider-level failure status; consumer UIs can flatten them locally. Entity-specific Artist/Title/Track DTOs are recommended over a single oversized result DTO. These recommendations remain unapproved.
 - No provider has been selected and no live adapter is implemented.
+- Cross-project review on 2026-12-17 found that current Auth-Gateway master supports upstream OIDC identity federation, not generic music catalog API credentials or user-delegated music OAuth token custody. MusicHub must not reuse Auth-Gateway's OIDC provider registry/client allowlist as its music-provider registry/configuration. A separate integration capability and contract must be designed before implementation.
 - Discovery candidates remain unconfirmed; consumer applications own approval and persistence of catalog associations.
 
 ## 10. Public-release status
