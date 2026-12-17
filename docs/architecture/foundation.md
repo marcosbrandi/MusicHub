@@ -531,7 +531,7 @@ actual RockPedia solution structure and conventions.
 
 These items are not yet approved requirements:
 
-1.  Initial GitHub repository settings and branch protection policy. Public visibility has been approved by the project owner; the repository remains private until release preparation is complete.
+1.  Initial GitHub repository settings and branch protection policy. Public visibility has been approved by the project owner; the repository remains private until the owner applies the GitHub visibility setting.
 2.  Exact solution/project layout after comparing with RockPedia.
 3.  Exact API routes, request/response schemas, pagination and API
     versioning.
@@ -561,16 +561,16 @@ These items are not yet approved requirements:
 
 ## 16. Repository preparation
 
-Repository preparation and initial documentation are complete. The `master` branch is the default branch. The project owner approved public visibility; before changing the GitHub visibility setting, confirm the repository license and acknowledge that existing commit author metadata (including the configured author email) will become public. The repository's current contents and history were reviewed for obvious credentials and private configuration; no such material was found in the reviewed files. Continue updating this document whenever an architectural decision changes or is approved.
+Repository preparation and initial documentation are complete. The `master` branch is the default branch. The project owner approved public visibility and the MIT license has been added in `LICENSE`. A pre-publication review of the tracked files and available commit history found documentation only and no obvious credentials or private runtime configuration. Existing commit author metadata includes an email address and will be exposed when the repository becomes public. The GitHub integration available to this workflow does not provide a repository-visibility update operation, so the owner must apply that final setting in GitHub. Continue updating this document whenever an architectural decision changes or is approved.
 
 **This document is the initial consolidated baseline, not a claim that
 every proposed detail has been finalized.**
 
 ## 17. Repository publication decision
 
-- Public visibility has been approved by the project owner, following the same general visibility pattern as RockPedia.
-- The repository is still private pending final release preparation and the license decision.
+- Public visibility has been approved by the project owner, following the same general visibility pattern as RockPedia; the repository remains private until the owner applies the setting in GitHub.
+- The MIT License was approved and added as `LICENSE` (commit `0184bc863fa04d1bc4da759cbc7554c83ebffc84`).
 - The existing Git history includes author email metadata. Making the repository public will expose that metadata as well as the commit history.
 - The current tracked tree contains documentation only; the reviewed files did not reveal API keys, passwords, tokens or private runtime configuration.
 - The initial architecture is accepted in ADR-0001. The README and project memory must describe this state accurately.
-- The license remains a release gate. RockPedia uses MIT; adopting the same license for MusicHub is recommended but requires confirmation.
+- The available GitHub integration does not expose a repository-visibility update operation; the owner must complete that final setting.
