@@ -1,0 +1,1 @@
+<Project Sdk="Microsoft.NET.Sdk.Web"><ItemGroup><ProjectReference Include="../MusicHub.Client/MusicHub.Client.csproj" /><ProjectReference Include="../MusicHub.Blazor/MusicHub.Blazor.csproj" /></ItemGroup></Project>
