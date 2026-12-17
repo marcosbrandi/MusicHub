@@ -128,8 +128,7 @@ Auth-Gateway is the shared platform for consumer application identity and
 authentication, and is intended to evolve into a flexible, extensible
 platform for managing external providers of different categories. Its
 scope is not restricted to identity providers: it may centrally manage
-identity providers, music providers and future external-service
-providers.
+Identity Providers and Other Providers.
 
 The architecture must use a common provider-management foundation
 (registration, configuration, enablement, secure credential references,
@@ -141,7 +140,7 @@ The existing upstream OpenID Connect (OIDC) identity-provider registry
 remains the first supported provider category. Its OIDC discovery,
 authorization-code sign-in, ExternalIdentity records and per-client
 identity-provider allowlist remain valid for identity federation. They
-must not be mistaken for MusicHub catalog-provider configuration or
+must not be mistaken for Other Providers configuration used by MusicHub or
 music API authorization.
 
 For MusicHub, the planned Auth-Gateway capabilities include two distinct
@@ -624,3 +623,20 @@ user-delegated provider account authorization. Neither should be
 conflated with consumer application login or upstream OIDC federation.
 The detailed generic provider model and contracts remain open for joint
 design.
+
+
+## Provider category terminology — 2026-12-17
+
+The agreed top-level provider categories in Auth-Gateway are:
+
+- **Identity Providers:** providers whose purpose is identity federation and
+  sign-in, initially including upstream OIDC providers.
+- **Other Providers:** every external provider that is not an Identity
+  Provider. Music services are one example, not a separate top-level
+  category. This category must remain open to any non-identity integration
+  (for example music, payments, storage, messaging or future services).
+
+Other Providers may declare a domain/capability and use specialized
+adapters and authorization flows. The shared provider-management
+foundation remains common, while protocols, credentials, scopes and
+token lifecycles remain specific to each adapter/capability.
