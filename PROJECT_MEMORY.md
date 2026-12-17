@@ -17,9 +17,9 @@
 - MIT was approved and added as `LICENSE` in commit `0184bc863fa04d1bc4da759cbc7554c83ebffc84`; README license reference updated in `7ff72e1383c74b57da7c0e68445def7066fa24cb`.
 - Foundation publication notes updated in `391dcd5f263adebd99974950372ca13c95513fd2`.
 - Pre-publication review of the initial tracked files/history found no obvious credentials or private runtime configuration. Existing commit author metadata includes an email address and is public.
-- Initial scaffold commits: 4e2a973 (solution baseline), 7b5ab85 (core/API projects), 43e687b (Blazor shell), f4bbb34 (AppHost/test projects), da94b7e (markers/error page), c5a1764 (smoke tests/development guide), f9f95ef (marker syntax correction), 8b4522f (Aspire .NET project integration), 29739ea (CI workflow), ad4a176 (README status), f2b6df8 (memory reconciliation).
+- Initial scaffold commits: 4e2a973 (solution baseline), 7b5ab85 (core/API projects), 43e687b (Blazor shell), f4bbb34 (AppHost/test projects), da94b7e (markers/error page), c5a1764 (smoke tests/development guide), f9f95ef (marker syntax correction), 8b4522f (Aspire .NET project integration), 29739ea (CI workflow), ad4a176 (README status), f2b6df8 (memory reconciliation), ba2eb54 (CI reconciliation), 5f83444 (Blazor layout correction).
 
-The latest branch head before this memory update is f2b6df8608b60d88e0c93a70f253346f27d2408a. The scaffold has not been built or run locally. GitHub Actions CI runs were observed for commits 29739ea, ad4a176 and f2b6df8; all were still in progress at the last check. Do not report the scaffold as tested or production-ready. Refresh branch head after future writes.
+The latest branch head before this memory update is 5f83444e599ac94f1b446b032d40b8384dd51820. The scaffold has not been built or run locally. GitHub Actions CI runs were observed for commits 29739ea, ad4a176 and f2b6df8; all were still in progress at the last check. Do not report the scaffold as tested or production-ready. Refresh branch head after future writes.
 
 ## 2. Product and architecture authority
 
