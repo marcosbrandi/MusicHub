@@ -1,8 +1,8 @@
 # MusicHub solution structure proposal
 
-**Status:** Proposal for owner review — not an approved implementation layout  
-**Date:** 2026-12-16  
-**Reference:** Current marcosbrandi/Rockpedia master branch, inspected on 2026-12-16
+**Status:** Accepted by ADR-0001 on 2026-12-17  
+**Decision:** See [ADR-0001 — Initial solution architecture](../decisions/ADR-0001-initial-solution-architecture.md)  
+**Reference:** Current marcosbrandi/RockPedia master branch, inspected on 2026-12-16
 
 ## 1. Design goals
 
@@ -18,9 +18,9 @@ The solution should preserve the project's confirmed baseline:
 - A reusable .NET client and reusable Blazor integration package.
 - No JavaScript by default.
 
-The project should remain a modular monolith initially. Project boundaries should represent dependency, deployment or package-reuse needs—not individual features.
+The project will start as a modular monolith. Project boundaries represent dependency, deployment or package-reuse needs—not individual features.
 
-## 2. Recommended initial solution map
+## 2. Accepted initial solution map
 
 ```text
 MusicHub/
@@ -55,7 +55,7 @@ MusicHub/
 └── README.md
 ```
 
-This is a deliberately small first proposal. It does not include a separate provider-adapters project, a separate worker project, or a project per vertical slice.
+No separate provider-adapters project, worker project or project per vertical slice is included initially.
 
 ## 3. Project responsibilities and dependencies
 
@@ -67,7 +67,7 @@ This is a deliberately small first proposal. It does not include a separate prov
 | MusicHub.Contracts | Explicit public HTTP request/response contracts and normalized discovery DTOs | No Domain or Infrastructure dependency |
 | MusicHub.Api | ASP.NET Core HTTP boundary, OpenAPI, authentication/authorization composition and endpoint mapping | Application, Infrastructure, Contracts |
 | MusicHub.Client | Typed .NET client for consumer applications | Contracts |
-| MusicHub.Blazor | Reusable Blazor/MudBlazor provider-link components | Contracts; Client only if the final component flow requires it |
+| MusicHub.Blazor | Reusable Blazor/MudBlazor provider-link components | Contracts; Client only if final component flow requires it |
 | MusicHub.Web | MusicHub administrative web UI for provider registry, configuration, diagnostics and application settings | Client, Blazor where appropriate |
 | MusicHub.AppHost | Local Docker + Aspire orchestration | Hosting packages only |
 
@@ -95,25 +95,25 @@ This avoids making every new provider a compile-time dependency while preserving
 
 ## 5. Public client and component boundary
 
-The proposed split is intentional:
+The split is intentional:
 
 - MusicHub.Contracts provides stable transport DTOs.
 - MusicHub.Client provides HTTP communication for .NET consumers.
 - MusicHub.Blazor provides reusable presentation components.
 
-The provider-link component must not query a RockPedia-specific SongId. The final component contract remains open because RockPedia initially owns confirmed catalog associations. A consumer may supply already-resolved provider links or use a generic consumer-owned reference contract, subject to an explicit decision.
+The provider-link component must not query a RockPedia-specific SongId. The final component contract remains open because RockPedia initially owns confirmed catalog associations. A consumer may supply already-resolved provider links or use a generic consumer-owned reference contract, subject to a separate decision.
 
 The component must handle a variable provider set per catalog item. It must not assume that all items have Spotify, Deezer or any fixed provider combination.
 
 ## 6. Admin web and hosting
 
-A dedicated MusicHub.Web is proposed for MusicHub's own administrative workflows. The initial administration areas are expected to include provider registry/configuration, application-level provider enablement, provider diagnostics and audit history.
+A dedicated MusicHub.Web is accepted for MusicHub's own administrative workflows. Initial areas are expected to include provider registry/configuration, application-level provider enablement, provider diagnostics and audit history.
 
-The precise Blazor hosting model (WebAssembly versus another Blazor hosting model), authentication flow and browser/API routing must be settled against the Auth-Gateway contract and shared ecosystem deployment decisions before implementation. RockPedia currently uses Blazor WebAssembly, but that alone does not approve an identical hosting decision for MusicHub.
+The precise Blazor hosting model, authentication flow and browser/API routing must be settled against the Auth-Gateway contract and shared ecosystem deployment decisions before implementation. RockPedia's current hosting model is a reference, not automatic approval to copy it.
 
 ## 7. Aspire and Docker
 
-The current RockPedia repository uses:
+The current RockPedia repository conventions to reuse where appropriate are:
 
 - A .slnx solution.
 - Root-level Directory.Build.props.
@@ -122,9 +122,9 @@ The current RockPedia repository uses:
 - An AppHost that orchestrates Dockerfile-backed API and Web workloads plus PostgreSQL.
 - Repository-root Docker build contexts and multi-stage .NET SDK/runtime images.
 
-These are useful conventions to reuse. MusicHub's AppHost should orchestrate its own API, admin Web and PostgreSQL resources in Docker. It must not copy RockPedia-specific database names, secrets, auth shortcuts or domain resources.
+MusicHub's AppHost should orchestrate its own API, admin Web and PostgreSQL resources in Docker. It must not copy RockPedia-specific database names, secrets, auth shortcuts or domain resources.
 
-HML/PRD hosting and shared cross-project topology remain outside this proposal.
+Production hosting and shared cross-project topology remain outside this decision.
 
 ## 8. Test project rationale
 
@@ -138,12 +138,12 @@ Client and Blazor component tests can be added when their public contracts and b
 
 ## 9. Explicitly deferred
 
-This proposal does not approve or implement:
+This architecture decision does not approve or implement:
 
 - Exact API routes, versioning, pagination or discovery DTO fields.
 - Provider capability taxonomy or provider configuration schema.
 - Specific provider integrations or their credentials.
-- Auth-Gateway application-credential/delegated-user integration.
+- Auth-Gateway application-credential/delegated-authorization integration.
 - Provider-link ownership or generic consumer-reference storage.
 - Final MusicHub.Blazor component data flow.
 - Background refresh, queues, worker processes or distributed infrastructure.
@@ -151,6 +151,4 @@ This proposal does not approve or implement:
 - Production hosting, CI/CD deployment or production migrations.
 - MusicHub-native AI capabilities.
 
-## 10. Decision gate
-
-The owner should review this structure before the solution is scaffolded. Once approved, record the accepted boundaries in an ADR and update the Foundation document. Any change to the project count should explain the concrete dependency, deployment or package-reuse boundary it protects.
+See ADR-0001 for the accepted architecture and its consequences.
