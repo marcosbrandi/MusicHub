@@ -19,7 +19,7 @@
 - Pre-publication review of the initial tracked files/history found no obvious credentials or private runtime configuration. Existing commit author metadata includes an email address and is public.
 - Initial scaffold commits: 4e2a973 (solution baseline), 7b5ab85 (core/API projects), 43e687b (Blazor shell), f4bbb34 (AppHost/test projects), da94b7e (assembly markers/error page), c5a1764 (smoke tests/development guide).
 
-The latest scaffold commit is c5a1764c8e3c445bf3c95298e471308e225289ea. The scaffold has not been built or run locally; do not report it as tested or production-ready. Refresh branch head after future writes.
+The latest implementation commit before this memory update is 29739eaa21bdbeaa3503bdc53e9b35d058aba5ae. The scaffold has not been built or run locally; GitHub Actions had not reported a run at the time of reconciliation. Do not report it as tested or production-ready. Refresh branch head after future writes.
 
 ## 2. Product and architecture authority
 
