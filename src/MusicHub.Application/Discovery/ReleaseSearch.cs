@@ -92,7 +92,7 @@ public sealed class SearchReleasesHandler(
         {
             foreach (var pair in request.ContinuationTokens)
             {
-                if (pair.Value.Length > 4096 || !effectiveKeys.Contains(pair.Key, StringComparer.OrdinalIgnoreCase) ||
+                if (string.IsNullOrEmpty(pair.Value) || pair.Value.Length > 4096 || !effectiveKeys.Contains(pair.Key, StringComparer.OrdinalIgnoreCase) ||
                     !tokenProtector.TryUnprotect(pair.Value, consumerId, "releases.search", fingerprint, pair.Key, out _))
                     throw new InvalidDiscoveryRequestException("invalid_continuation_token", "Continuation token is invalid or expired.");
             }
@@ -147,6 +147,7 @@ public sealed class SearchReleasesHandler(
                 Status = Enum.IsDefined(result.Status) ? result.Status : ProviderSearchStatus.Failed,
                 Error = SanitizeError(result.Status, result.Error),
                 ContinuationToken = continuation,
+                HasMore = continuation is not null,
                 Items = result.Items ?? []
             });
         }
