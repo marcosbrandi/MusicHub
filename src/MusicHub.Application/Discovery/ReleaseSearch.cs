@@ -53,7 +53,13 @@ public sealed class SearchReleasesHandler(
             throw new InvalidDiscoveryRequestException("consumer_identity_missing", "Consumer identity is required.");
 
         var query = string.IsNullOrWhiteSpace(request.Query) ? null : request.Query.Trim();
-        var context = request.Context;
+        var context = request.Context is null ? null : request.Context with
+        {
+            ArtistName = string.IsNullOrWhiteSpace(request.Context.ArtistName) ? null : request.Context.ArtistName.Trim(),
+            CountryCode = string.IsNullOrWhiteSpace(request.Context.CountryCode) ? null : request.Context.CountryCode.Trim().ToUpperInvariant(),
+            Label = string.IsNullOrWhiteSpace(request.Context.Label) ? null : request.Context.Label.Trim(),
+            CatalogNumber = string.IsNullOrWhiteSpace(request.Context.CatalogNumber) ? null : request.Context.CatalogNumber.Trim()
+        };
         if (query is null && (context is null ||
             (string.IsNullOrWhiteSpace(context.ArtistName) && context.ReleaseYear is null &&
              string.IsNullOrWhiteSpace(context.CountryCode) && string.IsNullOrWhiteSpace(context.Label) &&
@@ -86,7 +92,7 @@ public sealed class SearchReleasesHandler(
         {
             foreach (var pair in request.ContinuationTokens)
             {
-                if (!effectiveKeys.Contains(pair.Key, StringComparer.OrdinalIgnoreCase) ||
+                if (pair.Value.Length > 4096 || !effectiveKeys.Contains(pair.Key, StringComparer.OrdinalIgnoreCase) ||
                     !tokenProtector.TryUnprotect(pair.Value, consumerId, "releases.search", fingerprint, pair.Key, out _))
                     throw new InvalidDiscoveryRequestException("invalid_continuation_token", "Continuation token is invalid or expired.");
             }
@@ -98,7 +104,12 @@ public sealed class SearchReleasesHandler(
             cancellationToken.ThrowIfCancellationRequested();
             var provider = allProviders[key];
             string? protectedToken = null;
-            request.ContinuationTokens?.TryGetValue(key, out protectedToken);
+            if (request.ContinuationTokens is not null)
+            {
+                var tokenEntry = request.ContinuationTokens.FirstOrDefault(pair =>
+                    string.Equals(pair.Key, key, StringComparison.OrdinalIgnoreCase));
+                protectedToken = tokenEntry.Value;
+            }
             string? providerToken = null;
             if (protectedToken is not null &&
                 !tokenProtector.TryUnprotect(protectedToken, consumerId, "releases.search", fingerprint, key, out providerToken))
@@ -127,7 +138,7 @@ public sealed class SearchReleasesHandler(
                     Error: new("provider_error", "The provider could not complete the search."));
             }
 
-            var continuation = result.ContinuationToken is null ? null :
+            var continuation = result.Status != ProviderSearchStatus.Succeeded || result.ContinuationToken is null ? null :
                 tokenProtector.Protect(consumerId, "releases.search", fingerprint, key,
                     result.ContinuationToken, DateTimeOffset.UtcNow.Add(TokenLifetime));
             results.Add(result with
