@@ -44,4 +44,4 @@ API contracts, provider capabilities, the initial provider set and Auth-Gateway 
 
 ## License
 
-The repository license is to be confirmed before public release.
+MusicHub is released under the [MIT License](LICENSE).
