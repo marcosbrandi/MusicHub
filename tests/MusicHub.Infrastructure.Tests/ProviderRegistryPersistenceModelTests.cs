@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Xunit;
 using MusicHub.Infrastructure.Persistence;
 
 namespace MusicHub.Infrastructure.Tests;
