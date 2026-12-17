@@ -462,8 +462,7 @@ Exact policies and implementation details remain to be specified.
 
 ## 13. Initial solution structure (proposal)
 
-The following is a starting proposal only; align it with the current
-RockPedia repository before creating projects:
+The accepted solution structure is recorded in ADR-0001. The following earlier proposal is retained for historical context only:
 
 ``` text
 MusicHub/
@@ -532,8 +531,7 @@ actual RockPedia solution structure and conventions.
 
 These items are not yet approved requirements:
 
-1.  Exact repository visibility (private/public) and initial GitHub
-    repository settings.
+1.  Initial GitHub repository settings and branch protection policy. Public visibility has been approved by the project owner; the repository remains private until release preparation is complete.
 2.  Exact solution/project layout after comparing with RockPedia.
 3.  Exact API routes, request/response schemas, pagination and API
     versioning.
@@ -563,21 +561,16 @@ These items are not yet approved requirements:
 
 ## 16. Repository preparation
 
-Before implementation:
-
--   Create the GitHub repository under the user's account.
--   Compare current RockPedia repository settings, workflows, solution
-    layout and documentation conventions.
--   Set `master` as the GitHub repository default branch and use it as
-    the canonical base branch for the project.
--   Configure branch protection/settings for `master`, following
-    appropriate RockPedia conventions where applicable.
--   Add this foundation document under `docs/`.
--   Create a README that explains MusicHub's purpose, scope,
-    architecture, development prerequisites and links to the foundation
-    documentation.
--   Keep this document updated whenever an architectural decision is
-    changed or approved.
+Repository preparation and initial documentation are complete. The `master` branch is the default branch. The project owner approved public visibility; before changing the GitHub visibility setting, confirm the repository license and acknowledge that existing commit author metadata (including the configured author email) will become public. The repository's current contents and history were reviewed for obvious credentials and private configuration; no such material was found in the reviewed files. Continue updating this document whenever an architectural decision changes or is approved.
 
 **This document is the initial consolidated baseline, not a claim that
 every proposed detail has been finalized.**
+
+## 17. Repository publication decision
+
+- Public visibility has been approved by the project owner, following the same general visibility pattern as RockPedia.
+- The repository is still private pending final release preparation and the license decision.
+- The existing Git history includes author email metadata. Making the repository public will expose that metadata as well as the commit history.
+- The current tracked tree contains documentation only; the reviewed files did not reveal API keys, passwords, tokens or private runtime configuration.
+- The initial architecture is accepted in ADR-0001. The README and project memory must describe this state accurately.
+- The license remains a release gate. RockPedia uses MIT; adopting the same license for MusicHub is recommended but requires confirmation.
