@@ -6,12 +6,6 @@ using MusicHub.Application.Discovery;
 
 namespace MusicHub.Infrastructure.Discovery;
 
-public sealed class DenyAllConsumerProviderAccess : IConsumerProviderAccess
-{
-    public Task<IReadOnlySet<string>> GetEnabledProviderKeysAsync(string consumerId, CancellationToken cancellationToken) =>
-        Task.FromResult<IReadOnlySet<string>>(new HashSet<string>(StringComparer.OrdinalIgnoreCase));
-}
-
 public sealed class DataProtectionContinuationTokenProtector(IDataProtectionProvider provider)
     : IContinuationTokenProtector
 {

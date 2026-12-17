@@ -30,10 +30,6 @@ The canonical integration branch is `master`.
 
 ## Solution projects
 
-The initial modular-monolith solution is scaffolded under src/ with projects for Domain, Application, Infrastructure, Contracts, API, Client, Blazor, Web and Aspire AppHost. Test projects are under tests/.
-
-## Solution projects
-
 The initial modular-monolith solution is scaffolded under src/ with Domain, Application, Infrastructure, Contracts, API, Client, Blazor, Web and Aspire AppHost projects. Five test projects are under tests/.
 
 ## Project documentation
@@ -41,16 +37,16 @@ The initial modular-monolith solution is scaffolded under src/ with Domain, Appl
 - [Foundation and current decisions](docs/architecture/foundation.md) — project scope, boundaries, provider integration, configuration, security requirements and open decisions.
 - [Auth-Gateway integration boundary](docs/architecture/auth-gateway-integration.md) — future Other Providers integration, responsibility split, security invariants and delivery gates.
 - [Discovery API proposal](docs/architecture/discovery-api-proposal.md) — owner-approved Discovery API contract and the first Release search vertical slice.
+- [Provider Registry](docs/architecture/provider-registry.md) — provider definitions, capabilities, per-application grants and configuration-backed initial registry.
 - [Accepted solution structure](docs/architecture/solution-structure-proposal.md) — project boundaries and repository layout, accepted by ADR-0001.
 - [Architecture decision ADR-0001](docs/decisions/ADR-0001-initial-solution-architecture.md) — modular-monolith architecture and project dependency rules.
-- [Build and run](docs/development/build-and-run.md)
 - [Build and run](docs/development/build-and-run.md)
 - [Project memory](PROJECT_MEMORY.md) — repository state, verified work, decisions, branch status and next steps.
 - [Agent and contributor instructions](AGENTS.md) — repository workflow and engineering constraints.
 
 ## Current status
 
-The initial solution structure and development shell are scaffolded. The approved Discovery API contract and first Release search vertical slice are being implemented on PR #3. Provider grant/configuration, production consumer authentication, real provider adapters, persistence and production hosting remain separate tasks. GitHub Actions validation is in progress; no local build, Docker or Aspire run is claimed.
+The initial solution structure and development shell are scaffolded. The approved Discovery API contract and first Release search vertical slice are in PR #3. The configuration-backed Provider Registry foundation, capability-scoped application grants and authenticated provider catalog endpoint are in Draft PR #4. The default registry is empty and consumer authentication remains closed by default. Persistent administrative CRUD, production consumer authentication, real provider adapters and production hosting remain separate tasks. CI validation for PR #4 is pending; no local build, Docker or Aspire run is claimed.
 
 ## License
 

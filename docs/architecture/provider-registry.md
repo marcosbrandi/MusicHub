@@ -1,0 +1,71 @@
+# Provider Registry — Initial Configuration and Grant Model
+
+**Status:** Implemented foundation on `design/provider-registry-foundation`; configuration-backed, not yet an administrative CRUD subsystem.  
+**Date:** 2026-12-17
+
+## Purpose
+
+The Provider Registry is MusicHub's single source for provider definitions, global enablement, declared capabilities and application-specific grants. Discovery must consult this registry rather than maintain its own independent provider allowlist.
+
+## Core concepts
+
+- **Provider definition:** stable key, display name, optional HTTPS website, global enabled flag and declared capabilities.
+- **Capability:** an operation a provider adapter implements. Initial keys are `artists.search`, `releases.search` and `tracks.search`.
+- **Application grant:** explicit permission for one authenticated consumer application to use a provider with a selected subset of that provider's declared capabilities.
+- **Effective availability:** intersection of global provider enablement, the provider's declared capabilities, the application's capability grant and the runtime adapter available for the requested operation.
+
+Application identity must come from a trusted authenticated principal. A caller-supplied consumer ID or provider grant is never authoritative.
+
+## Initial configuration source
+
+The first implementation uses the `ProviderRegistry` configuration section in the API's appsettings/environment configuration. The default checked-in configuration is empty:
+
+```json
+{
+  "ProviderRegistry": {
+    "Providers": [
+      {
+        "Key": "example-catalog",
+        "DisplayName": "Example Catalog",
+        "Website": "https://catalog.example",
+        "IsEnabled": true,
+        "Capabilities": ["releases.search", "artists.search"]
+      }
+    ],
+    "ApplicationGrants": [
+      {
+        "ConsumerId": "registered-consumer-client-id",
+        "Providers": [
+          {
+            "ProviderKey": "example-catalog",
+            "Capabilities": ["releases.search"]
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+The API binds this configuration through options monitoring, so supported configuration reloads are reflected without recompiling the application. Startup validation rejects duplicate provider keys, malformed keys, unknown capabilities, non-HTTPS websites, duplicate application grants, unknown provider references and grants for capabilities the provider did not declare.
+
+No provider is enabled or granted by default. The public repository contains no real provider registration, application identifier or credential.
+
+## API
+
+`GET /api/v1/providers` returns only globally enabled providers and capabilities granted to the authenticated consumer. It does not reveal providers that are unknown, disabled or ungranted.
+
+The Release search use case requests the `releases.search` capability from the same grant source. An explicitly requested provider outside that effective set receives the existing generic `403 provider_not_available` response.
+
+## Security and scope boundaries
+
+- The registry stores metadata and access grants only; it does not store secrets, access tokens, arbitrary API endpoints or raw provider payloads.
+- Provider API credentials and user-delegated connections remain separate capabilities and are not implemented here.
+- The current consumer authentication handler remains closed by default until a reviewed Auth-Gateway consumer identity contract is available.
+- Capability declarations must correspond to an adapter actually registered in the running MusicHub instance. The registry does not manufacture an adapter merely because configuration names a capability.
+- Provider definitions and grants are configuration-managed in this first slice. Administrative create/update/disable operations, PostgreSQL persistence, audit history and a MudBlazor management UI are deferred; they require a reviewed persistence and administrative authorization model.
+- Do not use the existing Auth-Gateway OIDC identity-provider registry as the MusicHub music-provider registry. Do not modify Auth-Gateway as part of this work.
+
+## Next evolution
+
+After the consumer identity contract and persistence boundary are reviewed, the configuration-backed store can be replaced behind the existing Application interfaces with a PostgreSQL-backed provider registry and administrative management workflow. Public Discovery contracts should remain independent of that storage change.

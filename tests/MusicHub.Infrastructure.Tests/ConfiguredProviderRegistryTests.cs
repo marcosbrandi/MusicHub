@@ -1,0 +1,92 @@
+using Microsoft.Extensions.Options;
+using MusicHub.Application.Providers;
+using MusicHub.Infrastructure.Providers;
+using Xunit;
+
+namespace MusicHub.Infrastructure.Tests;
+
+public sealed class ConfiguredProviderRegistryTests
+{
+    [Fact]
+    public async Task ReturnsOnlyGloballyEnabledProvidersGrantedToConsumerAndOnlyGrantedCapabilities()
+    {
+        var options = new ProviderRegistryOptions
+        {
+            Providers =
+            [
+                new() { Key = "catalog-a", DisplayName = "Catalog A", IsEnabled = true,
+                    Website = "https://catalog-a.example",
+                    Capabilities = [ProviderCapabilities.ReleaseSearch, ProviderCapabilities.ArtistSearch] },
+                new() { Key = "catalog-b", DisplayName = "Catalog B", IsEnabled = false,
+                    Capabilities = [ProviderCapabilities.ReleaseSearch] },
+                new() { Key = "catalog-c", DisplayName = "Catalog C", IsEnabled = true,
+                    Capabilities = [ProviderCapabilities.ArtistSearch] }
+            ],
+            ApplicationGrants =
+            [
+                new()
+                {
+                    ConsumerId = "app-one",
+                    Providers =
+                    [
+                        new() { ProviderKey = "catalog-a", Capabilities = [ProviderCapabilities.ReleaseSearch] },
+                        new() { ProviderKey = "catalog-b", Capabilities = [ProviderCapabilities.ReleaseSearch] }
+                    ]
+                },
+                new()
+                {
+                    ConsumerId = "app-two",
+                    Providers = [new() { ProviderKey = "catalog-c", Capabilities = [ProviderCapabilities.ArtistSearch] }]
+                }
+            ]
+        };
+        var registry = new ConfiguredProviderRegistry(new TestOptionsMonitor<ProviderRegistryOptions>(options));
+
+        var provider = Assert.Single(await registry.GetAvailableProvidersAsync("app-one", CancellationToken.None));
+
+        Assert.Equal("catalog-a", provider.Key);
+        Assert.Equal("Catalog A", provider.DisplayName);
+        Assert.Equal("https://catalog-a.example/", provider.Website?.ToString());
+        Assert.Equal([ProviderCapabilities.ReleaseSearch], provider.Capabilities);
+    }
+
+    [Fact]
+    public async Task GrantsAreScopedToCapabilityAndConsumer()
+    {
+        var options = new ProviderRegistryOptions
+        {
+            Providers =
+            [
+                new() { Key = "catalog-a", DisplayName = "Catalog A", IsEnabled = true,
+                    Capabilities = [ProviderCapabilities.ReleaseSearch, ProviderCapabilities.ArtistSearch] }
+            ],
+            ApplicationGrants =
+            [
+                new()
+                {
+                    ConsumerId = "app-one",
+                    Providers = [new() { ProviderKey = "catalog-a", Capabilities = [ProviderCapabilities.ReleaseSearch] }]
+                }
+            ]
+        };
+        var registry = new ConfiguredProviderRegistry(new TestOptionsMonitor<ProviderRegistryOptions>(options));
+
+        var releaseProviders = await registry.GetEnabledProviderKeysAsync(
+            "app-one", ProviderCapabilities.ReleaseSearch, CancellationToken.None);
+        var artistProviders = await registry.GetEnabledProviderKeysAsync(
+            "app-one", ProviderCapabilities.ArtistSearch, CancellationToken.None);
+        var otherAppProviders = await registry.GetEnabledProviderKeysAsync(
+            "app-two", ProviderCapabilities.ReleaseSearch, CancellationToken.None);
+
+        Assert.Contains("catalog-a", releaseProviders);
+        Assert.Empty(artistProviders);
+        Assert.Empty(otherAppProviders);
+    }
+
+    private sealed class TestOptionsMonitor<T>(T value) : IOptionsMonitor<T>
+    {
+        public T CurrentValue => value;
+        public T Get(string? name) => value;
+        public IDisposable? OnChange(Action<T, string?> listener) => null;
+    }
+}
