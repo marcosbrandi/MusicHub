@@ -118,7 +118,7 @@ Do not silently decide:
 ## 9. Current Discovery API design
 
 - `docs/architecture/discovery-api-proposal.md` is a working proposal only, not an accepted ADR or stable public contract.
-- It proposes versioned artist/title/track search routes, an effective-provider endpoint, normalized provider-grouped results, provider-specific opaque continuation tokens and partial-failure reporting. Provider-grouped responses are the recommended shape because they preserve provenance, independent pagination and provider-level failure status; consumer UIs can flatten them locally. Entity-specific Artist/Title/Track DTOs are recommended over a single oversized result DTO. These recommendations remain unapproved.
+- It proposes versioned artist/release/track search routes, an effective-provider endpoint, normalized provider-grouped results, provider-specific opaque continuation tokens and partial-failure reporting. Provider-grouped responses are the recommended shape because they preserve provenance, independent pagination and provider-level failure status; consumer UIs can flatten them locally. Entity-specific Artist/Release/Track DTOs are recommended over a single oversized result DTO. These recommendations remain unapproved.
 - No provider has been selected and no live adapter is implemented.
 - Cross-project review on 2026-12-17 found that current Auth-Gateway master supports upstream OIDC identity federation, not generic music catalog API credentials or user-delegated music OAuth token custody. MusicHub must not reuse Auth-Gateway's OIDC provider registry/client allowlist as its music-provider registry/configuration. A separate integration capability and contract must be designed before implementation.
 - Discovery candidates remain unconfirmed; consumer applications own approval and persistence of catalog associations.
@@ -172,7 +172,7 @@ or MusicHub runtime capability was implemented by this decision.
 - Began a focused review branch `design/discovery-api-contract-review` from master commit `9b635d48691d01b3f58b5f672857c3e20d457d93`.
 - Expanded `docs/architecture/discovery-api-proposal.md` with candidate normalized fields for Artist/Title-or-Release/Track results, provider outcome semantics, pagination/validation recommendations, HTTP-versus-provider error handling and the consumer-authentication boundary.
 - These additions are recommendations for owner review only. They do not approve the public API contract or authorize endpoint/DTO implementation.
-- Key open decisions remain: route/entity naming for Title vs Release vs Album; final field set and nullability; status/error taxonomy; limits/token lifetime; behavior when no provider is enabled; Auth-Gateway consumer authentication contract; and provider API/terms validation.
+- The Release naming/route decision is approved. Remaining contract details are captured as consolidated recommendations in the proposal; they still require owner approval. Auth-Gateway consumer authentication contract and provider API/terms validation remain separate gates.
 - Current master scaffold remains marker-only for discovery; no live provider adapter or discovery endpoint was added.
 - Master CI run #16 passed for commit `9b635d48691d01b3f58b5f672857c3e20d457d93`. This is not validation of this design branch.
 
@@ -183,3 +183,10 @@ or MusicHub runtime capability was implemented by this decision.
 - Use `releases` in plural route/collection names; the search route is `POST /api/v1/discovery/releases/search`.
 - This is independent of RockPedia's `Title` domain model; do not import or rename RockPedia terminology into MusicHub.
 - Recorded in the Discovery API proposal on `design/discovery-api-contract-review` / PR #3. This approval is limited to public entity/route naming; remaining DTO fields, status/error taxonomy, pagination limits, authentication contract and provider validation remain under review. No Discovery endpoint or DTO implementation is authorized by this naming decision alone.
+
+
+## Discovery API contract recommendations — 2026-12-17
+
+- Consolidated the proposed first-contract baseline in docs/architecture/discovery-api-proposal.md on design/discovery-api-contract-review.
+- Recommendations (not yet approved): provider-grouped results; separate Artist/Release/Track request and result DTOs; provider statuses succeeded, unsupported, rateLimited, temporarilyUnavailable and failed; page size default 20 / maximum 50; opaque per-provider continuation tokens with 15-minute expiry; generic 403 for explicitly requested unavailable providers; HTTP 200 with empty results when no providers are eligible; provider detail lookup deferred from MVP.
+- These are recommendations only. No endpoint, DTO, authentication handler, persistence or provider adapter was implemented. The consumer authentication contract and real-provider API/terms validation remain open gates.
