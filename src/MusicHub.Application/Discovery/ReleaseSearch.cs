@@ -29,7 +29,7 @@ public interface IContinuationTokenProtector
         string searchFingerprint, string providerKey, out string providerToken);
 }
 
-public sealed class ProviderNotAvailableException : Exception;
+public sealed class ProviderNotAvailableException : Exception { }
 
 public sealed class InvalidDiscoveryRequestException(string code, string message) : Exception(message)
 {
@@ -54,8 +54,11 @@ public sealed class SearchReleasesHandler(
 
         var query = string.IsNullOrWhiteSpace(request.Query) ? null : request.Query.Trim();
         var context = request.Context;
-        if (query is null && context is null)
-            throw new InvalidDiscoveryRequestException("search_criteria_required", "A query or release context is required.");
+        if (query is null && (context is null ||
+            (string.IsNullOrWhiteSpace(context.ArtistName) && context.ReleaseYear is null &&
+             string.IsNullOrWhiteSpace(context.CountryCode) && string.IsNullOrWhiteSpace(context.Label) &&
+             string.IsNullOrWhiteSpace(context.CatalogNumber))))
+            throw new InvalidDiscoveryRequestException("search_criteria_required", "A query or meaningful release context is required.");
         if (context?.ReleaseYear is < 1000 or > 9999)
             throw new InvalidDiscoveryRequestException("invalid_release_year", "Release year must be between 1000 and 9999.");
         if (context?.CountryCode is { Length: > 0 } country && (country.Length != 2 || country.Any(c => !char.IsAsciiLetter(c))))
@@ -72,7 +75,7 @@ public sealed class SearchReleasesHandler(
         if (request.Providers is { Count: > 0 })
         {
             var requested = request.Providers.Select(p => p.Trim()).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
-            if (requested.Any(p => !enabledKeys.Contains(p) || !allProviders.ContainsKey(p)))
+            if (requested.Any(p => string.IsNullOrWhiteSpace(p) || !enabledKeys.Contains(p) || !allProviders.ContainsKey(p)))
                 throw new ProviderNotAvailableException();
             effectiveKeys = requested.Order(StringComparer.OrdinalIgnoreCase).ToArray();
         }
@@ -93,7 +96,8 @@ public sealed class SearchReleasesHandler(
         {
             cancellationToken.ThrowIfCancellationRequested();
             var provider = allProviders[key];
-            request.ContinuationTokens?.TryGetValue(key, out var protectedToken);
+            string? protectedToken = null;
+            request.ContinuationTokens?.TryGetValue(key, out protectedToken);
             string? providerToken = null;
             if (protectedToken is not null &&
                 !tokenProtector.TryUnprotect(protectedToken, consumerId, "releases.search", fingerprint, key, out providerToken))
