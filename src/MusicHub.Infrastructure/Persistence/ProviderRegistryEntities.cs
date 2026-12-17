@@ -1,0 +1,70 @@
+namespace MusicHub.Infrastructure.Persistence;
+
+public sealed class ProviderDefinitionEntity
+{
+    public Guid Id { get; set; }
+    public string ProviderKey { get; set; } = string.Empty;
+    public string DisplayName { get; set; } = string.Empty;
+    public string? Website { get; set; }
+    public bool IsEnabled { get; set; }
+    public DateTimeOffset CreatedAt { get; set; }
+    public DateTimeOffset UpdatedAt { get; set; }
+    public long Version { get; set; }
+    public List<ProviderCapabilityEntity> Capabilities { get; set; } = [];
+    public List<ApplicationProviderGrantEntity> Grants { get; set; } = [];
+}
+
+public sealed class ProviderCapabilityEntity
+{
+    public Guid Id { get; set; }
+    public Guid ProviderDefinitionId { get; set; }
+    public string CapabilityKey { get; set; } = string.Empty;
+    public ProviderDefinitionEntity Provider { get; set; } = null!;
+}
+
+public sealed class ConsumerApplicationEntity
+{
+    public Guid Id { get; set; }
+    public string DisplayName { get; set; } = string.Empty;
+    public bool IsEnabled { get; set; }
+    public DateTimeOffset CreatedAt { get; set; }
+    public DateTimeOffset UpdatedAt { get; set; }
+    public long Version { get; set; }
+    public List<ApplicationProviderGrantEntity> Grants { get; set; } = [];
+}
+
+public sealed class ApplicationProviderGrantEntity
+{
+    public Guid Id { get; set; }
+    public Guid ConsumerApplicationId { get; set; }
+    public Guid ProviderDefinitionId { get; set; }
+    public bool IsEnabled { get; set; }
+    public DateTimeOffset CreatedAt { get; set; }
+    public DateTimeOffset UpdatedAt { get; set; }
+    public DateTimeOffset? RevokedAt { get; set; }
+    public long Version { get; set; }
+    public ConsumerApplicationEntity ConsumerApplication { get; set; } = null!;
+    public ProviderDefinitionEntity Provider { get; set; } = null!;
+    public List<ApplicationProviderGrantCapabilityEntity> Capabilities { get; set; } = [];
+}
+
+public sealed class ApplicationProviderGrantCapabilityEntity
+{
+    public Guid Id { get; set; }
+    public Guid GrantId { get; set; }
+    public string CapabilityKey { get; set; } = string.Empty;
+    public ApplicationProviderGrantEntity Grant { get; set; } = null!;
+}
+
+public sealed class ProviderRegistryAuditEntryEntity
+{
+    public Guid Id { get; set; }
+    public DateTimeOffset OccurredAt { get; set; }
+    public string ActorSubject { get; set; } = string.Empty;
+    public string Action { get; set; } = string.Empty;
+    public string TargetType { get; set; } = string.Empty;
+    public string TargetId { get; set; } = string.Empty;
+    public string? CorrelationId { get; set; }
+    public string ChangesJson { get; set; } = "{}";
+    public string? Reason { get; set; }
+}
