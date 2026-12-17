@@ -175,3 +175,26 @@ Provider metadata/capabilities do not create runtime adapters. Adapter registrat
 7. Validate migrations, concurrency, audit atomicity, access isolation and CI; later perform Docker/Aspire integration validation.
 
 Until these gates are satisfied, PR #4's configuration-backed foundation remains the only implemented Provider Registry source, with empty defaults and closed-by-default consumer authentication.
+
+
+## 10. First persistence implementation slice — Draft PR #6
+
+The first EF Core/Npgsql persistence model is being introduced separately from the design proposal.
+
+Implemented in this slice:
+- EF Core entity mappings for provider definitions, provider capabilities, consumer applications, application grants, grant capabilities and append-only audit entries.
+- PostgreSQL-specific jsonb mapping for sanitized audit change data.
+- Unique indexes for provider keys, provider/capability pairs, consumer/provider grants and grant/capability pairs.
+- Foreign keys use restrictive delete behavior to preserve grant and audit history.
+- Application-managed Version properties are configured as EF Core concurrency tokens.
+- A DI extension registers MusicHubDbContext with Npgsql.
+- Infrastructure model tests verify table mappings, concurrency metadata and the audit jsonb column type.
+
+Explicitly not implemented in this slice:
+- No EF Core migration has been generated or committed, and no database has been created or migrated.
+- No database seeding or configuration-to-database cutover is performed.
+- No PostgreSQL implementation is wired behind IProviderRegistry or IConsumerProviderAccess.
+- No consumer identity binding is added. The existing provisional client_id/NameIdentifier extraction must not be treated as the final Auth-Gateway contract.
+- No admin commands/endpoints, audit-writing workflow, UI or runtime adapter registry are introduced.
+
+The last two omissions are intentional. Until a reviewed Auth-Gateway identity-binding contract exists, grants can be represented using an internal ConsumerApplicationId, but the runtime cannot safely resolve the authenticated consumer to that internal ID. The configuration-backed registry therefore remains the active implementation. The next implementation gate is migration generation/validation, followed by a separately reviewed identity-binding and registry source-transition design.

@@ -238,3 +238,16 @@ This section supersedes earlier status statements above that described the Disco
 - Design refinement: grants should reference an internal immutable ConsumerApplicationId, not a bare/unqualified client_id. A ConsumerApplication identity binding must be scoped by trusted issuer/authority plus exact application/client identifier after the Auth-Gateway contract is reviewed. The effective consumer application is resolved server-side from the validated principal; caller-supplied IDs never authorize access. This is a proposed model only and does not assume Auth-Gateway claim names or token semantics.
 - Repository review confirmed the existing Application boundary is reusable: IProviderRegistry and IConsumerProviderAccess are already consumed by Discovery, while ConfiguredProviderRegistry is Infrastructure-only. PostgreSQL can replace the implementation behind these ports without coupling Discovery handlers to EF Core. The current code does not yet verify runtime adapter registration; future effective availability must also include code-registered adapter support.
 - PR #5 has no associated pull_request workflow run for head f95ed8a4ab1f10cf4160743ad1103e1bea04fe9b; the documentation change did not trigger CI. No CI success is claimed for PR #5.
+
+
+## PostgreSQL Provider Registry persistence model — 2026-12-17
+
+- New branch `feature/provider-registry-postgres`, based on Draft PR #5 head `baff3505aef11a5a1d1dd92e598cf74ba49eed19`; intended as Draft PR #6 stacked on PR #5. PRs #3–#5 remain open and unmerged; master is unchanged.
+- Added central package version `Npgsql.EntityFrameworkCore.PostgreSQL` 11.0.0 and referenced it from MusicHub.Infrastructure.
+- Added EF Core persistence entities and mappings for ProviderDefinition, ProviderCapability, ConsumerApplication, ApplicationProviderGrant, ApplicationProviderGrantCapability and ProviderRegistryAuditEntry.
+- Mappings include unique provider keys and capability/grant indexes, restrictive foreign keys, application-managed Version concurrency tokens and PostgreSQL jsonb audit changes.
+- Added `AddMusicHubPersistence(connectionString)` registration extension and Infrastructure model tests for table mappings, concurrency metadata and jsonb mapping.
+- This is a persistence-model foundation only. No EF Core migration, schema creation, seed, PostgreSQL repository implementation, runtime DI cutover, admin endpoints, audit mutation workflow or MudBlazor UI is included yet.
+- Important architecture constraint: grants reference internal immutable ConsumerApplication IDs, but no trusted issuer/client identity binding is implemented. The current provisional `client_id`/`NameIdentifier` extraction is not an approved Auth-Gateway contract. Therefore the DB-backed implementation is not wired behind `IProviderRegistry`/`IConsumerProviderAccess`; configuration remains the active registry source until the identity contract and source transition are reviewed.
+- No local build, Docker or Aspire run is claimed. CI status must be checked against the exact PR #6 head after opening the PR.
+- Next step: verify GitHub Actions CI for PR #6, resolve any compile/test failures, then generate and validate EF Core migrations before considering runtime database wiring. Do not modify Auth-Gateway or AI-Gateway.
