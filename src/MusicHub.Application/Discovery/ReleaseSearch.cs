@@ -69,12 +69,13 @@ public sealed class SearchReleasesHandler(
             throw new InvalidDiscoveryRequestException("invalid_page_size", $"Page size must be between 1 and {MaximumPageSize}.");
 
         var allProviders = providers.ToDictionary(p => p.Provider.Key, StringComparer.OrdinalIgnoreCase);
-        var enabledKeys = await access.GetEnabledProviderKeysAsync(consumerId, cancellationToken);
+        var grantedKeys = await access.GetEnabledProviderKeysAsync(consumerId, cancellationToken);
+        var enabledKeys = new HashSet<string>(grantedKeys, StringComparer.OrdinalIgnoreCase);
         var effectiveKeys = enabledKeys.Where(allProviders.ContainsKey).Order(StringComparer.OrdinalIgnoreCase).ToArray();
 
         if (request.Providers is { Count: > 0 })
         {
-            var requested = request.Providers.Select(p => p.Trim()).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+            var requested = request.Providers.Select(p => p?.Trim() ?? string.Empty).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
             if (requested.Any(p => string.IsNullOrWhiteSpace(p) || !enabledKeys.Contains(p) || !allProviders.ContainsKey(p)))
                 throw new ProviderNotAvailableException();
             effectiveKeys = requested.Order(StringComparer.OrdinalIgnoreCase).ToArray();
@@ -129,10 +130,38 @@ public sealed class SearchReleasesHandler(
             var continuation = result.ContinuationToken is null ? null :
                 tokenProtector.Protect(consumerId, "releases.search", fingerprint, key,
                     result.ContinuationToken, DateTimeOffset.UtcNow.Add(TokenLifetime));
-            results.Add(result with { ContinuationToken = continuation });
+            results.Add(result with
+            {
+                Provider = provider.Provider,
+                Status = Enum.IsDefined(result.Status) ? result.Status : ProviderSearchStatus.Failed,
+                Error = SanitizeError(result.Status, result.Error),
+                ContinuationToken = continuation,
+                Items = result.Items ?? []
+            });
         }
 
         return new(results, correlationId);
+    }
+
+    private static ProviderError? SanitizeError(ProviderSearchStatus status, ProviderError? error)
+    {
+        if (status == ProviderSearchStatus.Succeeded || status == ProviderSearchStatus.Unsupported)
+            return null;
+
+        var code = status switch
+        {
+            ProviderSearchStatus.RateLimited => "provider_rate_limited",
+            ProviderSearchStatus.TemporarilyUnavailable => "provider_unavailable",
+            _ => "provider_error"
+        };
+        var message = status switch
+        {
+            ProviderSearchStatus.RateLimited => "The provider rate limit was reached.",
+            ProviderSearchStatus.TemporarilyUnavailable => "The provider is temporarily unavailable.",
+            _ => "The provider could not complete the search."
+        };
+        var retryAfter = error?.RetryAfterSeconds is >= 0 and <= 3600 ? error.RetryAfterSeconds : null;
+        return new ProviderError(code, message, retryAfter);
     }
 
     private static string CreateFingerprint(string? query, ReleaseSearchContext? context,
