@@ -37,7 +37,8 @@ The initial modular-monolith solution is scaffolded under src/ with Domain, Appl
 - [Foundation and current decisions](docs/architecture/foundation.md) — project scope, boundaries, provider integration, configuration, security requirements and open decisions.
 - [Auth-Gateway integration boundary](docs/architecture/auth-gateway-integration.md) — future Other Providers integration, responsibility split, security invariants and delivery gates.
 - [Discovery API proposal](docs/architecture/discovery-api-proposal.md) — owner-approved Discovery API contract and the first Release search vertical slice.
-- [Provider Registry](docs/architecture/provider-registry.md) — provider definitions, capabilities, per-application grants and configuration-backed initial registry.\n- [Provider Registry persistence/admin design](docs/architecture/provider-registry-persistence-admin.md) — proposed PostgreSQL model, authorization boundary, audit and MudBlazor administration workflow (owner review pending).
+- [Provider Registry](docs/architecture/provider-registry.md) — provider definitions, capabilities, per-application grants and configuration-backed initial registry.
+- [Provider Registry persistence/admin design](docs/architecture/provider-registry-persistence-admin.md) — proposed PostgreSQL model, authorization boundary, audit and MudBlazor administration workflow (owner review pending).
 - [Accepted solution structure](docs/architecture/solution-structure-proposal.md) — project boundaries and repository layout, accepted by ADR-0001.
 - [Architecture decision ADR-0001](docs/decisions/ADR-0001-initial-solution-architecture.md) — modular-monolith architecture and project dependency rules.
 - [Build and run](docs/development/build-and-run.md)
@@ -46,7 +47,7 @@ The initial modular-monolith solution is scaffolded under src/ with Domain, Appl
 
 ## Current status
 
-The initial solution structure and development shell are scaffolded. The approved Discovery API contract and first Release search vertical slice are in Draft PR #3. The configuration-backed Provider Registry foundation, capability-scoped application grants and authenticated provider catalog endpoint are in Draft PR #4; its GitHub Actions run #35 passed Restore, Build and Test for head 4d01b07036b053d066b0d062a71f1c4dc9310bab. The default registry is empty and consumer authentication remains closed by default. PR #5 proposes (but does not implement) PostgreSQL persistence, administrative authorization, audit history and a MudBlazor management UI. No local build, Docker or Aspire run is claimed.
+The initial solution structure and development shell are scaffolded. The approved Discovery API contract and first Release search vertical slice are in Draft PR #3. The configuration-backed Provider Registry foundation is in Draft PR #4; CI run #35 passed Restore, Build and Test for its recorded head. Draft PR #5 documents the proposed persistent registry and administration model. Draft PR #6 adds the first EF Core/Npgsql persistence model for provider definitions, capabilities, consumer applications, grants, grant capabilities and audit entries, plus model-level tests. PR #6 does not yet add migrations, seed data, a PostgreSQL-backed registry implementation or API wiring; the configuration-backed registry remains the active runtime source. Consumer authentication remains closed by default. No local build, Docker or Aspire run is claimed.
 
 ## License
 
