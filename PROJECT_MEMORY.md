@@ -2,17 +2,20 @@
 
 **Canonical repository:** https://github.com/marcosbrandi/MusicHub  
 **Default/canonical branch:** `master`  
-**Status:** Architecture decision accepted; scaffold not yet created  
+**Status:** Architecture accepted; public visibility approved but release preparation pending; scaffold not yet created  
 **Last reconciled:** 2026-12-17
 
 ## 1. Repository state
 
-- Repository: private GitHub repository `marcosbrandi/MusicHub`.
+- Repository: GitHub repository `marcosbrandi/MusicHub`; currently private. The project owner approved changing it to public after release preparation.
 - Default branch: `master` (verified through GitHub repository metadata).
 - Branches observed during initial setup: `master` and `main`; `master` is canonical. Do not delete `main` without explicit authorization.
 - Initial README commit: `2a3d3996c1c1b9dc8e78b6c48c992cac46c0fb88`.
 - Initial documentation foundation was added to `master` in subsequent commits.
 - Architecture decision ADR-0001 was added on 2026-12-17.
+- Public visibility was approved on 2026-12-17; repository remains private pending license confirmation and final publication steps.
+- A pre-publication review of the current tracked tree found documentation only and no obvious credentials or private runtime configuration. Existing commit metadata contains the author's email and will be visible if published.
+- MIT is the recommended license to match RockPedia, but it has not yet been approved or added.
 - No solution, projects, tests, provider adapters or runtime workflows have been scaffolded yet.
 
 The branch map and commit SHAs must be refreshed after every repository write. Do not treat this snapshot as current after subsequent commits.
@@ -76,7 +79,7 @@ The initial architecture is a modular monolith. No project per provider, no sepa
 | `master` set as default branch | Verified |
 | Foundation document | Added |
 | Solution structure | Accepted in ADR-0001 |
-| README | Expanded |
+| README | Updated to reflect accepted architecture and implementation status |
 | Repository instructions | Initial `AGENTS.md` added |
 | Persistent project memory | Initialized and reconciled |
 | Solution and projects | Not started |
@@ -112,7 +115,15 @@ Do not silently decide:
 5. Add CI build/test validation for pull requests and `master`.
 6. Design Discovery contracts and provider configuration as separate decisions before implementing live providers.
 
-## 9. Update protocol
+## 9. Public-release preparation
+
+- Public visibility is approved but has not been applied; the repository is currently private.
+- Confirm the MusicHub license before publication. MIT is recommended to match RockPedia, but is not yet approved.
+- Existing commit author metadata includes an email address; publication exposes it. Do not rewrite history without explicit authorization.
+- Re-run the content/history review after adding the license or any further files.
+- The available GitHub integration supports repository metadata reads but does not expose a repository-visibility update operation. If no authorized settings operation becomes available, the owner must change visibility in GitHub repository settings.
+
+## 10. Update protocol
 
 For every substantive change:
 - Update this file on the branch where the work occurs.
