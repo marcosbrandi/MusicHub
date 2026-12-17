@@ -76,7 +76,7 @@ public sealed class ReleaseSearchTests
     private sealed class FakeAccess(IEnumerable<string> enabled) : IConsumerProviderAccess
     {
         public Task<IReadOnlySet<string>> GetEnabledProviderKeysAsync(
-            string consumerId, CancellationToken cancellationToken) =>
+            string consumerId, string capability, CancellationToken cancellationToken) =>
             Task.FromResult<IReadOnlySet<string>>(new HashSet<string>(enabled, StringComparer.OrdinalIgnoreCase));
     }
 
