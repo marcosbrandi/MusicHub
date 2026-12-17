@@ -57,6 +57,20 @@ The initial known capability vocabulary remains artists.search, releases.search 
 
 A grant capability must also be declared by its provider and supported by a registered runtime adapter. Effective access is the intersection of provider global enablement, declared capability, enabled application grant, granted capability and runtime adapter availability.
 
+### ConsumerApplication (identity mapping — proposed prerequisite)
+
+A grant must target a stable MusicHub application record, not an arbitrary string copied from a request or an unqualified OIDC `client_id`.
+
+Proposed logical record:
+- Internal immutable `ConsumerApplicationId` (opaque stable identifier).
+- Display name and lifecycle state.
+- Trusted identity binding(s), added only after the Auth-Gateway contract is reviewed. A binding must be scoped by the trusted issuer/authority and the exact application/client identifier, not by a bare client ID alone.
+- Created/updated timestamps and concurrency version.
+
+`ApplicationProviderGrant` should reference `ConsumerApplicationId` by foreign key. The API derives the effective consumer application from a validated authenticated principal and a server-side identity-binding lookup. It never accepts the effective consumer ID as authorization evidence from a caller-supplied body, query string or route value.
+
+This is a proposed model, not a claim about the current Auth-Gateway token contract. The exact issuer, audience, claim names, client registration and identity-binding lifecycle remain unresolved until a versioned contract is reviewed. No MusicHub code should guess those values.
+
 ### ProviderRegistryAuditEntry
 Append-only administrative history:
 - Audit entry ID and UTC timestamp.
