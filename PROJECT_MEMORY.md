@@ -2,7 +2,7 @@
 
 **Canonical repository:** https://github.com/marcosbrandi/MusicHub  
 **Default/canonical branch:** `master`  
-**Status:** Public repository; MIT-licensed; architecture accepted; scaffold not yet created  
+**Status:** Public repository; MIT-licensed; initial solution scaffold committed; local build/run validation pending  
 **Last reconciled:** 2026-12-17
 
 ## 1. Repository state
@@ -16,10 +16,10 @@
 - Public visibility was applied by the owner and verified on 2026-12-17. The repository is now public.
 - MIT was approved and added as `LICENSE` in commit `0184bc863fa04d1bc4da759cbc7554c83ebffc84`; README license reference updated in `7ff72e1383c74b57da7c0e68445def7066fa24cb`.
 - Foundation publication notes updated in `391dcd5f263adebd99974950372ca13c95513fd2`.
-- Pre-publication review of tracked files and available commit history found documentation only and no obvious credentials or private runtime configuration. Existing commit author metadata includes an email address and will be visible if published.
-- No solution, projects, tests, provider adapters or runtime workflows have been scaffolded yet.
+- Pre-publication review of the initial tracked files/history found no obvious credentials or private runtime configuration. Existing commit author metadata includes an email address and is public.
+- Initial scaffold commits: 4e2a973 (solution baseline), 7b5ab85 (core/API projects), 43e687b (Blazor shell), f4bbb34 (AppHost/test projects), da94b7e (assembly markers/error page), c5a1764 (smoke tests/development guide).
 
-The branch map and commit SHAs must be refreshed after every repository write. Do not treat this snapshot as current after subsequent commits.
+The latest scaffold commit is c5a1764c8e3c445bf3c95298e471308e225289ea. The scaffold has not been built or run locally; do not report it as tested or production-ready. Refresh branch head after future writes.
 
 ## 2. Product and architecture authority
 
@@ -83,14 +83,14 @@ The initial architecture is a modular monolith. No project per provider, no sepa
 | README | Updated to reflect accepted architecture and implementation status |
 | Repository instructions | Initial `AGENTS.md` added |
 | Persistent project memory | Initialized and reconciled |
-| Solution and projects | Not started |
+| Solution and projects | Scaffolded |
 | API contracts/routes | Open design |
 | Provider capability taxonomy | Open design |
 | Provider configuration schema | Open design |
 | Initial provider selection | Requires official API/terms validation |
 | Auth-Gateway integration contract | Requires cross-project verification |
-| CI/build/test workflows | Not started |
-| Docker/Aspire scaffold | Not started |
+| CI build/test workflows | Not started |
+| Docker/Aspire scaffold | Scaffolded; local validation pending |
 
 ## 7. Remaining design and validation gates
 
@@ -111,8 +111,8 @@ Do not silently decide:
 
 1. Verify the installed/released .NET 11 SDK and Aspire tooling available for the scaffold target.
 2. Inspect current Auth-Gateway contracts before defining authentication integration.
-3. Create the initial `.slnx`, project references, root build properties, SDK pin and test projects.
-4. Add Docker + Aspire development orchestration for API, Web and PostgreSQL.
+3. Run local restore/build/test and resolve any compile or package issues.
+4. Validate the Aspire topology with Docker and inspect the API and Web endpoints.
 5. Add CI build/test validation for pull requests and `master`.
 6. Design Discovery contracts and provider configuration as separate decisions before implementing live providers.
 
