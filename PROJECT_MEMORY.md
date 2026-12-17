@@ -19,7 +19,7 @@
 - Pre-publication review of the initial tracked files/history found no obvious credentials or private runtime configuration. Existing commit author metadata includes an email address and is public.
 - Initial scaffold commits: 4e2a973 (solution baseline), 7b5ab85 (core/API projects), 43e687b (Blazor shell), f4bbb34 (AppHost/test projects), da94b7e (markers/error page), c5a1764 (smoke tests/development guide), f9f95ef (marker syntax correction), 8b4522f (Aspire .NET project integration), 29739ea (CI workflow), ad4a176 (README status), f2b6df8 (memory reconciliation), ba2eb54 (CI reconciliation), 5f83444 (Blazor layout correction), a9d42f9 (memory reconciliation), d1ae73d (CI diagnosis reconciliation).
 
-The latest verified branch head before this documentation update is d1ae73d08a3319df864f863b00fa73137b258758. Initial CI runs failed during Build because MainLayout lacked LayoutComponentBase inheritance; this was corrected in commit 5f83444. GitHub Actions run #7 for d1ae73d completed successfully on 2026-12-17: Restore, Build and Test all passed. This validates the repository on GitHub-hosted Ubuntu/.NET 11 CI. No local build, Docker run or Aspire topology validation has been performed; the scaffold is not yet production-ready.
+The latest verified CI-tested commit is d1ae73d08a3319df864f863b00fa73137b258758. Subsequent documentation-only proposal updates are recorded separately and trigger their own CI runs. Initial CI runs failed during Build because MainLayout lacked LayoutComponentBase inheritance; this was corrected in commit 5f83444. GitHub Actions run #7 for d1ae73d completed successfully on 2026-12-17: Restore, Build and Test all passed. This validates the repository on GitHub-hosted Ubuntu/.NET 11 CI. No local build, Docker run or Aspire topology validation has been performed; the scaffold is not yet production-ready.
 
 ## 2. Product and architecture authority
 
@@ -109,7 +109,7 @@ Do not silently decide:
 
 ## 8. Next steps
 
-1. Review the proposed Discovery API contract in [discovery-api-proposal.md](docs/architecture/discovery-api-proposal.md); it is not yet approved.
+1. Review and approve/revise the provider-grouped response recommendation and route/DTO shape in [discovery-api-proposal.md](docs/architecture/discovery-api-proposal.md); it remains a proposal.
 2. Inspect current Auth-Gateway contracts before defining consumer authentication integration.
 3. Finalize Discovery DTOs, pagination and capability semantics before implementing endpoints.
 4. Validate official provider APIs and terms before selecting live integrations.
@@ -118,7 +118,7 @@ Do not silently decide:
 ## 9. Current Discovery API design
 
 - `docs/architecture/discovery-api-proposal.md` is a working proposal only, not an accepted ADR or stable public contract.
-- It proposes versioned artist/title/track search routes, an effective-provider endpoint, normalized provider-grouped results, provider-specific opaque continuation tokens and partial-failure reporting.
+- It proposes versioned artist/title/track search routes, an effective-provider endpoint, normalized provider-grouped results, provider-specific opaque continuation tokens and partial-failure reporting. Provider-grouped responses are the recommended shape because they preserve provenance, independent pagination and provider-level failure status; consumer UIs can flatten them locally. Entity-specific Artist/Title/Track DTOs are recommended over a single oversized result DTO. These recommendations remain unapproved.
 - No provider has been selected and no live adapter is implemented.
 - Discovery candidates remain unconfirmed; consumer applications own approval and persistence of catalog associations.
 

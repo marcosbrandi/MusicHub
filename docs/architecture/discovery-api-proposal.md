@@ -119,14 +119,14 @@ Proposed response shape:
 ```
 
 Important semantics:
-- Results remain grouped by provider in the first version. This avoids pretending that MusicHub has established cross-provider identity or deduplicated recordings.
+- **Recommended default: keep results grouped by provider.** This preserves provenance, independent paging and provider-level status. It also avoids implying that MusicHub has established cross-provider identity or deduplicated recordings.
 - Each provider result includes its own continuation token and status. A timeout or quota response from one provider must not erase successful results from another.
 - Provider-level statuses should distinguish at least succeeded, unavailable/temporarily failed, rate-limited and unsupported capability. The final enum and error schema remain open.
 - Missing metadata stays null/absent. MusicHub must not fabricate ISRC, release dates, track numbers, artwork or durations.
 - `externalId` and `url` identify the provider's specific item/recording. They do not prove equivalence to a composition or consumer catalog entity.
 - Raw provider payloads are not returned in public responses by default. Diagnostics may retain a sanitized, access-controlled trace separately.
 
-The normalized item should be a small common DTO. Entity-specific fields may be represented by distinct Artist, Title and Track result DTOs rather than one overly broad DTO; this is an implementation-level contract decision to settle before coding.
+The normalized item should use entity-specific contracts: `ArtistSearchResult`, `TitleSearchResult` and `TrackSearchResult` (names illustrative). Because each route already identifies the searched entity type, repeating `entityType` on every item is unnecessary. Shared provider identity and common metadata can be factored into small reusable value contracts, without forcing unrelated fields into one oversized DTO.
 
 ## 5. Provider capability discovery
 
@@ -135,6 +135,17 @@ The normalized item should be a small common DTO. Entity-specific fields may be 
 A provider's capability list should distinguish search support by entity type (artists, titles, tracks) and may later include detail lookup, artwork, identifiers and user-authorized features. The taxonomy is not finalized by this proposal.
 
 The consumer's configured provider list remains the allowlist. A caller cannot invoke a provider merely by naming it in a request.
+
+## 5.1 Response-shape alternatives and recommendation
+
+Two shapes were considered:
+
+1. **Provider-grouped response (recommended):** one entry per provider, each with its own items, status and continuation token. This makes partial failure and independent paging explicit and preserves the source of every candidate.
+2. **One flattened result list:** simpler for a consumer UI to bind, but requires a separate provider-outcome collection and still cannot provide one meaningful global ordering or page cursor across providers with different ranking and pagination rules. It also makes it easier for consumers to overlook provider-level failures or provenance.
+
+The API should return the provider-grouped form. A consumer that wants a unified list can flatten the groups locally while retaining provider metadata on every item. MusicHub should not globally sort, deduplicate or merge results across providers in the initial contract.
+
+This is a recommendation in the proposal, not an accepted decision. The user/project owner must approve the public contract before implementation.
 
 ## 6. Pagination and partial failure
 
@@ -177,8 +188,8 @@ No UI or reusable Blazor component should be coupled to unreviewed discovery DTO
 ## 9. Decisions still required
 
 - Approve or revise route names and the split between artists, titles and tracks.
-- Decide whether the initial response remains provider-grouped or is globally flattened with explicit provider outcomes.
-- Set the normalized fields for each entity result type.
+- Approve the recommended provider-grouped response or request a flattened alternative.
+- Approve distinct Artist/Title/Track result DTOs and their normalized fields.
 - Decide exact capability taxonomy and status/error enums.
 - Set page-size limits and continuation-token lifetime.
 - Decide whether provider detail endpoints are needed in the first consumer workflow.
