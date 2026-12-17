@@ -32,11 +32,16 @@ The canonical integration branch is `master`.
 
 The initial modular-monolith solution is scaffolded under src/ with projects for Domain, Application, Infrastructure, Contracts, API, Client, Blazor, Web and Aspire AppHost. Test projects are under tests/.
 
+## Solution projects
+
+The initial modular-monolith solution is scaffolded under src/ with Domain, Application, Infrastructure, Contracts, API, Client, Blazor, Web and Aspire AppHost projects. Five test projects are under tests/.
+
 ## Project documentation
 
 - [Foundation and current decisions](docs/architecture/foundation.md) — project scope, boundaries, provider integration, configuration, security requirements and open decisions.
 - [Accepted solution structure](docs/architecture/solution-structure-proposal.md) — project boundaries and repository layout, accepted by ADR-0001.
 - [Architecture decision ADR-0001](docs/decisions/ADR-0001-initial-solution-architecture.md) — modular-monolith architecture and project dependency rules.
+- [Build and run](docs/development/build-and-run.md)
 - [Build and run](docs/development/build-and-run.md)
 - [Project memory](PROJECT_MEMORY.md) — repository state, verified work, decisions, branch status and next steps.
 - [Agent and contributor instructions](AGENTS.md) — repository workflow and engineering constraints.
