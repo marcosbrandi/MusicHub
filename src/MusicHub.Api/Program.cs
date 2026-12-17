@@ -15,8 +15,11 @@ builder.Services.AddAuthentication(ConsumerAuthenticationDefaults.Scheme)
 builder.Services.AddAuthorization();
 builder.Services.ConfigureHttpJsonOptions(options =>
     options.SerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter()));
-builder.Services.Configure<ProviderRegistryOptions>(
-    builder.Configuration.GetSection(ProviderRegistryOptions.SectionName));
+builder.Services.AddOptions<ProviderRegistryOptions>()
+    .Bind(builder.Configuration.GetSection(ProviderRegistryOptions.SectionName))
+    .Validate(ProviderRegistryOptionsValidator.IsValid,
+        "Provider registry configuration contains duplicate keys, invalid capabilities, invalid URLs or inconsistent grants.")
+    .ValidateOnStart();
 builder.Services.AddSingleton<ConfiguredProviderRegistry>();
 builder.Services.AddSingleton<IConsumerProviderAccess>(services =>
     services.GetRequiredService<ConfiguredProviderRegistry>());
