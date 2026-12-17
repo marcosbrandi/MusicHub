@@ -9,7 +9,7 @@ public sealed class ConfiguredProviderRegistry(
     IOptionsMonitor<ProviderRegistryOptions> options) : IProviderRegistry, IConsumerProviderAccess
 {
     public Task<IReadOnlyList<ProviderSummary>> GetAvailableProvidersAsync(
-        string consumerId, CancellationToken cancellationToken)
+        string consumerId, string capability, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
         var configuration = options.CurrentValue;
