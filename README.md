@@ -32,11 +32,12 @@ The canonical integration branch is `master`.
 ## Project documentation
 
 - [Foundation and current decisions](docs/architecture/foundation.md) — project scope, boundaries, provider integration, configuration, security requirements and open decisions.
+- [Solution structure proposal](docs/architecture/solution-structure-proposal.md) — proposed project boundaries and repository layout; awaiting owner approval.
 - [Project memory](PROJECT_MEMORY.md) — repository state, verified work, decisions, branch status and next steps.
 - [Agent and contributor instructions](AGENTS.md) — repository workflow and engineering constraints.
 
 ## Current status
 
-Repository foundation and documentation are being established. The solution layout, API contracts, provider capability model, initial provider set and Auth-Gateway integration contract remain subject to the design/validation gates recorded in the foundation document.
+Repository foundation and documentation are being established. The solution structure is documented as a proposal and has not yet been approved or scaffolded. API contracts, provider capabilities, the initial provider set and Auth-Gateway integration remain subject to the design/validation gates recorded in the foundation document.
 
 No provider integration or production runtime should be considered implemented until it is present in the repository and validated.
