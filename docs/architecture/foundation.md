@@ -128,8 +128,9 @@ Auth-Gateway is the shared platform for consumer application identity and
 authentication, and is intended to evolve into a flexible, extensible
 platform for managing external providers of different categories. Its
 scope is not restricted to identity providers: it may centrally manage
-identity providers, music providers and future external-service
-providers.
+Identity Providers and Other Providers. Other Providers covers every
+non-identity external service, including music, payments, storage,
+messaging and arbitrary APIs; it is not a music-specific category.
 
 The architecture must use a common provider-management foundation
 (registration, configuration, enablement, secure credential references,
@@ -142,10 +143,10 @@ remains the first supported provider category. Its OIDC discovery,
 authorization-code sign-in, ExternalIdentity records and per-client
 identity-provider allowlist remain valid for identity federation. They
 must not be mistaken for MusicHub catalog-provider configuration or
-music API authorization.
+authorization to non-identity external services.
 
-For MusicHub, the planned Auth-Gateway capabilities include two distinct
-authorization modes:
+For MusicHub, the planned Auth-Gateway Other Providers capabilities include
+two distinct authorization modes:
 
 1. **Application-level provider credentials:** credentials used by
    MusicHub to access a provider API on behalf of a consumer application,
@@ -160,7 +161,8 @@ These capabilities must be separate from the consumer application's
 own Auth-Gateway login session and from upstream OIDC identity
 federation. A music provider may support public track URLs or catalog
 search without requiring a personal user connection; personal
-authorization is optional and capability-dependent.
+authorization is optional and capability-dependent. Music services are
+classified under Other Providers, not as a separate top-level category.
 
 MusicHub must consume the appropriate Auth-Gateway contracts rather
 than reusing the OIDC identity-provider allowlist as its music-provider
@@ -479,8 +481,8 @@ The design should address:
 -   Separation of application credentials from user-delegated tokens.
 -   Secret isolation and an explicitly chosen credential-management
     boundary. Do not assume the current Auth-Gateway OIDC provider
-    registry manages MusicHub API credentials or user music-provider
-    tokens.
+    registry manages MusicHub API credentials or user-delegated tokens
+    for Other Providers.
 -   Provider endpoint validation and SSRF prevention.
 -   Timeouts, retries, rate limits and quotas.
 -   Provider-specific failure handling.
@@ -543,8 +545,9 @@ actual RockPedia solution structure and conventions.
     connected providers.
 10. Public links should not require personal OAuth where the provider
     supports public access.
-11. Auth-Gateway manages application authentication, provider
-    credentials/authorization and user-delegated token lifecycle.
+11. Auth-Gateway is the central identity provider for consumer applications
+    and is intended to manage Other Provider credentials/authorization and
+    user-delegated token lifecycle through separate capability contracts.
 12. RockPedia administrators need direct, non-AI search with checklist
     selection and explicit import/save.
 13. RockPedia's AI agents remain RockPedia-specific and use AI-Gateway.
@@ -609,18 +612,23 @@ every proposed detail has been finalized.**
 - GitHub repository metadata confirms `visibility: public` and `default_branch: master`.
 
 
-## Auth-Gateway as a multi-category provider platform — 2026-12-17
+## Auth-Gateway as a central identity and provider platform — 2026-12-17
 
-The project decision is that Auth-Gateway may manage more than identity
-providers. It is intended to support a flexible provider platform with
-a shared management foundation and category-specific adapters. Identity
-providers (OIDC) remain one category; music providers are another;
-additional categories may be introduced later. This is a strategic
-architecture direction, not a claim that these capabilities are already
-implemented in Auth-Gateway.
+The owner confirmed that any application requiring authentication should
+be able to register with Auth-Gateway and use it as its central identity
+provider. Auth-Gateway federates upstream authentication through Identity
+Providers and issues its own downstream tokens to consumer applications.
+
+The two top-level provider categories are Identity Providers and Other
+Providers. Other Providers means every external provider that is not an
+Identity Provider; music services are one example, not a separate top-level
+category. A future first-party API that authenticates people is an Identity
+Provider; a business API consumed by applications is an Other Provider,
+even when it uses OAuth.
 
 For MusicHub, keep application-level provider credentials distinct from
 user-delegated provider account authorization. Neither should be
 conflated with consumer application login or upstream OIDC federation.
-The detailed generic provider model and contracts remain open for joint
-design.
+The generalized provider model, explicit consumer grants, credential
+custody and token contracts remain open for joint design. The Auth-Gateway
+OIDC registry must not be reused as the MusicHub Other Providers registry.
