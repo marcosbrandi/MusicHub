@@ -68,12 +68,12 @@ A common request shape is proposed for all three search operations:
 ```
 
 Contract rules:
-- `query` is optional when sufficient structured context is supplied; validation must require at least one useful search input.
-- `providers` is optional. If omitted, search all providers enabled for the application and supporting that search capability. If supplied, it is an intersection with the application's enabled-provider allowlist; it can never expand permissions.
-- Context fields are optional and are hints, not assertions. Unsupported fields are ignored by a provider adapter and must not cause invented values.
-- The same common request can be specialized by entity route. Irrelevant context fields may be ignored or rejected consistently; the exact validation policy remains open.
-- `pageSize` is a requested maximum, subject to server/provider limits.
-- `continuationTokens` is opaque to consumers and holds independent continuation state per provider. Consumers must treat it as an uninterpreted value and pass it back unchanged.
+- Each route should have an entity-specific request DTO, sharing only a small common envelope (query, providers, pageSize, continuationTokens). Entity-specific context belongs in a typed context object; avoid one oversized context DTO full of irrelevant nullable fields.
+- query may be omitted only when route-specific context contains useful search criteria. Reject an empty query with no meaningful context.
+- providers is optional. If omitted, search all providers enabled for the application and supporting that capability. If supplied, it is intersected with the application's enabled-provider allowlist and can never expand permissions.
+- Context fields are optional hints, not assertions. Unsupported fields are ignored; malformed supplied values are rejected at the API boundary.
+- pageSize defaults to 20 and is capped at 50 by MusicHub.
+- continuationTokens is an opaque map keyed by provider key. Consumers pass each token back unchanged; pagination advances independently per provider.
 
 Release is the public MusicHub catalog concept; it is intentionally independent of RockPedia's domain terminology. The exact field set should be kept focused on useful cross-provider search hints. Provider-specific parameters should not leak into the common request DTO.
 
@@ -152,11 +152,12 @@ This is a recommendation in the proposal, not an accepted decision. The user/pro
 Providers expose different pagination models. The public API should not force consumers to understand provider-specific page numbers, offsets or cursors.
 
 Proposal:
-- MusicHub wraps each provider's pagination state in an opaque continuation token.
-- Tokens are scoped to the consumer application, operation, query/context and provider set; callers must not be able to alter their contents.
+- MusicHub wraps each provider's pagination state in an opaque, integrity-protected continuation token.
+- Tokens are scoped to the authenticated consumer, operation, normalized query/context, effective provider set and expiry; they cannot be reused with a different search or consumer.
 - Each provider advances independently. A consumer can continue successful provider streams even if another provider failed.
-- A provider that returns no continuation state is considered complete.
-- The server enforces a maximum page size, token lifetime and token size.
+- A provider that returns no continuation state is complete; failed providers receive no token unless safely resumable.
+- Recommended defaults: page size 20, hard maximum 50, token lifetime 15 minutes. These are MusicHub limits, not promises about upstream limits.
+- Reject oversized, expired, malformed or mismatched tokens with HTTP 400 and a stable safe error code.
 
 Whether tokens are stateless signed payloads or server-side persisted handles is an implementation decision, not part of the public contract.
 
@@ -171,7 +172,15 @@ Whether tokens are stateless signed payloads or server-side persisted handles is
 - Do not expose internal endpoint URLs, credentials, stack traces or raw provider responses.
 - Correlation IDs should connect consumer request, provider calls and sanitized operational logs.
 
-Exact HTTP status mapping, retry behavior, caching and audit-event taxonomy remain open.
+Recommended HTTP/provider boundary and no-provider behavior:
+- HTTP 400 for malformed input or invalid/expired/mismatched continuation tokens.
+- HTTP 401 for missing/invalid consumer authentication.
+- HTTP 403 with a generic provider_not_available error when an explicitly requested provider is unknown, disabled or outside the consumer grant; do not reveal which condition applies.
+- HTTP 429 only for MusicHub's own consumer-level quota enforcement.
+- HTTP 200 for valid requests whose provider outcomes can be represented, including partial failure. If no providers are enabled or support the operation, return results: [] with the correlation ID; do not fabricate provider failures.
+- HTTP 5xx only when MusicHub cannot produce a meaningful response due to its own failure.
+
+Exact Problem Details fields, stable error-code catalogue, retry policy, caching and audit-event taxonomy remain open.
 
 ## 8. Initial vertical-slice implementation sequence
 
@@ -309,3 +318,20 @@ Until these are reviewed, this document is a proposal and must not be treated as
 ## 10. Approved naming decision — 2026-12-17
 
 The project owner approved `Release` as the public MusicHub concept for provider catalog objects representing albums, EPs, singles and similar releases. The collection and route use the plural `releases`; the search route is `POST /api/v1/discovery/releases/search`. This is MusicHub terminology and does not rename or redefine RockPedia's `Title` domain entity. Other contract details in this proposal remain recommendations/open decisions until separately approved.
+
+
+## 11. Consolidated recommendations for owner approval — 2026-12-17
+
+The following is the proposed baseline for the first Discovery API contract. Only the Release public naming/route has been approved so far; every item below remains subject to explicit owner approval:
+
+1. Provider-grouped response, with independent status, items and continuation token per provider. No cross-provider sorting, deduplication or identity resolution.
+2. Separate request/result contracts for Artist, Release and Track. Share only a small request envelope and small value objects; keep entity-specific context typed. Do not repeat entityType on route-specific results.
+3. Provider outcome values: succeeded, unsupported, rateLimited, temporarilyUnavailable and failed. Successful empty results are succeeded with an empty item list.
+4. Safe provider error metadata: stable MusicHub code, sanitized message and optional retry delay. Never expose raw payloads, exception details, internal URLs or secrets.
+5. Pagination: default page size 20, hard maximum 50, opaque integrity-protected per-provider continuation tokens bound to consumer, operation, normalized query/context and provider set; 15-minute expiry.
+6. An explicitly requested unknown, disabled or ungranted provider receives the same generic HTTP 403 response (provider_not_available) to avoid provider enumeration.
+7. A valid request with no eligible providers returns HTTP 200 and an empty results collection plus correlation ID. No synthetic provider failures are created.
+8. HTTP 400 for invalid requests/tokens, 401 for missing/invalid consumer authentication, 429 for MusicHub consumer quota, and 5xx only for MusicHub-wide failures. Provider outages remain provider-level outcomes under HTTP 200.
+9. Provider detail lookup is deferred from the first MVP; add it only when a concrete consumer workflow requires it.
+
+These recommendations do not resolve the Auth-Gateway consumer authentication contract or select/authorize any real provider. Both remain separate validation gates.
