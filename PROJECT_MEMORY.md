@@ -156,3 +156,12 @@ consumer application login and upstream identity federation. This is an
 architecture direction only: the shared provider model, APIs, security
 boundaries and implementation plan remain to be designed. No Auth-Gateway
 or MusicHub runtime capability was implemented by this decision.
+
+
+## Auth-Gateway integration preparation — 2026-12-17
+
+- Added `docs/architecture/auth-gateway-integration.md` as the proposed integration boundary for the future Auth-Gateway **Other Providers** capability.
+- MusicHub remains independently operable and does not depend on the capability until Auth-Gateway publishes a reviewed, versioned contract.
+- The future Application port and Infrastructure adapter are deliberately not implemented yet: credential custody, broker-versus-token delivery, consumer grants and user-delegated flows must be agreed before defining concrete interfaces or DTOs.
+- Application-level credentials and user-delegated provider connections are distinct. Auth-Gateway is expected to own secure credential custody/authorization; MusicHub executes music API calls, normalizes responses and provides Discovery.
+- No Auth-Gateway code, phase or PR was changed as part of this MusicHub work.
