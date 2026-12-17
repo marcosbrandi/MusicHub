@@ -13,19 +13,26 @@ public sealed class ConfiguredProviderRegistry(
     {
         cancellationToken.ThrowIfCancellationRequested();
         var configuration = options.CurrentValue;
-        var grantedKeys = GetGrantedKeys(configuration, consumerId);
+        var grants = GetGrantedCapabilities(configuration, consumerId);
         var providers = configuration.Providers
-            .Where(provider => provider.IsEnabled &&
-                grantedKeys.Contains(provider.Key) &&
-                provider.Capabilities.Count > 0)
-            .OrderBy(provider => provider.DisplayName, StringComparer.OrdinalIgnoreCase)
-            .Select(provider => new ProviderSummary(
-                provider.Key,
-                provider.DisplayName,
-                Uri.TryCreate(provider.Website, UriKind.Absolute, out var website) &&
+            .Where(provider => provider.IsEnabled && grants.ContainsKey(provider.Key))
+            .Select(provider => new
+            {
+                Definition = provider,
+                Capabilities = provider.Capabilities
+                    .Where(capability => grants[provider.Key].Contains(capability))
+                    .Distinct(StringComparer.OrdinalIgnoreCase)
+                    .Order(StringComparer.OrdinalIgnoreCase)
+                    .ToArray()
+            })
+            .Where(entry => entry.Capabilities.Length > 0)
+            .OrderBy(entry => entry.Definition.DisplayName, StringComparer.OrdinalIgnoreCase)
+            .Select(entry => new ProviderSummary(
+                entry.Definition.Key,
+                entry.Definition.DisplayName,
+                Uri.TryCreate(entry.Definition.Website, UriKind.Absolute, out var website) &&
                     website.Scheme == Uri.UriSchemeHttps ? website : null,
-                provider.Capabilities.Distinct(StringComparer.OrdinalIgnoreCase)
-                    .Order(StringComparer.OrdinalIgnoreCase).ToArray()))
+                entry.Capabilities))
             .ToArray();
 
         return Task.FromResult<IReadOnlyList<ProviderSummary>>(providers);
@@ -36,20 +43,27 @@ public sealed class ConfiguredProviderRegistry(
     {
         cancellationToken.ThrowIfCancellationRequested();
         var configuration = options.CurrentValue;
-        var grantedKeys = GetGrantedKeys(configuration, consumerId);
+        var grants = GetGrantedCapabilities(configuration, consumerId);
         var keys = configuration.Providers
             .Where(provider => provider.IsEnabled &&
-                grantedKeys.Contains(provider.Key) &&
-                provider.Capabilities.Contains(capability, StringComparer.OrdinalIgnoreCase))
+                provider.Capabilities.Contains(capability, StringComparer.OrdinalIgnoreCase) &&
+                grants.TryGetValue(provider.Key, out var grantedCapabilities) &&
+                grantedCapabilities.Contains(capability))
             .Select(provider => provider.Key)
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
         return Task.FromResult<IReadOnlySet<string>>(keys);
     }
 
-    private static HashSet<string> GetGrantedKeys(ProviderRegistryOptions configuration, string consumerId) =>
+    private static Dictionary<string, HashSet<string>> GetGrantedCapabilities(
+        ProviderRegistryOptions configuration, string consumerId) =>
         configuration.ApplicationGrants
             .Where(grant => string.Equals(grant.ConsumerId, consumerId, StringComparison.Ordinal))
-            .SelectMany(grant => grant.ProviderKeys)
-            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+            .SelectMany(grant => grant.Providers)
+            .GroupBy(grant => grant.ProviderKey, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(
+                group => group.Key,
+                group => group.SelectMany(grant => grant.Capabilities)
+                    .ToHashSet(StringComparer.OrdinalIgnoreCase),
+                StringComparer.OrdinalIgnoreCase);
 }
