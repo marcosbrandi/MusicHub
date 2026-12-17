@@ -4,4 +4,4 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment()) app.MapOpenApi();
 app.MapGet("/health", () => Results.Ok(new { status = "ok" })).WithName("Health");
 app.Run();
-public partial class Program;
+public partial class Program { }

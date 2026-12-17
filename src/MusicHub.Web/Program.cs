@@ -1,4 +1,5 @@
 using MudBlazor.Services;
+using MusicHub.Web.Components;
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents().AddInteractiveServerComponents();
 builder.Services.AddMudServices();

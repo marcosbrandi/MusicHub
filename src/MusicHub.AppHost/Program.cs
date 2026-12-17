@@ -1,6 +1,6 @@
 var builder = DistributedApplication.CreateBuilder(args);
 var postgres = builder.AddPostgres("postgres").WithDataVolume();
 var database = postgres.AddDatabase("musichub");
-builder.AddProject<Projects.MusicHub_Api>("api").WithReference(database).WaitFor(database);
-builder.AddProject<Projects.MusicHub_Web>("web").WithReference(database).WaitFor(database);
+builder.AddDotnetProject("api", "../MusicHub.Api/MusicHub.Api.csproj").WithReference(database).WaitFor(database);
+builder.AddDotnetProject("web", "../MusicHub.Web/MusicHub.Web.csproj").WithReference(database).WaitFor(database);
 builder.Build().Run();
