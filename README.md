@@ -28,17 +28,22 @@ RockPedia remains the system of record for its own catalog and confirmed associa
 
 The canonical integration branch is `master`.
 
+## Solution projects
+
+The initial modular-monolith solution is scaffolded under src/ with projects for Domain, Application, Infrastructure, Contracts, API, Client, Blazor, Web and Aspire AppHost. Test projects are under tests/.
+
 ## Project documentation
 
 - [Foundation and current decisions](docs/architecture/foundation.md) — project scope, boundaries, provider integration, configuration, security requirements and open decisions.
 - [Accepted solution structure](docs/architecture/solution-structure-proposal.md) — project boundaries and repository layout, accepted by ADR-0001.
 - [Architecture decision ADR-0001](docs/decisions/ADR-0001-initial-solution-architecture.md) — modular-monolith architecture and project dependency rules.
+- [Build and run](docs/development/build-and-run.md)
 - [Project memory](PROJECT_MEMORY.md) — repository state, verified work, decisions, branch status and next steps.
 - [Agent and contributor instructions](AGENTS.md) — repository workflow and engineering constraints.
 
 ## Current status
 
-The foundation and initial solution architecture are documented and accepted. The repository has not yet been scaffolded: no application projects, provider integrations, API runtime or CI workflows are implemented.
+The initial solution structure and development shell are scaffolded. Discovery contracts, provider configuration, persistence models, Auth-Gateway integration, provider adapters and production hosting remain separate design/implementation tasks. The scaffold has not yet been built or run in a local environment.
 
 API contracts, provider capabilities, the initial provider set and Auth-Gateway integration remain subject to the design and validation gates recorded in the foundation document.
 
