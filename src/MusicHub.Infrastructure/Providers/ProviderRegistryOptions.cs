@@ -20,5 +20,11 @@ public sealed class ProviderDefinitionOptions
 public sealed class ApplicationProviderGrantOptions
 {
     public string ConsumerId { get; set; } = string.Empty;
-    public List<string> ProviderKeys { get; set; } = [];
+    public List<ProviderCapabilityGrantOptions> Providers { get; set; } = [];
+}
+
+public sealed class ProviderCapabilityGrantOptions
+{
+    public string ProviderKey { get; set; } = string.Empty;
+    public List<string> Capabilities { get; set; } = [];
 }
