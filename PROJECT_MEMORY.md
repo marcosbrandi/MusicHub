@@ -8,13 +8,16 @@
 ## 1. Repository state
 
 - Repository: private GitHub repository `marcosbrandi/MusicHub`.
-- Default branch: `master` (verified through GitHub repository metadata on 2026-12-16).
+- Default branch: `master` (verified through GitHub repository metadata).
 - Branches observed: `master` and `main`.
-- At the initial branch verification, both refs pointed to `2a3d3996c1c1b9dc8e78b6c48c992cac46c0fb88`.
+- `master` contains the initial documentation foundation; `main` remains at the original initialization commit.
+- `main` head: `2a3d3996c1c1b9dc8e78b6c48c992cac46c0fb88`.
+- `master` head immediately before this memory reconciliation: `7b6764dd6117fada2b5365d0a0156b8619193d23`.
 - The initial README was created in commit `2a3d3996c1c1b9dc8e78b6c48c992cac46c0fb88`.
+- The repository foundation added `AGENTS.md`, `PROJECT_MEMORY.md`, `docs/architecture/foundation.md` and an expanded `README.md`.
 - No solution, projects, tests, provider adapters or runtime workflows are implemented yet.
 
-The branch map and commit SHAs must be refreshed after every repository write. Do not treat this initial snapshot as current after subsequent commits.
+The branch map and commit SHAs must be refreshed after every repository write. Do not treat this snapshot as current after subsequent commits.
 
 ## 2. Product and architecture authority
 
@@ -55,10 +58,10 @@ The precise solution/project layout must be aligned with RockPedia's current con
 |---|---|
 | Repository created | Complete |
 | `master` set as default branch | Verified |
-| Foundation document consolidated | Existing source copied into repository in this foundation commit |
-| README | Foundation-level README |
-| Repository instructions | Initial `AGENTS.md` |
-| Persistent project memory | Initial `PROJECT_MEMORY.md` |
+| Foundation document | Added at `docs/architecture/foundation.md`; duplicate decision numbering corrected |
+| README | Expanded with scope, architecture baseline and documentation links |
+| Repository instructions | Initial `AGENTS.md` added |
+| Persistent project memory | Initialized and reconciled |
 | Solution and projects | Not started |
 | API contracts/routes | Open design |
 | Provider capability taxonomy | Open design |
@@ -85,7 +88,7 @@ Use section 15 of [Foundation](docs/architecture/foundation.md) as the authorita
 
 ## 7. Next steps
 
-1. Establish the repository documentation baseline and verify all writes on `master`.
+1. Verify the documentation baseline and branch state on `master`.
 2. Compare RockPedia's current solution, project boundaries, Aspire and Docker conventions with MusicHub's needs; document only reusable conventions.
 3. Resolve the minimum architecture decisions needed for the initial solution scaffold.
 4. Define provider API feasibility and Auth-Gateway integration boundaries before implementing real provider access.
