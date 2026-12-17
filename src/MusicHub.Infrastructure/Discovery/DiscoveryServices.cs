@@ -44,6 +44,7 @@ public sealed class DataProtectionContinuationTokenProtector(IDataProtectionProv
             return true;
         }
         catch (CryptographicException) { return false; }
+        catch (FormatException) { return false; }
         catch (JsonException) { return false; }
     }
 }
