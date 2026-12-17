@@ -1,0 +1,1 @@
+<Project Sdk="Microsoft.NET.Sdk"><ItemGroup><ProjectReference Include="../MusicHub.Application/MusicHub.Application.csproj" /><ProjectReference Include="../MusicHub.Domain/MusicHub.Domain.csproj" /></ItemGroup></Project>

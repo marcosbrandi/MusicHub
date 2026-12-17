@@ -1,0 +1,1 @@
+<Project Sdk="Microsoft.NET.Sdk.Web"><ItemGroup><PackageReference Include="Microsoft.AspNetCore.OpenApi" /><ProjectReference Include="../MusicHub.Application/MusicHub.Application.csproj" /><ProjectReference Include="../MusicHub.Infrastructure/MusicHub.Infrastructure.csproj" /><ProjectReference Include="../MusicHub.Contracts/MusicHub.Contracts.csproj" /></ItemGroup></Project>
