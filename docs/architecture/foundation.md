@@ -124,47 +124,49 @@ RockPedia's catalog relationships.
 
 ### 3.3 Auth-Gateway
 
-Auth-Gateway is the centralized authority for consumer application
-identity and authentication. However, its current dynamic external
-provider registry is specifically an **upstream OpenID Connect (OIDC)
-sign-in registry**. The implementation inspected on 2026-12-17 uses an
-OIDC adapter, OIDC discovery/authorization-code flow and ExternalIdentity
-records. It is not a generic music-catalog API credential vault or a
-generic OAuth 2.0 integration engine.
+Auth-Gateway is the shared platform for consumer application identity and
+authentication, and is intended to evolve into a flexible, extensible
+platform for managing external providers of different categories. Its
+scope is not restricted to identity providers: it may centrally manage
+identity providers, music providers and future external-service
+providers.
 
-The following boundaries must be respected:
+The architecture must use a common provider-management foundation
+(registration, configuration, enablement, secure credential references,
+auditing, lifecycle and diagnostics) while keeping category-specific
+capabilities, protocols, credentials and authorization flows isolated
+behind specialized adapters.
 
-- Auth-Gateway's upstream OIDC provider instances (for example, identity
-  sign-in sources) are not MusicHub catalog providers (for example,
-  music search/catalog APIs). They are different concepts and registries.
-- Auth-Gateway's per-client provider allowlist controls which identity
-  providers may appear in that OIDC client's sign-in experience. It does
-  not configure or authorize MusicHub's music catalog providers.
-- The current OIDC provider client-secret storage is for authenticating
-  Auth-Gateway to an upstream identity provider. It does not establish
-  support for arbitrary music API keys or application-level music API
-  credentials.
-- The current BFF token/session lifecycle is for the consumer's
-  authentication session with Auth-Gateway. It must not be assumed to be
-  a generic store or refresh engine for unrelated music-provider tokens.
+The existing upstream OpenID Connect (OIDC) identity-provider registry
+remains the first supported provider category. Its OIDC discovery,
+authorization-code sign-in, ExternalIdentity records and per-client
+identity-provider allowlist remain valid for identity federation. They
+must not be mistaken for MusicHub catalog-provider configuration or
+music API authorization.
 
-Two future integration needs therefore require explicit design before
-MusicHub depends on Auth-Gateway for them:
+For MusicHub, the planned Auth-Gateway capabilities include two distinct
+authorization modes:
 
-1. **Application-level music API credentials:** secure storage, rotation,
-   retrieval and use of provider application credentials (API keys,
-   OAuth client credentials or equivalent). This may become a separate
-   Auth-Gateway capability or another explicitly approved secret boundary;
-   it is not covered by the existing OIDC provider registry.
-2. **Optional user-delegated music authorization:** provider-specific
-   OAuth 2.0 authorization, scopes, callback handling, token custody,
-   refresh/rotation and revocation for a user's music account. This is
-   distinct from OIDC identity federation and needs a dedicated contract
-   and protocol adapters.
+1. **Application-level provider credentials:** credentials used by
+   MusicHub to access a provider API on behalf of a consumer application,
+   such as API keys or OAuth client-credentials grants. These credentials
+   require secure storage, scoped retrieval, rotation and audit controls.
+2. **User-delegated provider connections:** authorization by an individual
+   user to access their own provider account, where a provider requires
+   it. This requires provider-specific OAuth 2.0 authorization, scopes,
+   callback handling, token custody, refresh/rotation and revocation.
 
-Public provider track URLs do not require personal authorization when
-the provider makes them publicly accessible. These future capabilities
-must never be conflated with the consumer application's own login.
+These capabilities must be separate from the consumer application's
+own Auth-Gateway login session and from upstream OIDC identity
+federation. A music provider may support public track URLs or catalog
+search without requiring a personal user connection; personal
+authorization is optional and capability-dependent.
+
+MusicHub must consume the appropriate Auth-Gateway contracts rather
+than reusing the OIDC identity-provider allowlist as its music-provider
+registry. The exact generic provider model, category/adapter contracts,
+credential APIs and consumer authorization model remain to be designed
+jointly in Auth-Gateway and MusicHub before implementation.
 
 ### 3.4 AI-Gateway
 
@@ -605,3 +607,20 @@ every proposed detail has been finalized.**
 - The current tracked tree contains documentation only; the reviewed files did not reveal API keys, passwords, tokens or private runtime configuration.
 - The initial architecture is accepted in ADR-0001. The README and project memory must describe this state accurately.
 - GitHub repository metadata confirms `visibility: public` and `default_branch: master`.
+
+
+## Auth-Gateway as a multi-category provider platform — 2026-12-17
+
+The project decision is that Auth-Gateway may manage more than identity
+providers. It is intended to support a flexible provider platform with
+a shared management foundation and category-specific adapters. Identity
+providers (OIDC) remain one category; music providers are another;
+additional categories may be introduced later. This is a strategic
+architecture direction, not a claim that these capabilities are already
+implemented in Auth-Gateway.
+
+For MusicHub, keep application-level provider credentials distinct from
+user-delegated provider account authorization. Neither should be
+conflated with consumer application login or upstream OIDC federation.
+The detailed generic provider model and contracts remain open for joint
+design.

@@ -68,7 +68,7 @@ The initial architecture is a modular monolith. No project per provider, no sepa
 
 ## 5. Cross-project dependencies
 
-- **Auth-Gateway:** current master implements upstream OIDC identity federation (OIDC discovery/authorization-code sign-in, ExternalIdentity, and OIDC client/provider policies). This is not the same as MusicHub catalog providers, generic music API credentials, or arbitrary user-delegated music OAuth tokens. Its OIDC provider client secret is used for identity federation; its BFF token custody concerns the consumer's Auth-Gateway login session. Do not assume either is a generic music-provider credential vault/token service. Application-level music API credentials and user-delegated music OAuth require a separately designed Auth-Gateway capability/contract or another explicitly approved secret boundary. The Auth-Gateway per-client provider allowlist is for identity sign-in providers, not MusicHub provider enablement. Consult its live `PROJECT_MEMORY.md` and docs before any shared-contract change.
+- **Auth-Gateway:** the strategic direction is a flexible, multi-category external-provider platform. Identity providers (existing OIDC federation), music providers and future categories may share provider registration/configuration, secure credential management, enablement, lifecycle, auditing and diagnostics, while retaining category-specific adapters, protocols and authorization flows. For MusicHub, application-level provider credentials and user-delegated music account connections are distinct capabilities and both must remain separate from consumer application login and upstream OIDC federation. The existing OIDC registry and per-client identity-provider allowlist are not themselves the MusicHub music-provider registry. This direction is agreed, but the generic model and cross-project contracts are not yet designed or implemented. Consult Auth-Gateway's live `PROJECT_MEMORY.md` before shared-contract changes.
 - **RockPedia:** first consumer; owns catalog records and confirmed provider associations. Consult its live `PROJECT_MEMORY.md` before changing consumer integration contracts.
 - **AI-Gateway:** no initial MusicHub core dependency. Future AI capability, if ever approved, must be optional and separately scoped.
 
@@ -140,3 +140,19 @@ For every substantive change:
 - Record relevant CI evidence against the exact SHA.
 - Preserve open decisions and cross-project impacts.
 - Reconcile branch status rather than overwriting still-relevant work from another branch.
+
+
+## Auth-Gateway multi-category provider direction — 2026-12-17
+
+The owner clarified that Auth-Gateway may support both identity providers
+and music providers, and is not conceptually restricted to OIDC identity
+federation. The agreed direction is a flexible provider platform with
+shared management infrastructure and category-specific adapters and
+protocols. Additional provider categories may be supported in the future.
+
+For MusicHub, distinguish application-level API credentials from
+user-delegated provider account authorization. Both are separate from
+consumer application login and upstream identity federation. This is an
+architecture direction only: the shared provider model, APIs, security
+boundaries and implementation plan remain to be designed. No Auth-Gateway
+or MusicHub runtime capability was implemented by this decision.
