@@ -165,3 +165,11 @@ or MusicHub runtime capability was implemented by this decision.
 - The future Application port and Infrastructure adapter are deliberately not implemented yet: credential custody, broker-versus-token delivery, consumer grants and user-delegated flows must be agreed before defining concrete interfaces or DTOs.
 - Application-level credentials and user-delegated provider connections are distinct. Auth-Gateway is expected to own secure credential custody/authorization; MusicHub executes music API calls, normalizes responses and provides Discovery.
 - No Auth-Gateway code, phase or PR was changed as part of this MusicHub work.
+
+
+## Roadmap governance — adopted 2026-12-19
+
+- Canonical progress document: `docs/project-roadmap.md`; tracking issue: [#10](https://github.com/marcosbrandi/MusicHub/issues/10).
+- After every completed activity, update the roadmap and issue before starting the next activity. Record activity/phase/overall estimates, exact branch and SHA, PR/merge evidence, exact-SHA CI, validation level, next queue and decision history.
+- Open/Draft PRs are not integrated. Distinguish proposed contracts, implementation, tested behavior, runtime validation and production readiness.
+- Percentages are provisional estimates until recalibrated against acceptance criteria. Preserve MusicHub's boundaries: no RockPedia catalog ownership, no AI-Gateway core dependency, and no implicit confirmation of discovery candidates.

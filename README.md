@@ -4,6 +4,25 @@ MusicHub is an independent, reusable service for integrating music providers and
 
 Its initial consumer is RockPedia, but MusicHub is designed to support other applications without depending on RockPedia's domain model.
 
+## Project progress overview
+
+**Estimated overall progress: 20%.** No production-ready service or live provider integration is claimed.
+
+| Phase | Progress |
+|---|---:|
+| Product and architecture foundation | 80% |
+| Discovery API and normalized contracts | 25% |
+| Provider registry and application grants | 25% |
+| Provider integration engine and adapters | 5% |
+| Reusable consumer integration | 5% |
+| Auth-Gateway integration | 5% |
+| RockPedia integration | 0% |
+| Runtime, security and production readiness | 20% |
+
+Detailed activities, evidence, priorities and acceptance criteria: [Project roadmap](docs/project-roadmap.md).
+
+---
+
 ## Scope
 
 - Integrate external music providers behind normalized contracts.
