@@ -2,7 +2,7 @@
 
 **Baseline date:** 2026-12-19  
 **Canonical branch:** `master`  
-**Tracking issue:** to be linked when created  
+**Tracking issue:** [#10](https://github.com/marcosbrandi/MusicHub/issues/10)  
 **Status:** Initial roadmap; early-stage estimates based on foundation documents and open PRs.
 
 ## Purpose and measurement rules
