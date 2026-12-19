@@ -168,7 +168,9 @@ MusicHub must consume the appropriate Auth-Gateway contracts rather
 than reusing the OIDC identity-provider allowlist as its music-provider
 registry. The exact generic provider model, category/adapter contracts,
 credential APIs and consumer authorization model remain to be designed
-jointly in Auth-Gateway and MusicHub before implementation.
+jointly in Auth-Gateway and MusicHub before implementation. The prepared
+MusicHub-side boundary and delivery gates are recorded in
+[Auth-Gateway Integration Boundary](auth-gateway-integration.md).
 
 ### 3.4 AI-Gateway
 
