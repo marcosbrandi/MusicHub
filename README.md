@@ -40,6 +40,7 @@ The initial modular-monolith solution is scaffolded under src/ with Domain, Appl
 
 - [Foundation and current decisions](docs/architecture/foundation.md) — project scope, boundaries, provider integration, configuration, security requirements and open decisions.
 - [Auth-Gateway integration boundary](docs/architecture/auth-gateway-integration.md) — future Other Providers integration, responsibility split, security invariants and delivery gates.
+- [Discovery API proposal](docs/architecture/discovery-api-proposal.md) — owner-approved Discovery API contract and the first Release search vertical slice.
 - [Accepted solution structure](docs/architecture/solution-structure-proposal.md) — project boundaries and repository layout, accepted by ADR-0001.
 - [Architecture decision ADR-0001](docs/decisions/ADR-0001-initial-solution-architecture.md) — modular-monolith architecture and project dependency rules.
 - [Build and run](docs/development/build-and-run.md)
@@ -49,9 +50,7 @@ The initial modular-monolith solution is scaffolded under src/ with Domain, Appl
 
 ## Current status
 
-The initial solution structure and development shell are scaffolded. Discovery contracts, provider configuration, persistence models, Auth-Gateway integration, provider adapters and production hosting remain separate design/implementation tasks. The scaffold has not yet been built or run in a local environment.
-
-API contracts, provider capabilities, the initial provider set and Auth-Gateway integration remain subject to the design and validation gates recorded in the foundation document.
+The initial solution structure and development shell are scaffolded. The approved Discovery API contract and first Release search vertical slice are being implemented on PR #3. Provider grant/configuration, production consumer authentication, real provider adapters, persistence and production hosting remain separate tasks. GitHub Actions validation is in progress; no local build, Docker or Aspire run is claimed.
 
 ## License
 
