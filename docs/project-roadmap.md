@@ -5,6 +5,12 @@
 **Tracking issue:** [#10](https://github.com/marcosbrandi/MusicHub/issues/10)  
 **Status:** Initial roadmap; early-stage estimates based on foundation documents and open PRs.
 
+## Project autonomy and README synchronization
+
+This project owns its scope, architecture, priorities, roadmap, acceptance criteria and releases independently. Other projects are integration partners, not governance authorities. Record cross-project dependencies as versioned contracts, risks and integration status; each owner validates its own deliverables with repository evidence. Contract changes require coordination, not unilateral changes to another project's priorities.
+
+After each completed activity, update this roadmap and its tracking issue. Keep the master README's compact phase/percentage table and roadmap link synchronized with this document; do not duplicate task details there. Update the README through a PR, respecting branch protection. Percentages remain estimates, not production-readiness claims.
+
 ## Purpose and measurement rules
 
 MusicHub is an independent music-provider integration and deterministic discovery service. It is not a streaming/playback service and its initial core does not depend on AI-Gateway. RockPedia owns its own catalog and confirmed associations; MusicHub returns candidates and normalized provider metadata.
