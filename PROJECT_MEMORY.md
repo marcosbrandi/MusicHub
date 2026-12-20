@@ -173,3 +173,9 @@ or MusicHub runtime capability was implemented by this decision.
 - After every completed activity, update the roadmap and issue before starting the next activity. Record activity/phase/overall estimates, exact branch and SHA, PR/merge evidence, exact-SHA CI, validation level, next queue and decision history.
 - Open/Draft PRs are not integrated. Distinguish proposed contracts, implementation, tested behavior, runtime validation and production readiness.
 - Percentages are provisional estimates until recalibrated against acceptance criteria. Preserve MusicHub's boundaries: no RockPedia catalog ownership, no AI-Gateway core dependency, and no implicit confirmation of discovery candidates.
+
+## Independent project governance
+
+This repository owns its roadmap, priorities, architecture, acceptance and releases. Connected projects retain independent governance. Track dependencies as contracts and integration risks, not authority over another project's backlog. Verify partner delivery against evidence in the owning repository.
+
+After each completed activity, update the detailed roadmap and tracking issue, and synchronize the compact phase/percentage summary and roadmap link in the master README via PR. Do not treat open PRs or unverified runtime work as completed.
