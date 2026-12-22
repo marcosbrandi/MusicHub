@@ -11,6 +11,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: write
   pull-requests: read
 
@@ -67,6 +68,6 @@ jobs:
               continue
             fi
 
-            gh api --method DELETE "${ref}"
+            gh api --method DELETE "repos/${REPOSITORY}/git/refs/heads/${encoded_branch}"
             echo "Deleted ${branch} after successful post-merge validation (PR #${pr_number})."
           done <<< "${candidates}"
