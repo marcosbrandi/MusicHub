@@ -33,13 +33,8 @@ jobs:
         run: |
           set -euo pipefail
 
-          if [[ "${GITHUB_EVENT_NAME}" == "workflow_run" ]]; then
-            candidates="$(gh api "repos/${REPOSITORY}/commits/${MERGE_SHA}/pulls" \
-              --jq '.[] | select(.merged_at != null and .base.ref == "master" and .head.repo.full_name == env.REPOSITORY and .head.ref != "master" and .head.ref != "integration/consolidated") | [.head.ref, .head.sha, (.number | tostring), .merge_commit_sha] | @tsv')"
-          else
-            candidates="$(gh api --paginate "repos/${REPOSITORY}/pulls?state=closed&base=master&per_page=100" \
-              --jq '.[] | select(.merged_at != null and .base.ref == "master" and .head.repo.full_name == env.REPOSITORY and .head.ref != "master" and .head.ref != "integration/consolidated") | [.head.ref, .head.sha, (.number | tostring), .merge_commit_sha] | @tsv')"
-          fi
+          candidates="$(gh api --paginate "repos/${REPOSITORY}/pulls?state=closed&base=master&per_page=100" \
+            --jq '.[] | select(.merged_at != null and .base.ref == "master" and .head.repo.full_name == env.REPOSITORY and .head.ref != "master" and .head.ref != "integration/consolidated") | [.head.ref, .head.sha, (.number | tostring), .merge_commit_sha] | @tsv')"
 
           while IFS=$'\t' read -r branch expected_sha pr_number merge_sha; do
             [[ -n "${branch}" ]] || continue
