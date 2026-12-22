@@ -1,1 +1,14 @@
-<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><IsAspireHost>true</IsAspireHost></PropertyGroup><ItemGroup><PackageReference Include="Aspire.Hosting.AppHost" /><PackageReference Include="Aspire.Hosting.Dotnet" /><PackageReference Include="Aspire.Hosting.PostgreSQL" /><ProjectReference Include="../MusicHub.Api/MusicHub.Api.csproj" /><ProjectReference Include="../MusicHub.Web/MusicHub.Web.csproj" /></ItemGroup></Project>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsAspireHost>true</IsAspireHost>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.AppHost" />
+    <PackageReference Include="Aspire.Hosting.Dotnet" />
+    <PackageReference Include="Aspire.Hosting.PostgreSQL" />
+    <PackageReference Include="YamlDotNet" />
+    <ProjectReference Include="../MusicHub.Api/MusicHub.Api.csproj" />
+    <ProjectReference Include="../MusicHub.Web/MusicHub.Web.csproj" />
+  </ItemGroup>
+</Project>
