@@ -4,6 +4,22 @@ MusicHub is an independent, reusable service for integrating music providers and
 
 MusicHub is a discovery and provider-integration service, not a streaming or playback service. It does not host music. Playback remains with external providers.
 
+## Project progress overview
+
+**Estimated overall functional progress: 15%.** The foundation and scaffold are established; the discovery product and provider integrations are not yet implemented.
+
+| Phase | Progress |
+|---|---:|
+| Foundation and architecture | 100% |
+| Domain and discovery contracts | 0% |
+| Provider registry and discovery API | 0% |
+| Provider adapters | 0% |
+| Auth-Gateway integration | 0% |
+| Consumer integration | 0% |
+| Runtime and production operations | 10% |
+
+See the [detailed project roadmap](docs/project-roadmap.md) for planned work and acceptance criteria.
+
 ## Scope and ownership
 
 - Integrate external music providers behind normalized contracts.
