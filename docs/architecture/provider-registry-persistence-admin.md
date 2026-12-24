@@ -2,7 +2,7 @@
 
 **Status:** Owner-approved logical model; documentation-only proposal. No persistence schema, migration, administrative endpoint, authorization integration or UI is implemented.  
 **Date:** 2026-12-24  
-**Depends on:** PR #3 is merged into \`master\`; Draft PR #4 provides the configuration-backed Provider Registry foundation.
+**Depends on:** PR #3 is merged into `master`; Draft PR #4 provides the configuration-backed Provider Registry foundation.
 
 ## 1. Goals and non-goals
 
@@ -29,14 +29,14 @@ Non-goals:
 ### MusicHub owns its operational registry
 
 MusicHub is authoritative for the provider definitions and metadata required by MusicHub itself:
-- Stable MusicHub \`ProviderKey\` and display metadata.
+- Stable MusicHub `ProviderKey` and display metadata.
 - MusicHub-supported capability declarations.
 - Global provider enablement.
 - Code-registered executable adapter availability.
 - Consumer-application grants and the effective availability decision.
 - MusicHub registry administration and its audit history.
 
-The MusicHub \`ProviderKey\` is a local adapter/integration identity. It is not an Auth-Gateway identifier, and this design does not assume that both systems share a canonical provider ID or metadata record.
+The MusicHub `ProviderKey` is a local adapter/integration identity. It is not an Auth-Gateway identifier, and this design does not assume that both systems share a canonical provider ID or metadata record.
 
 ### Auth-Gateway owns credential and connection services
 
@@ -64,7 +64,7 @@ Use PostgreSQL through the existing Infrastructure persistence boundary. This is
 
 ### ProviderDefinition
 
-- Stable \`ProviderKey\`, unique and immutable after creation.
+- Stable `ProviderKey`, unique and immutable after creation.
 - Display name and optional public website (HTTPS only).
 - Global enabled state.
 - Created/updated timestamps and actor identifiers.
@@ -76,57 +76,57 @@ A provider key is a stable adapter/configuration identity, not an endpoint suppl
 
 - Provider definition foreign key.
 - Capability key, constrained to a capability known to the MusicHub application/runtime.
-- Unique \`(ProviderDefinitionId, CapabilityKey)\`.
+- Unique `(ProviderDefinitionId, CapabilityKey)`.
 
-The initial known capability vocabulary remains \`artists.search\`, \`releases.search\` and \`tracks.search\`. Adding a capability requires application/runtime support and tests. Inserting an arbitrary string through administration must not make an unsupported operation available.
+The initial known capability vocabulary remains `artists.search`, `releases.search` and `tracks.search`. Adding a capability requires application/runtime support and tests. Inserting an arbitrary string through administration must not make an unsupported operation available.
 
 ### ConsumerApplication
 
-- Immutable internal \`ConsumerApplicationId\`.
+- Immutable internal `ConsumerApplicationId`.
 - Display name and lifecycle state.
 - Created/updated timestamps and concurrency version.
 
-A grant targets this stable MusicHub record, never an arbitrary string copied from a request or an unqualified OIDC \`client_id\`.
+A grant targets this stable MusicHub record, never an arbitrary string copied from a request or an unqualified OIDC `client_id`.
 
 ### ConsumerApplicationIdentityBinding
 
 Model trusted external application identities as an explicit child/association:
 
-- Immutable binding ID and \`ConsumerApplicationId\` foreign key.
-- Trusted \`IssuerAuthority\`.
+- Immutable binding ID and `ConsumerApplicationId` foreign key.
+- Trusted `IssuerAuthority`.
 - Exact external application/client identifier as established by the reviewed identity contract.
-- Creation metadata and revocation lifecycle (including nullable \`RevokedAt\`).
+- Creation metadata and revocation lifecycle (including nullable `RevokedAt`).
 
-Allow multiple active bindings for one MusicHub consumer application when the approved integration requires them. Enforce uniqueness of the exact \`(IssuerAuthority, ExternalApplicationIdentifier)\` pair so one external identity cannot resolve ambiguously to multiple MusicHub applications. Revocation is terminal for a binding; a replacement binding is created when an identity must be re-established.
+Allow multiple active bindings for one MusicHub consumer application when the approved integration requires them. Enforce uniqueness of the exact `(IssuerAuthority, ExternalApplicationIdentifier)` pair so one external identity cannot resolve ambiguously to multiple MusicHub applications. Revocation is terminal for a binding; a replacement binding is created when an identity must be re-established.
 
 The exact issuer representation, normalization/canonicalization rules, external identifier semantics, claim names, audience and token validation remain unresolved until a versioned Auth-Gateway contract is reviewed. Store and compare the values according to that contract; do not invent case folding, URI normalization or claim extraction rules in advance.
 
 ### ApplicationProviderGrant
 
-- \`ConsumerApplicationId\` foreign key.
-- \`ProviderDefinitionId\` foreign key.
-- A single lifecycle status: \`Enabled\`, \`Disabled\` or \`Revoked\`.
-- \`RevokedAt\`, populated if and only if status is \`Revoked\`.
+- `ConsumerApplicationId` foreign key.
+- `ProviderDefinitionId` foreign key.
+- A single lifecycle status: `Enabled`, `Disabled` or `Revoked`.
+- `RevokedAt`, populated if and only if status is `Revoked`.
 - Created/updated timestamps and actor identifiers.
 - Concurrency version.
-- Unique \`(ConsumerApplicationId, ProviderDefinitionId)\`.
+- Unique `(ConsumerApplicationId, ProviderDefinitionId)`.
 
 A grant may move between Enabled and Disabled. Either state may transition to Revoked. Revoked is terminal and cannot be re-enabled; a new grant must be created if access is later approved again. Do not add a second enabled boolean that can contradict the status.
 
 ### ApplicationProviderGrantCapability
 
 Store:
-- \`GrantId\`.
-- \`ProviderDefinitionId\`.
-- \`CapabilityKey\`.
-- Unique \`(GrantId, CapabilityKey)\`.
+- `GrantId`.
+- `ProviderDefinitionId`.
+- `CapabilityKey`.
+- Unique `(GrantId, CapabilityKey)`.
 
 Enforce provider/capability consistency in PostgreSQL, not only in Application validation:
 
-- Add a unique candidate key on \`ApplicationProviderGrant(Id, ProviderDefinitionId)\`.
-- Retain the unique key on \`ProviderCapability(ProviderDefinitionId, CapabilityKey)\`.
-- Add a composite foreign key from \`ApplicationProviderGrantCapability(GrantId, ProviderDefinitionId)\` to \`ApplicationProviderGrant(Id, ProviderDefinitionId)\`.
-- Add a composite foreign key from \`ApplicationProviderGrantCapability(ProviderDefinitionId, CapabilityKey)\` to \`ProviderCapability(ProviderDefinitionId, CapabilityKey)\`.
+- Add a unique candidate key on `ApplicationProviderGrant(Id, ProviderDefinitionId)`.
+- Retain the unique key on `ProviderCapability(ProviderDefinitionId, CapabilityKey)`.
+- Add a composite foreign key from `ApplicationProviderGrantCapability(GrantId, ProviderDefinitionId)` to `ApplicationProviderGrant(Id, ProviderDefinitionId)`.
+- Add a composite foreign key from `ApplicationProviderGrantCapability(ProviderDefinitionId, CapabilityKey)` to `ProviderCapability(ProviderDefinitionId, CapabilityKey)`.
 
 These relationships make it impossible for a grant-capability row to pair a grant for one provider with a capability declared only by another provider. Application validation should still return a clear domain/API error; it supplements rather than replaces database integrity.
 
@@ -144,12 +144,12 @@ Use an explicit allowlist of auditable fields. Never serialize whole entities by
 
 ## 4. Trusted identity and authorization boundary
 
-The API resolves a consumer application only from a validated authenticated principal and a server-side lookup against active \`ConsumerApplicationIdentityBinding\` records. It never accepts the effective consumer application ID as authorization evidence from a caller-supplied body, query string or route value.
+The API resolves a consumer application only from a validated authenticated principal and a server-side lookup against active `ConsumerApplicationIdentityBinding` records. It never accepts the effective consumer application ID as authorization evidence from a caller-supplied body, query string or route value.
 
 Administrative operations require a dedicated server-side authorization policy consuming an administrator permission/role from a trusted, validated principal or a reviewed server-side authorization decision.
 
 The following are prohibited:
-- Trusting caller-supplied consumer IDs, \`IsAdmin\`, roles, permissions or provider grants.
+- Trusting caller-supplied consumer IDs, `IsAdmin`, roles, permissions or provider grants.
 - Treating possession of an application client identifier as administrative authority.
 - Exposing management endpoints while consumer authentication remains the current closed-by-default placeholder.
 - Assuming that Auth-Gateway's OIDC identity-provider allowlist is the MusicHub provider registry or grants MusicHub administration rights.
@@ -166,19 +166,19 @@ Keep Application ports independent of persistence:
 Infrastructure implements these ports with EF Core/PostgreSQL. API vertical slices handle validation, authorization, mapping and HTTP semantics. Do not leak EF entities or DbContext into Contracts, Client, Blazor or Web.
 
 Candidate administrative routes, subject to later API review:
-- \`GET /api/v1/admin/providers\`
-- \`POST /api/v1/admin/providers\`
-- \`GET /api/v1/admin/providers/{providerKey}\`
-- \`PUT /api/v1/admin/providers/{providerKey}\`
-- \`POST /api/v1/admin/providers/{providerKey}/enable\`
-- \`POST /api/v1/admin/providers/{providerKey}/disable\`
-- \`GET /api/v1/admin/applications/{consumerApplicationId}/grants\`
-- \`PUT /api/v1/admin/applications/{consumerApplicationId}/grants\`
-- \`GET /api/v1/admin/audit\`
+- `GET /api/v1/admin/providers`
+- `POST /api/v1/admin/providers`
+- `GET /api/v1/admin/providers/{providerKey}`
+- `PUT /api/v1/admin/providers/{providerKey}`
+- `POST /api/v1/admin/providers/{providerKey}/enable`
+- `POST /api/v1/admin/providers/{providerKey}/disable`
+- `GET /api/v1/admin/applications/{consumerApplicationId}/grants`
+- `PUT /api/v1/admin/applications/{consumerApplicationId}/grants`
+- `GET /api/v1/admin/audit`
 
 These are route candidates only, not approved public contracts. Apply pagination, filtering, validation problem details, authorization and concurrency semantics consistently. Use ETag/If-Match or an equivalent explicit version contract for updates.
 
-The existing \`GET /api/v1/providers\` remains a consumer-scoped view and must not become an administrative listing endpoint.
+The existing `GET /api/v1/providers` remains a consumer-scoped view and must not become an administrative listing endpoint.
 
 ## 6. Lifecycle, consistency and revocation
 
