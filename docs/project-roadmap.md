@@ -3,7 +3,7 @@
 **Status:** Active project roadmap; reconciled against the authoritative implementation branch.  
 **Last reconciliation:** 2026-12-24  
 **Implementation branch:** `master`  
-**Implementation SHA:** [`38c23b500945dce9f4508b3d9cc665eada704466`](https://github.com/marcosbrandi/MusicHub/commit/38c23b500945d9e4508b3d9cc665eada704466)  
+**Implementation SHA:** [`38c23b500945dce9f4508b3d9cc665eada704466`](https://github.com/marcosbrandi/MusicHub/commit/38c23b500945dce9f4508b3d9cc665eada704466)  
 **Tracking issue:** [#10 — Project roadmap and progress tracking](https://github.com/marcosbrandi/MusicHub/issues/10)
 
 ## Purpose and ownership
@@ -160,7 +160,7 @@ Auth-Gateway and Rockpedia integration remain dependent on independently reviewe
 
 ## Reconciliation record — 2026-12-24 PR #23 and PR #3 branch review
 
-- PR #23 was merged into `master` at exact commit [`38c23b500945dce9f4508b3d9cc665eada704466`](https://github.com/marcosbrandi/MusicHub/commit/38c23b500945d9e4508b3d9cc665eada704466). Its post-merge CI [run #51631304921](https://github.com/marcosbrandi/MusicHub/actions/runs/51631304921) succeeded on that exact SHA; automated source-branch cleanup [run #51631432055](https://github.com/marcosbrandi/MusicHub/actions/runs/51631432055) succeeded and the source branch was confirmed absent.
+- PR #23 was merged into `master` at exact commit [`38c23b500945dce9f4508b3d9cc665eada704466`](https://github.com/marcosbrandi/MusicHub/commit/38c23b500945dce9f4508b3d9cc665eada704466). Its post-merge CI [run #51631304921](https://github.com/marcosbrandi/MusicHub/actions/runs/51631304921) succeeded on that exact SHA; automated source-branch cleanup [run #51631432055](https://github.com/marcosbrandi/MusicHub/actions/runs/51631432055) succeeded and the source branch was confirmed absent.
 - PR #3 branch reconciliation commit: [`981b893dea9b6a1fbf0ec7d98ec3e5b568a2ed9d`](https://github.com/marcosbrandi/MusicHub/commit/981b893dea9b6a1fbf0ec7d98ec3e5b568a2ed9d), with current master `38c23b500945dce9f4508b3d9cc665eada704466` as first parent. Current PR head at the time of this review: `160d970bef42748c38531d9349e936866bb0d344`; GitHub compare: 40 commits ahead, 0 behind.
 - The five initial technical review findings were remediated: continuation-token Data Protection tests; consistent `HasMore`/cursor behavior; upstream timeout cancellation classification; API-boundary tests; and correction of contradictory contract-status text.
 - Exact-head CI [run #51633205575](https://github.com/marcosbrandi/MusicHub/actions/runs/51633205575) succeeded on `160d970bef42748c38531d9349e936866bb0d344` (Restore, Build and Test).
