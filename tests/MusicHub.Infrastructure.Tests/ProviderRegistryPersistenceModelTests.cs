@@ -115,6 +115,20 @@ public sealed class ProviderRegistryPersistenceModelTests
     }
 
     [Fact]
+    public void Model_AllowsReplacementGrantOnlyAfterPreviousGrantIsRevoked()
+    {
+        var model = CreateModel();
+        var entity = model.FindEntityType(typeof(ApplicationProviderGrantEntity))!;
+        var index = Assert.Single(entity.GetIndexes(), candidate =>
+            candidate.IsUnique &&
+            candidate.Properties.Select(property => property.Name).SequenceEqual([
+                nameof(ApplicationProviderGrantEntity.ConsumerApplicationId),
+                nameof(ApplicationProviderGrantEntity.ProviderDefinitionId)]));
+
+        Assert.Equal("\"status\" <> 'Revoked'", index.GetFilter());
+    }
+
+    [Fact]
     public void Model_RequiresCanonicalLowercaseProviderKeysAndUniqueValues()
     {
         var model = CreateModel();
