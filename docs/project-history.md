@@ -71,7 +71,7 @@ This file records significant completed milestones and corrections. Routine comm
 
 ## 2026-12-24 — PostgreSQL migration and audit security specification proposed
 
-- Created documentation-only Draft PR #7, stacked on the reviewed EF Core model proposal PR #6. The specification defines initial schema migration requirements, separate migration/runtime database identities, append-only audit privileges, atomic mutation/audit transactions, terminal grant and identity-binding revocation, and real PostgreSQL integration-test acceptance criteria.
+- Created documentation-only Draft PR #25, stacked on the reviewed EF Core model proposal PR #6. The specification defines initial schema migration requirements, separate migration/runtime database identities, append-only audit privileges, atomic mutation/audit transactions, terminal grant and identity-binding revocation, and real PostgreSQL integration-test acceptance criteria.
 - The specification does not generate/apply migrations, create schema/roles/triggers, implement runtime persistence, expose admin endpoints or authorize database cutover.
 - PR #6 exact head remains `991d9d798885a2c31d1faf8dbd04c3fb7227d4f1`; exact-head CI [run #51676967125](https://github.com/marcosbrandi/MusicHub/actions/runs/51676967125) succeeded (Restore, Build and Test). The EF model was not changed by this specification.
-- PR #7 is based on PR #6 and remains Draft. No PR was merged into `master`; no Auth-Gateway or AI-Gateway repository was changed.
+- PR #25 is based on PR #6 and remains Draft. No PR was merged into `master`; no Auth-Gateway or AI-Gateway repository was changed.
