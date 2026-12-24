@@ -37,7 +37,7 @@ All references below are pinned to the exact adopted governance commit:
 - **Decision records:** `docs/decisions/`
 - **Tracking issue:** [#10 — Project roadmap and progress tracking](https://github.com/marcosbrandi/MusicHub/issues/10)
 
-The canonical roadmap and supporting history/decision indexes are proposed together in [PR #11](https://github.com/marcosbrandi/MusicHub/pull/11); these mappings become integrated when that PR is merged and validated.
+The canonical roadmap and supporting history/decision indexes are maintained at the paths above. [PR #11](https://github.com/marcosbrandi/MusicHub/pull/11) introduces these records and synchronizes their initial publication with the README and tracking issue.
 
 ## Adoption boundaries
 
