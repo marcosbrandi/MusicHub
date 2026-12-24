@@ -101,7 +101,8 @@ public sealed class ReleaseSearchTests
                 ContinuationToken: null, HasMore: false));
         var handler = CreateHandler([spotify, deezer], ["spotify", "deezer"]);
 
-        var firstPage = await handler.HandleAsync(new ReleaseSearchRequest(Query: "The Wall"),
+        var firstPage = await handler.HandleAsync(new ReleaseSearchRequest(Query: "The Wall",
+                ContinuationTokens: new Dictionary<string, string>()),
             "consumer-1", "correlation-first-page", CancellationToken.None);
 
         Assert.Equal(2, firstPage.Results.Count);
