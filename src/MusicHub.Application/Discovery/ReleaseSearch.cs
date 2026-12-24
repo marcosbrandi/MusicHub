@@ -98,8 +98,13 @@ public sealed class SearchReleasesHandler(
             }
         }
 
+        var providersToSearch = request.ContinuationTokens is { Count: > 0 }
+            ? effectiveKeys.Where(key => request.ContinuationTokens.Keys.Any(tokenKey =>
+                string.Equals(tokenKey, key, StringComparison.OrdinalIgnoreCase))).ToArray()
+            : effectiveKeys;
+
         var results = new List<ProviderSearchResult<ReleaseSearchResult>>();
-        foreach (var key in effectiveKeys)
+        foreach (var key in providersToSearch)
         {
             cancellationToken.ThrowIfCancellationRequested();
             var provider = allProviders[key];
@@ -122,6 +127,11 @@ public sealed class SearchReleasesHandler(
                     new ReleaseProviderSearchRequest(query, pageSize, context, providerToken), cancellationToken);
             }
             catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) { throw; }
+            catch (OperationCanceledException)
+            {
+                result = new(provider.Provider, [], ProviderSearchStatus.TemporarilyUnavailable,
+                    Error: new("provider_timeout", "The provider did not respond in time."));
+            }
             catch (TimeoutException)
             {
                 result = new(provider.Provider, [], ProviderSearchStatus.TemporarilyUnavailable,
@@ -138,16 +148,18 @@ public sealed class SearchReleasesHandler(
                     Error: new("provider_error", "The provider could not complete the search."));
             }
 
-            var continuation = result.Status != ProviderSearchStatus.Succeeded || result.ContinuationToken is null ? null :
+            var canContinue = result.Status == ProviderSearchStatus.Succeeded &&
+                result.HasMore && !string.IsNullOrWhiteSpace(result.ContinuationToken);
+            var continuation = !canContinue ? null :
                 tokenProtector.Protect(consumerId, "releases.search", fingerprint, key,
-                    result.ContinuationToken, DateTimeOffset.UtcNow.Add(TokenLifetime));
+                    result.ContinuationToken!, DateTimeOffset.UtcNow.Add(TokenLifetime));
             results.Add(result with
             {
                 Provider = provider.Provider,
                 Status = Enum.IsDefined(result.Status) ? result.Status : ProviderSearchStatus.Failed,
                 Error = SanitizeError(result.Status, result.Error),
                 ContinuationToken = continuation,
-                HasMore = continuation is not null,
+                HasMore = canContinue && continuation is not null,
                 Items = result.Items ?? []
             });
         }

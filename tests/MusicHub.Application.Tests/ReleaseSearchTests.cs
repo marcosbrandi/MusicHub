@@ -48,6 +48,114 @@ public sealed class ReleaseSearchTests
     }
 
     [Fact]
+    public async Task ConvertsProviderOperationCancellationToTemporaryUnavailableWhenRequestWasNotCancelled()
+    {
+        var provider = new FakeProvider(new("catalog", "Test Catalog"), throwOperationCanceled: true);
+        var handler = CreateHandler([provider], ["catalog"]);
+
+        var response = await handler.HandleAsync(new ReleaseSearchRequest(Query: "The Wall"),
+            "consumer-1", "correlation-timeout", CancellationToken.None);
+
+        var result = Assert.Single(response.Results);
+        Assert.Equal(ProviderSearchStatus.TemporarilyUnavailable, result.Status);
+        Assert.Equal("provider_unavailable", result.Error?.Code);
+    }
+
+    [Fact]
+    public async Task PropagatesOperationCancellationWhenCallerCancelsRequest()
+    {
+        var provider = new FakeProvider(new("catalog", "Test Catalog"), throwOperationCanceled: true);
+        var handler = CreateHandler([provider], ["catalog"]);
+        using var cancellation = new CancellationTokenSource();
+        await cancellation.CancelAsync();
+
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() =>
+            handler.HandleAsync(new ReleaseSearchRequest(Query: "The Wall"),
+                "consumer-1", "correlation-cancelled", cancellation.Token));
+    }
+
+    [Fact]
+    public async Task IssuesContinuationOnlyWhenProviderReportsMoreAndSuppliesToken()
+    {
+        var provider = new FakeProvider(new("catalog", "Test Catalog"),
+            new(new("catalog", "Test Catalog"), [], ProviderSearchStatus.Succeeded,
+                ContinuationToken: "provider-cursor", HasMore: true));
+        var handler = CreateHandler([provider], ["catalog"]);
+
+        var response = await handler.HandleAsync(new ReleaseSearchRequest(Query: "The Wall"),
+            "consumer-1", "correlation-page", CancellationToken.None);
+
+        var result = Assert.Single(response.Results);
+        Assert.True(result.HasMore);
+        Assert.Equal("provider-cursor", result.ContinuationToken);
+    }
+
+    [Fact]
+    public async Task ContinuesOnlyProvidersThatHaveContinuationTokens()
+    {
+        var spotify = new FakeProvider(new("spotify", "Spotify"),
+            new(new("spotify", "Spotify"), [], ProviderSearchStatus.Succeeded,
+                ContinuationToken: "spotify-cursor", HasMore: true));
+        var deezer = new FakeProvider(new("deezer", "Deezer"),
+            new(new("deezer", "Deezer"), [], ProviderSearchStatus.Succeeded,
+                ContinuationToken: null, HasMore: false));
+        var handler = CreateHandler([spotify, deezer], ["spotify", "deezer"]);
+
+        var firstPage = await handler.HandleAsync(new ReleaseSearchRequest(Query: "The Wall",
+                ContinuationTokens: new Dictionary<string, string>()),
+            "consumer-1", "correlation-first-page", CancellationToken.None);
+
+        Assert.Equal(2, firstPage.Results.Count);
+        var spotifyContinuation = Assert.Single(firstPage.Results,
+            result => result.Provider.Key == "spotify").ContinuationToken;
+        Assert.False(Assert.Single(firstPage.Results,
+            result => result.Provider.Key == "deezer").HasMore);
+        Assert.NotNull(spotifyContinuation);
+
+        var secondPage = await handler.HandleAsync(
+            new ReleaseSearchRequest(Query: "The Wall",
+                ContinuationTokens: new Dictionary<string, string> { ["spotify"] = spotifyContinuation }),
+            "consumer-1", "correlation-second-page", CancellationToken.None);
+
+        var continuedResult = Assert.Single(secondPage.Results);
+        Assert.Equal("spotify", continuedResult.Provider.Key);
+        Assert.Equal(2, spotify.CallCount);
+        Assert.Equal(1, deezer.CallCount);
+    }
+
+    [Fact]
+    public async Task DoesNotIssueContinuationWhenProviderReportsNoMoreEvenIfCursorExists()
+    {
+        var provider = new FakeProvider(new("catalog", "Test Catalog"),
+            new(new("catalog", "Test Catalog"), [], ProviderSearchStatus.Succeeded,
+                ContinuationToken: "stale-cursor", HasMore: false));
+        var handler = CreateHandler([provider], ["catalog"]);
+
+        var response = await handler.HandleAsync(new ReleaseSearchRequest(Query: "The Wall"),
+            "consumer-1", "correlation-last-page", CancellationToken.None);
+
+        var result = Assert.Single(response.Results);
+        Assert.False(result.HasMore);
+        Assert.Null(result.ContinuationToken);
+    }
+
+    [Fact]
+    public async Task DoesNotClaimMoreWhenProviderHasNoContinuationCursor()
+    {
+        var provider = new FakeProvider(new("catalog", "Test Catalog"),
+            new(new("catalog", "Test Catalog"), [], ProviderSearchStatus.Succeeded,
+                ContinuationToken: null, HasMore: true));
+        var handler = CreateHandler([provider], ["catalog"]);
+
+        var response = await handler.HandleAsync(new ReleaseSearchRequest(Query: "The Wall"),
+            "consumer-1", "correlation-no-cursor", CancellationToken.None);
+
+        var result = Assert.Single(response.Results);
+        Assert.False(result.HasMore);
+        Assert.Null(result.ContinuationToken);
+    }
+
+    [Fact]
     public async Task RejectsPageSizeAboveMaximum()
     {
         var handler = CreateHandler([], []);
@@ -96,14 +204,18 @@ public sealed class ReleaseSearchTests
     private sealed class FakeProvider(
         ProviderReference provider,
         ProviderSearchResult<ReleaseSearchResult>? result = null,
-        bool throwTimeout = false) : IReleaseSearchProvider
+        bool throwTimeout = false,
+        bool throwOperationCanceled = false) : IReleaseSearchProvider
     {
         public ProviderReference Provider { get; } = provider;
+        public int CallCount { get; private set; }
 
         public Task<ProviderSearchResult<ReleaseSearchResult>> SearchAsync(
             ReleaseProviderSearchRequest request, CancellationToken cancellationToken)
         {
+            CallCount++;
             if (throwTimeout) throw new TimeoutException();
+            if (throwOperationCanceled) throw new OperationCanceledException("Provider timed out.");
             return Task.FromResult(result ?? new ProviderSearchResult<ReleaseSearchResult>(
                 Provider, [], ProviderSearchStatus.Succeeded));
         }

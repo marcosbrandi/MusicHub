@@ -1,0 +1,64 @@
+# Shared Governance Adoption
+
+**Status:** Adopted and validated (v1.3.0).  
+**Adoption date:** 2026-12-23  
+**Governance repository:** https://github.com/marcosbrandi/Repo-Governance  
+**Published release alias:** `v1.3.0`  
+**Authoritative governance commit:** `6658389af2e8bab1068c8750d64e3de2bc73277e`
+
+## v1.3.0 adoption evidence
+
+- Adoption PR: [#20](https://github.com/marcosbrandi/MusicHub/pull/20) (squash-merged into `master`).
+- Merge commit: [`7cf13e32b21326cb6a4e6ee517c3d6883d767f85`](https://github.com/marcosbrandi/MusicHub/commit/7cf13e32b21326cb6a4e6ee517c3d6883d767f85).
+- Post-merge validation: [CI workflow run #51427985482](https://github.com/marcosbrandi/MusicHub/actions/runs/51427985482) succeeded on the exact merge commit SHA above.
+- Automated source-branch cleanup: [workflow run #51428161488](https://github.com/marcosbrandi/MusicHub/actions/runs/51428161488) succeeded; a subsequent branch lookup confirmed that the adoption source branch is absent.
+
+## Applicable shared documents
+
+All references below are pinned to the exact adopted governance commit:
+
+- [Repository adoption policy](https://github.com/marcosbrandi/Repo-Governance/blob/6658389af2e8bab1068c8750d64e3de2bc73277e/docs/adoption/REPOSITORY-ADOPTION.md)
+- [Shared roadmap-maintenance process](https://github.com/marcosbrandi/Repo-Governance/blob/6658389af2e8bab1068c8750d64e3de2bc73277e/docs/governance/ROADMAP-MAINTENANCE.md)
+- [Branch lifecycle](https://github.com/marcosbrandi/Repo-Governance/blob/6658389af2e8bab1068c8750d64e3de2bc73277e/docs/governance/BRANCH-LIFECYCLE.md)
+- [Normative process verification](https://github.com/marcosbrandi/Repo-Governance/blob/6658389af2e8bab1068c8750d64e3de2bc73277e/docs/governance/PROCESS-VERIFICATION.md)
+- [Versioning and publication policy](https://github.com/marcosbrandi/Repo-Governance/blob/6658389af2e8bab1068c8750d64e3de2bc73277e/docs/governance/VERSIONING.md)
+
+- [Roadmap-to-codebase reconciliation](https://github.com/marcosbrandi/Repo-Governance/blob/6658389af2e8bab1068c8750d64e3de2bc73277e/docs/governance/ROADMAP-CODEBASE-RECONCILIATION.md)
+- [Project documentation standard](https://github.com/marcosbrandi/Repo-Governance/blob/6658389af2e8bab1068c8750d64e3de2bc73277e/docs/governance/PROJECT-DOCUMENTATION-STANDARD.md)
+- [Documentation synchronization](https://github.com/marcosbrandi/Repo-Governance/blob/6658389af2e8bab1068c8750d64e3de2bc73277e/docs/governance/DOCUMENTATION-SYNC.md)
+- [Documentation validation](https://github.com/marcosbrandi/Repo-Governance/blob/6658389af2e8bab1068c8750d64e3de2bc73277e/docs/governance/DOCUMENTATION-VALIDATION.md)
+
+## Project-owned artifact mapping
+
+- **README summary:** `README.md`
+- **Detailed roadmap:** `docs/project-roadmap.md`
+- **Project history:** `docs/project-history.md`
+- **Decision index:** `docs/decisions/README.md`
+- **Decision records:** `docs/decisions/`
+- **Tracking issue:** [#10 — Project roadmap and progress tracking](https://github.com/marcosbrandi/MusicHub/issues/10)
+
+The canonical roadmap and supporting history/decision indexes are maintained at the paths above. [PR #11](https://github.com/marcosbrandi/MusicHub/pull/11) introduces these records and synchronizes their initial publication with the README and tracking issue.
+
+## Adoption boundaries
+
+This repository explicitly adopted the v1.3.0 baseline through the project-owned adoption pull request recorded below. The adoption is integrated into `master` and passed the required post-merge validation against the exact merge commit SHA. This repository retains ownership of its product scope, architecture, technical standards, priorities, estimates, acceptance criteria, issues, release decisions and delivery history.
+
+The shared process requires the project to keep its own detailed roadmap, concise README summary and tracking issue synchronized; distinguish proposed, in-progress, integrated and validated work; and record exact branch/SHA, PR, exact-SHA CI and validation evidence for completed activities.
+
+No other repository is made a dependency or authority by this adoption. Local naming and workflow details may differ as long as the shared minimum evidence and state distinctions are preserved.
+
+## Documentation mapping
+
+The shared documentation standard applies to project history and decision records as well as the roadmap and README. Preserve project-owned content and use the existing canonical locations; reconcile any gaps through project-owned follow-up work. This adoption record does not claim that every project documentation-standard requirement is already implemented or validated; those remain subject to this project's own roadmap and delivery process.
+
+## Previous adoption validation evidence
+
+The evidence below applies to the v1.0.0 adoption, not to this proposed upgrade.
+
+- Adoption PR: #16 (squash-merged)
+- Merge commit: `1b9d2e0b413bcd5ded79b83dc0b94ce70003f0a9`
+- Post-merge CI: successful on the exact merge commit SHA
+
+## Deviations
+
+No intentional deviation from the shared process is recorded by this reference. Project-specific mappings and branch ownership above are not deviations; they preserve this repository's existing structure.
