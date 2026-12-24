@@ -267,3 +267,15 @@ This section supersedes the earlier proposal-status statements for PRs #11 and #
 - Exact-head CI run #111 on `793e728fe06ac625bb1bced1eb7e51d20d4f7601` exposed a stale API test double implementing the pre-capability interface signature. The test double was corrected in commit `9dd2b7d0fa6ccab601bf4fd7dec9c66c810880ec`.
 - Exact-head GitHub Actions CI run #112 [succeeded](https://github.com/marcosbrandi/MusicHub/actions/runs/51664495704) on `9dd2b7d0fa6ccab601bf4fd7dec9c66c810880ec`: Restore, Build and Test all passed. The subsequent change to this memory record is documentation-only.
 - No local build, Docker/Aspire execution, live-provider validation or production readiness is claimed.
+
+
+## PR #4 runtime-adapter gate and identity review remediation — 2026-12-24
+
+- Review finding resolved in code/test commit `769e86f16bd52eaf2b149b1e41e77eb39ad8ddfa`: introduced the shared `IProviderCapabilityAdapter` runtime contract. The Provider Registry and Release search handler consume the same registered adapter collection; the registry intersects global enablement, declared capabilities, consumer grants and registered adapter capabilities.
+- A configured and granted provider without a matching runtime adapter is now omitted from `GET /api/v1/providers` and excluded from capability-scoped provider access. Release-search adapters expose `releases.search` through the shared capability contract.
+- Added regression tests for a configured/granted provider with no registered adapter and for a provider whose registered adapter implements only a subset of its configured capabilities.
+- The Provider Catalog endpoint now uses the shared `ConsumerIdentity.GetConsumerId` helper already used by Release search, eliminating duplicated claim resolution.
+- Exact-head GitHub Actions CI [run #115](https://github.com/marcosbrandi/MusicHub/actions/runs/51665358482) succeeded on `769e86f16bd52eaf2b149b1e41e77eb39ad8ddfa`: Restore, Build and Test all passed.
+- CI run #114 on the preceding implementation commit failed because test collection expressions could not initialize `IReadOnlySet<string>`; the test setup was corrected before run #115.
+- PR #4 remains open and Draft, unmerged and excluded from roadmap progress. No change was made to `master`.
+- No local Docker/Aspire, live-provider, Auth-Gateway integration or production-readiness validation is claimed.
