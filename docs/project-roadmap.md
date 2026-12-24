@@ -106,7 +106,7 @@ Progress follows the adopted [Repo-Governance v1.3.0 project documentation stand
 
 The following PRs are open Draft proposals and are **not integrated or counted in the progress calculation**:
 
-- [PR #3 — Discovery contract and Release search](https://github.com/marcosbrandi/MusicHub/pull/3), branch `design/discovery-api-contract-review`, current head `160d970bef42748c38531d9349e936866bb0d344` (technical remediations complete; final readiness review remains).
+- [PR #3 — Discovery contract and Release search](https://github.com/marcosbrandi/MusicHub/pull/3), branch `design/discovery-api-contract-review` (initial technical remediations complete; a pagination continuation defect was found and fixed during final review; exact-head CI is pending).
 - [PR #4 — Provider registry and application grants](https://github.com/marcosbrandi/MusicHub/pull/4), branch `design/provider-registry-foundation`, head `4d01b07036b053d066b0d062a71f1c4dc9310bab`.
 - [PR #5 — Persistent registry administration design](https://github.com/marcosbrandi/MusicHub/pull/5), branch `design/provider-registry-persistence-admin`, head `baff3505aef11a5a1d1dd92e598cf74ba49eed19`.
 - [PR #6 — PostgreSQL provider registry EF model](https://github.com/marcosbrandi/MusicHub/pull/6), branch `feature/provider-registry-postgres`, head `eb412c28f393d3f3e978ae571498e214b0022ae3`.
@@ -166,3 +166,12 @@ Auth-Gateway and Rockpedia integration remain dependent on independently reviewe
 - Exact-head CI [run #51633205575](https://github.com/marcosbrandi/MusicHub/actions/runs/51633205575) succeeded on `160d970bef42748c38531d9349e936866bb0d344` (Restore, Build and Test).
 - PR #3 remains open and Draft. This review has not authorized changing its Draft status or merging it. The production Auth-Gateway consumer identity contract, provider registry/grant source, live provider API/terms validation, Data Protection key persistence in production, and local Docker/Aspire/production operations remain independent future gates.
 - Progress remains 4 Completed, 0 Partial and 23 Pending = 14.8%; no PR #3 work is counted as integrated.
+
+
+## PR #3 final-review correction — 2026-12-24
+
+- Final review found that a continuation request re-invoked providers that had no continuation token, restarting completed or non-resumable provider streams and potentially duplicating results.
+- The Release search handler now queries only providers represented by the supplied continuation-token map when that map is non-empty; an empty map remains an initial search across all eligible providers.
+- Added an application test proving that a provider with no continuation token is not invoked again when another provider continues. Implementation/test commit: `5921270b82bf9945a9422bb6b074a8239b7c88d7`.
+- Updated the approved pagination explanation to state that providers without a token are not restarted.
+- Final exact-head Restore/Build/Test validation is pending. PR #3 remains Draft, unmerged and excluded from progress. The tracking issue and PR description will be synchronized after exact-head validation.
