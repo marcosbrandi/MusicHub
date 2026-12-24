@@ -98,8 +98,13 @@ public sealed class SearchReleasesHandler(
             }
         }
 
+        var providersToSearch = request.ContinuationTokens is { Count: > 0 }
+            ? effectiveKeys.Where(key => request.ContinuationTokens.Keys.Any(tokenKey =>
+                string.Equals(tokenKey, key, StringComparison.OrdinalIgnoreCase))).ToArray()
+            : effectiveKeys;
+
         var results = new List<ProviderSearchResult<ReleaseSearchResult>>();
-        foreach (var key in effectiveKeys)
+        foreach (var key in providersToSearch)
         {
             cancellationToken.ThrowIfCancellationRequested();
             var provider = allProviders[key];
