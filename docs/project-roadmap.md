@@ -188,3 +188,5 @@ Auth-Gateway and Rockpedia integration remain dependent on independently reviewe
 - The owner approved the PR #5 logical ownership boundary, composite grant-capability foreign keys, explicit issuer/application identity bindings, database-enforced append-only audit, and PostgreSQL as the sole runtime authority after controlled cutover. See [persistence/admin design](architecture/provider-registry-persistence-admin.md).
 - The progress baseline remains 4 Completed, 0 Partial and 23 Pending = 14.8%. Design approval and open Draft PRs do not count as integrated implementation.
 - No PR #5 CI success, PostgreSQL migration, runtime persistence, Auth-Gateway integration, local Docker/Aspire execution or production readiness is claimed by this design review.
+
+- Exact-head CI for Draft PR #25 succeeded on `cd6ab52914984f626362959c07e4516f8a483543`: GitHub Actions [run #51678236806](https://github.com/marcosbrandi/MusicHub/actions/runs/51678236806) passed Restore, Build and Test. This validates only the configured repository CI workflow, not PostgreSQL migrations, privileges or runtime behavior.
