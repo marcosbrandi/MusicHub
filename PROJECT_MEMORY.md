@@ -356,8 +356,8 @@ This section supersedes the earlier proposal-status statements for PRs #11 and #
 
 ## 2026-12-24 — PostgreSQL migration/audit specification proposal
 
-- Draft PR #7: `design/postgres-migrations-audit-spec`, based on PR #6 head `991d9d798885a2c31d1faf8dbd04c3fb7227d4f1`.
+- Draft PR #25: `design/postgres-migrations-audit-spec`, based on PR #6 head `991d9d798885a2c31d1faf8dbd04c3fb7227d4f1`.
 - Added `docs/architecture/postgres-migrations-audit-security.md`, a documentation-only technical specification for migration sequencing, separate migration/runtime database identities, audit SELECT/INSERT-only runtime privileges, denial of UPDATE/DELETE/TRUNCATE, atomic mutation/audit transactions, terminal grant and identity-binding revocation, and PostgreSQL integration-test acceptance criteria.
 - No migration, schema, database role, trigger, PostgreSQL runtime repository, admin API/UI or cutover was implemented or authorized. This PR is a proposal and must remain Draft.
-- PR #6 exact-head CI run #51676967125 succeeded on `991d9d798885a2c31d1faf8dbd04c3fb7227d4f1`. PR #6 remains Draft and its reviewed EF model was not changed by PR #7.
+- PR #6 exact-head CI run #51676967125 succeeded on `991d9d798885a2c31d1faf8dbd04c3fb7227d4f1`. PR #6 remains Draft and its reviewed EF model was not changed by PR #25.
 - Current integration baseline remains master `51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`; project progress remains 4/27 (14.8%). No changes to Auth-Gateway or AI-Gateway.
