@@ -28,3 +28,12 @@ This file records significant completed milestones and corrections. Routine comm
 - PR-specific CI [run #51626182120](https://github.com/marcosbrandi/MusicHub/actions/runs/51626182120) passed on the exact PR head; post-merge CI [run #51626565902](https://github.com/marcosbrandi/MusicHub/actions/runs/51626565902) passed on the exact merge commit.
 - The active acceptance-criteria baseline remains 4/27 (14.8%). Draft PRs #3–#6 remain unintegrated.
 - The next queued review is PR #3; its review findings and independent merge gate remain open.
+
+
+## 2026-12-24 — Discovery pagination continuation defect corrected on Draft PR #3
+
+- Final readiness review found that continuation requests restarted providers that had no continuation token, which could repeat already completed results and retry failed providers without a resumable cursor.
+- The Release search handler now invokes only providers represented by a non-empty continuation-token map; an empty map continues to mean an initial search across all eligible providers.
+- Added regression test `ContinuesOnlyProvidersThatHaveContinuationTokens`, updated the approved pagination explanation, project roadmap and project memory.
+- Implementation/test commit: `5921270b82bf9945a9422bb6b074a8239b7c88d7`. Documentation reconciliation followed on the same Draft branch.
+- PR #3 remains open and Draft. The final consolidated head still requires exact-SHA Restore/Build/Test validation; no merge or progress credit is claimed.
