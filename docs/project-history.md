@@ -75,3 +75,10 @@ This file records significant completed milestones and corrections. Routine comm
 - The specification does not generate/apply migrations, create schema/roles/triggers, implement runtime persistence, expose admin endpoints or authorize database cutover.
 - PR #6 exact head remains `991d9d798885a2c31d1faf8dbd04c3fb7227d4f1`; exact-head CI [run #51676967125](https://github.com/marcosbrandi/MusicHub/actions/runs/51676967125) succeeded (Restore, Build and Test). The EF model was not changed by this specification.
 - PR #25 is based on PR #6 and remains Draft. No PR was merged into `master`; no Auth-Gateway or AI-Gateway repository was changed.
+
+
+## 2026-12-24 — PR #25 exact-head CI and model cross-check
+
+- Draft PR #25 exact head `cd6ab52914984f626362959c07e4516f8a483543` passed GitHub Actions [run #51678236806](https://github.com/marcosbrandi/MusicHub/actions/runs/51678236806): Restore, Build and Test succeeded.
+- Cross-check against the PR #6 EF Core model confirmed the seven expected table names, composite grant-capability constraints, active-only identity-binding uniqueness, non-revoked grant partial index, grant status/revocation check, JSONB audit column and concurrency-token properties match the current mapping.
+- PR #25 remains a documentation-only Draft proposal. No migrations, schema, roles, triggers, PostgreSQL integration tests, runtime repository, admin API/UI or cutover were implemented. No PR was merged into `master`; integrated progress remains 4/27 (14.8%).
