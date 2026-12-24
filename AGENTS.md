@@ -40,6 +40,19 @@ Verify live branch heads and relevant implementation state. If a dependency cont
 - Dynamic provider execution must be designed with SSRF protection, endpoint validation, timeouts, response limits, rate limits, secret isolation and auditability.
 - Do not assume provider API availability or equivalent capabilities. Validate official APIs, terms and access requirements before implementing a provider.
 
+## Data access and query efficiency
+
+- Prefer collection-level/batch API contracts and set-based database reads (joins, projections, grouped aggregates and bounded key-set lookups) when loading related collections.
+- Audit HTTP/API request fan-out and SQL command fan-out separately across clients, handlers, Application services, repositories, Infrastructure stores and ORM queries.
+- Do not perform per-item network or database I/O inside loops, LINQ projections, callbacks or nested handlers when the same data can be loaded in a bounded number of batch operations.
+- Do not disguise N+1 by parallelizing per-item calls with `Task.WhenAll`; request and query counts must remain bounded as collection size grows.
+- Do not label legitimate single-entity lookups or in-memory processing as N+1 without confirming repeated I/O.
+- Preserve deterministic ordering, soft-delete/restore behavior, authorization, tenant/user isolation, publication/visibility rules, merge semantics and domain invariants when batching.
+- Add tests or instrumentation proving HTTP request counts and SQL command counts remain bounded as related-row counts grow. Keep the two measurements distinct; use relational/PostgreSQL-backed tests when query translation or execution matters.
+- Capture representative baseline and post-fix measurements when runtime measurement is feasible. Static inspection is not runtime performance evidence.
+- During integrations, inspect upstream/downstream contracts and inherited code for N+1. Fix repeated I/O in the repository that owns it, not merely at the caller.
+- Before closing a feature or integration task, perform and record a focused N+1 scan across the relevant client, API, Application and Infrastructure paths.
+
 ## Change and branch rules
 
 - `master` is the default and canonical integration branch.
