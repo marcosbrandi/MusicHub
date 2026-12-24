@@ -3,7 +3,7 @@
 **Status:** Active project roadmap; reconciled against the authoritative implementation branch.  
 **Last reconciliation:** 2026-12-24  
 **Implementation branch:** `master`  
-**Implementation SHA:** [`30a314af85cda4ae370dbccaf4b12795f61d085d`](https://github.com/marcosbrandi/MusicHub/commit/30a314af85cda4ae370dbccaf4b12795f61d085d)  
+**Implementation SHA:** [`38c23b500945dce9f4508b3d9cc665eada704466`](https://github.com/marcosbrandi/MusicHub/commit/38c23b500945d9e4508b3d9cc665eada704466)  
 **Tracking issue:** [#10 — Project roadmap and progress tracking](https://github.com/marcosbrandi/MusicHub/issues/10)
 
 ## Purpose and ownership
@@ -46,7 +46,7 @@ Progress follows the adopted [Repo-Governance v1.3.0 project documentation stand
 - [x] **0.2 Modular-monolith architecture accepted.** Evidence: [ADR-0001](decisions/ADR-0001-initial-solution-architecture.md) and the accepted solution structure on the reconciled `master` SHA.
 - [x] **0.3 Technology baseline and solution scaffold established.** Evidence: `.NET 11/C# 15`, `global.json`, `MusicHub.slnx`, `src/` and `tests/` projects on the reconciled `master` SHA.
 - [x] **0.4 GitHub Actions restore/build/test baseline validated.** Evidence: [CI run #51439045966](https://github.com/marcosbrandi/MusicHub/actions/runs/51439045966), successful for exact `master` SHA [`e653c02fb7c4ac5ff5f362b206c60555bc30f051`](https://github.com/marcosbrandi/MusicHub/commit/e653c02fb7c4ac5ff5f362b206c60555bc30f051).
-  
+
 **Phase result:** 4 / 4 = 100.0%.
 
 ## Phase 1 — Discovery API and normalized contracts
@@ -106,7 +106,7 @@ Progress follows the adopted [Repo-Governance v1.3.0 project documentation stand
 
 The following PRs are open Draft proposals and are **not integrated or counted in the progress calculation**:
 
-- [PR #3 — Discovery contract and Release search](https://github.com/marcosbrandi/MusicHub/pull/3), branch `design/discovery-api-contract-review`, head `2b995c83a4f70cde83a307c0ee72d92f37a0884a`.
+- [PR #3 — Discovery contract and Release search](https://github.com/marcosbrandi/MusicHub/pull/3), branch `design/discovery-api-contract-review`, current head `160d970bef42748c38531d9349e936866bb0d344` (technical remediations complete; final readiness review remains).
 - [PR #4 — Provider registry and application grants](https://github.com/marcosbrandi/MusicHub/pull/4), branch `design/provider-registry-foundation`, head `4d01b07036b053d066b0d062a71f1c4dc9310bab`.
 - [PR #5 — Persistent registry administration design](https://github.com/marcosbrandi/MusicHub/pull/5), branch `design/provider-registry-persistence-admin`, head `baff3505aef11a5a1d1dd92e598cf74ba49eed19`.
 - [PR #6 — PostgreSQL provider registry EF model](https://github.com/marcosbrandi/MusicHub/pull/6), branch `feature/provider-registry-postgres`, head `eb412c28f393d3f3e978ae571498e214b0022ae3`.
@@ -115,13 +115,14 @@ Auth-Gateway and Rockpedia integration remain dependent on independently reviewe
 
 ## Current queue
 
-1. Review and reconcile Draft PRs #3–#6 against the current `master` and the approved scope; preserve their independent review gates.
-2. Close any remaining Discovery API contract gaps and integrate the first Release search slice only after review and explicit merge authorization.
-3. Complete provider capability/registry decisions and the persistence/admin lifecycle.
-4. Validate official provider APIs and terms, then select the first adapter.
-5. Coordinate the Auth-Gateway Other Providers contract without changing Auth-Gateway's independent workflow.
-6. Build the reusable client/Blazor integration and later the Rockpedia consumer workflow.
-7. Validate local Docker/Aspire execution, security and production operations.
+1. Complete final readiness review of PR #3; keep it Draft until owner decision, then integrate only with explicit authorization.
+2. Resolve PR #4 runtime-adapter availability behavior and tests.
+3. Review and explicitly approve/revise the PR #5 persistence/admin design before treating PR #6 as eligible for integration.
+4. Revisit PR #6 schema constraints after the PR #5 design gate is satisfied.
+5. Validate official provider APIs and terms, then select the first adapter.
+6. Coordinate the Auth-Gateway Other Providers contract without changing Auth-Gateway's independent workflow.
+7. Build the reusable client/Blazor integration and later the Rockpedia consumer workflow.
+8. Validate local Docker/Aspire execution, security and production operations.
 
 ## Reconciliation record — 2026-12-23
 
@@ -140,7 +141,6 @@ Auth-Gateway and Rockpedia integration remain dependent on independently reviewe
 - [ADR-0001](decisions/ADR-0001-initial-solution-architecture.md).
 - [Project memory](../PROJECT_MEMORY.md).
 
-
 ## Reconciliation record — 2026-12-24 post-merge validation
 
 - Authoritative implementation ref: `master`, exact SHA [`30a314af85cda4ae370dbccaf4b12795f61d085d`](https://github.com/marcosbrandi/MusicHub/commit/30a314af85cda4ae370dbccaf4b12795f61d085d).
@@ -150,11 +150,19 @@ Auth-Gateway and Rockpedia integration remain dependent on independently reviewe
 - The next queue remains review/reconciliation of PRs #3–#6. Initial review comments have been recorded on PRs #3, #4 and #6; none has been merged or promoted out of Draft.
 - Validation boundary: the exact-SHA CI proves the repository's configured Restore/Build/Test workflow only. It does not prove local Docker/Aspire execution, live-provider behavior, production authentication, database migrations or production readiness.
 
-
 ## Reconciliation record — 2026-12-24 PR #22 post-merge validation
 
 - PR #22 (roadmap/history/working-memory reconciliation after PRs #11 and #14) was merged into `master` at exact commit [`c905bf82027cb459d59b56591b3959204c745f99`](https://github.com/marcosbrandi/MusicHub/commit/c905bf82027cb459d59b56591b3959204c745f99).
 - PR #22 pre-merge CI [run #51626182120](https://github.com/marcosbrandi/MusicHub/actions/runs/51626182120) succeeded on exact head SHA `f8445a28c8366818cd4f48a963da299d5540e1c4`; required post-merge CI [run #51626565902](https://github.com/marcosbrandi/MusicHub/actions/runs/51626565902) succeeded on the exact merge SHA above.
 - The active roadmap remains 4 Completed, 0 Partial and 23 Pending = 14.8%. PRs #3–#6 remain open Draft proposals and are not integrated progress.
-- PR #3 is the next review activity. Its initial review comment requests direct production continuation-token tests, consistent pagination semantics, upstream timeout-cancellation classification, API-boundary integration tests and correction of contradictory proposal status text.
+- PR #3's five initial review findings have been addressed on its branch; see the current PR description and [exact-head CI run #51633205575](https://github.com/marcosbrandi/MusicHub/actions/runs/51633205575). This does not constitute integration or owner approval.
 - Validation boundary remains limited to the repository's configured GitHub Actions Restore/Build/Test workflow. No local Docker/Aspire topology, live provider, production authentication, database migration or production readiness is claimed.
+
+## Reconciliation record — 2026-12-24 PR #23 and PR #3 branch review
+
+- PR #23 was merged into `master` at exact commit [`38c23b500945dce9f4508b3d9cc665eada704466`](https://github.com/marcosbrandi/MusicHub/commit/38c23b500945d9e4508b3d9cc665eada704466). Its post-merge CI [run #51631304921](https://github.com/marcosbrandi/MusicHub/actions/runs/51631304921) succeeded on that exact SHA; automated source-branch cleanup [run #51631432055](https://github.com/marcosbrandi/MusicHub/actions/runs/51631432055) succeeded and the source branch was confirmed absent.
+- PR #3 branch reconciliation commit: [`981b893dea9b6a1fbf0ec7d98ec3e5b568a2ed9d`](https://github.com/marcosbrandi/MusicHub/commit/981b893dea9b6a1fbf0ec7d98ec3e5b568a2ed9d), with current master `38c23b500945dce9f4508b3d9cc665eada704466` as first parent. Current PR head at the time of this review: `160d970bef42748c38531d9349e936866bb0d344`; GitHub compare: 40 commits ahead, 0 behind.
+- The five initial technical review findings were remediated: continuation-token Data Protection tests; consistent `HasMore`/cursor behavior; upstream timeout cancellation classification; API-boundary tests; and correction of contradictory contract-status text.
+- Exact-head CI [run #51633205575](https://github.com/marcosbrandi/MusicHub/actions/runs/51633205575) succeeded on `160d970bef42748c38531d9349e936866bb0d344` (Restore, Build and Test).
+- PR #3 remains open and Draft. This review has not authorized changing its Draft status or merging it. The production Auth-Gateway consumer identity contract, provider registry/grant source, live provider API/terms validation, Data Protection key persistence in production, and local Docker/Aspire/production operations remain independent future gates.
+- Progress remains 4 Completed, 0 Partial and 23 Pending = 14.8%; no PR #3 work is counted as integrated.
