@@ -109,9 +109,9 @@ The exact issuer representation, normalization/canonicalization rules, external 
 - `RevokedAt`, populated if and only if status is `Revoked`.
 - Created/updated timestamps and actor identifiers.
 - Concurrency version.
-- Unique `(ConsumerApplicationId, ProviderDefinitionId)`.
+- A unique partial index on `(ConsumerApplicationId, ProviderDefinitionId)` for rows whose status is not `Revoked` (`Enabled` or `Disabled`). This permits a new grant after revocation while retaining revoked grants as history.
 
-A grant may move between Enabled and Disabled. Either state may transition to Revoked. Revoked is terminal and cannot be re-enabled; a new grant must be created if access is later approved again. Do not add a second enabled boolean that can contradict the status.
+A grant may move between Enabled and Disabled. Either state may transition to Revoked. Revoked is terminal and cannot be re-enabled; a new grant must be created if access is later approved again. Enforce at most one non-revoked grant for each `(ConsumerApplicationId, ProviderDefinitionId)` pair with a partial unique index filtered to `status <> 'Revoked'`. This allows any number of historical revoked grants while preventing concurrent Enabled/Disabled grants for the same application/provider pair. Do not add a second enabled boolean that can contradict the status.
 
 ### ApplicationProviderGrantCapability
 
