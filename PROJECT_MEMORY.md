@@ -84,7 +84,7 @@ The initial architecture is a modular monolith. No project per provider, no sepa
 | Repository instructions | Initial `AGENTS.md` added |
 | Persistent project memory | Initialized and reconciled |
 | Solution and projects | Scaffolded |
-| API contracts/routes | Open design |
+| API contracts/routes | Initial Discovery API contract approved; Release search slice implemented on open Draft PR #3, not integrated |
 | Provider capability taxonomy | Open design |
 | Provider configuration schema | Open design |
 | Initial provider selection | Requires official API/terms validation |
@@ -96,7 +96,7 @@ The initial architecture is a modular monolith. No project per provider, no sepa
 
 Do not silently decide:
 
-- Discovery API routes, contracts, pagination and versioning.
+- Remaining Artist and Track search slices, OpenAPI publication and API compatibility validation.
 - Provider capability taxonomy and configuration schema.
 - Initial provider set and supported capabilities for each provider.
 - Auth-Gateway credential and delegated-authorization integration details.
@@ -109,18 +109,20 @@ Do not silently decide:
 
 ## 8. Next steps
 
-1. Review and approve/revise the provider-grouped response recommendation and route/DTO shape in [discovery-api-proposal.md](docs/architecture/discovery-api-proposal.md); it remains a proposal.
-2. Design the separate boundary for application-level music API credentials and optional user-delegated music OAuth; current Auth-Gateway OIDC federation does not provide these generically.
-3. Finalize Discovery DTOs, pagination and capability semantics before implementing endpoints.
+1. Complete the final readiness review of [Draft PR #3](https://github.com/marcosbrandi/MusicHub/pull/3); keep it Draft and integrate only after explicit owner authorization.
+2. Review provider registry/grant behavior in PR #4 and the persistence/admin design gate in PRs #5–#6.
+3. Design the separate boundary for application-level music API credentials and optional user-delegated music OAuth; current Auth-Gateway OIDC federation does not provide these generically.
 4. Validate official provider APIs and terms before selecting live integrations.
 5. Run local restore/build/test, then validate Docker + Aspire topology and API/Web endpoints.
 
 ## 9. Current Discovery API design
 
-- `docs/architecture/discovery-api-proposal.md` is a working proposal only, not an accepted ADR or stable public contract.
-- It proposes versioned artist/title/track search routes, an effective-provider endpoint, normalized provider-grouped results, provider-specific opaque continuation tokens and partial-failure reporting. Provider-grouped responses are the recommended shape because they preserve provenance, independent pagination and provider-level failure status; consumer UIs can flatten them locally. Entity-specific Artist/Title/Track DTOs are recommended over a single oversized result DTO. These recommendations remain unapproved.
-- No provider has been selected and no live adapter is implemented.
-- Cross-project review on 2026-12-17 found that current Auth-Gateway master supports upstream OIDC identity federation, not generic music catalog API credentials or user-delegated music OAuth token custody. MusicHub must not reuse Auth-Gateway's OIDC provider registry/client allowlist as its music-provider registry/configuration. A separate integration capability and contract must be designed before implementation.
+- The initial Discovery API contract was approved by the project owner on 2026-12-17 and is recorded in `docs/architecture/discovery-api-proposal.md`; it is no longer an unapproved proposal. The approved baseline uses provider-grouped outcomes, typed Artist/Release/Track contracts, provider-level statuses and sanitized errors, page size 20 (maximum 50), 15-minute opaque per-provider continuation tokens, generic HTTP 403 for explicitly requested unavailable providers, and HTTP 200 with an empty result collection when no providers are eligible.
+- The Release search vertical slice is implemented on the open Draft [PR #3](https://github.com/marcosbrandi/MusicHub/pull/3), branch `design/discovery-api-contract-review`. It includes typed contracts, Application orchestration, provider access, validation, provider-level outcomes, protected continuation tokens, closed-by-default consumer authentication and the Release search endpoint. It is not integrated into `master`.
+- Continuation requests query only providers represented by the supplied token map. Providers without a continuation token are not restarted; they are complete or not safely resumable for that continuation cycle. An empty token map is treated as an initial search.
+- The default provider-access implementation denies all providers. Consumer authentication remains closed by default until the reviewed Auth-Gateway consumer identity contract is available.
+- Artist and Track DTOs are defined, but their search use cases/endpoints are later slices. No provider has been selected and no live adapter is implemented.
+- Cross-project review on 2026-12-17 found that current Auth-Gateway master supports upstream OIDC identity federation, not generic music catalog API credentials or user-delegated music OAuth token custody. MusicHub must not reuse Auth-Gateway's OIDC provider registry/client allowlist as its music-provider registry/configuration. A separate integration capability and contract must be designed before production integration.
 - Discovery candidates remain unconfirmed; consumer applications own approval and persistence of catalog associations.
 
 ## 10. Public-release status
@@ -245,3 +247,11 @@ This section supersedes the earlier proposal-status statements for PRs #11 and #
 - Branch reconciliation was authorized on 2026-12-24. Before reconciliation, PR #3 head was `2b995c83a4f70cde83a307c0ee72d92f37a0884a`, current master was `38c23b500945dce9f4508b3d9cc665eada704466`, and merge base was `9b635d48691d01b3f58b5f672857c3e20d457d93`. The branch had 30 commits ahead and 41 behind. The reconciliation preserves the PR branch commits and current master history; it does not merge the PR.
 - Technical review findings remain open: direct production continuation-token tests (round-trip, tampering, expiry and scope mismatch); consistent `HasMore` semantics with provider `HasMore`; mapping upstream HttpClient timeout cancellation to TemporarilyUnavailable; API-boundary integration tests for 401/403/400/200; and correction of contradictory proposal-status wording.
 - Reconciliation commit: `981b893dea9b6a1fbf0ec7d98ec3e5b568a2ed9d`. Exact-head GitHub Actions CI run [#51632313156](https://github.com/marcosbrandi/MusicHub/actions/runs/51632313156) completed successfully (Restore, Build and Test). This validates the reconciled branch on GitHub-hosted CI only; no local Docker/Aspire, live-provider or production-readiness validation is claimed.
+
+
+## PR #3 final-review pagination correction — 2026-12-24
+
+- Final review found and corrected a continuation bug: when a request supplied a continuation token for one provider, the handler also restarted providers with no token. It now invokes only providers represented by a non-empty continuation-token map; empty maps remain initial searches.
+- Regression test `ContinuesOnlyProvidersThatHaveContinuationTokens` verifies that a completed provider is not queried again while another provider advances.
+- Implementation/test commit: `5921270b82bf9945a9422bb6b074a8239b7c88d7`. The approved proposal and roadmap were updated to make the behavior explicit.
+- PR #3 remains Draft and unmerged; exact-head CI for the consolidated documentation and code changes is pending.
