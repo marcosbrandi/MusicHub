@@ -91,7 +91,9 @@ public sealed class MusicHubDbContext(DbContextOptions<MusicHubDbContext> option
             entity.Property(x => x.UpdatedAt).HasColumnName("updated_at");
             entity.Property(x => x.RevokedAt).HasColumnName("revoked_at");
             entity.Property(x => x.Version).HasColumnName("version").IsConcurrencyToken();
-            entity.HasIndex(x => new { x.ConsumerApplicationId, x.ProviderDefinitionId }).IsUnique();
+            entity.HasIndex(x => new { x.ConsumerApplicationId, x.ProviderDefinitionId })
+                .IsUnique()
+                .HasFilter("\"status\" <> 'Revoked'");
             entity.HasAlternateKey(x => new { x.Id, x.ProviderDefinitionId });
             entity.HasOne(x => x.ConsumerApplication).WithMany(x => x.Grants)
                 .HasForeignKey(x => x.ConsumerApplicationId).OnDelete(DeleteBehavior.Restrict);
