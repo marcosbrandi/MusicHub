@@ -91,6 +91,38 @@ public sealed class ReleaseSearchTests
     }
 
     [Fact]
+    public async Task ContinuesOnlyProvidersThatHaveContinuationTokens()
+    {
+        var spotify = new FakeProvider(new("spotify", "Spotify"),
+            new(new("spotify", "Spotify"), [], ProviderSearchStatus.Succeeded,
+                ContinuationToken: "spotify-cursor", HasMore: true));
+        var deezer = new FakeProvider(new("deezer", "Deezer"),
+            new(new("deezer", "Deezer"), [], ProviderSearchStatus.Succeeded,
+                ContinuationToken: null, HasMore: false));
+        var handler = CreateHandler([spotify, deezer], ["spotify", "deezer"]);
+
+        var firstPage = await handler.HandleAsync(new ReleaseSearchRequest(Query: "The Wall"),
+            "consumer-1", "correlation-first-page", CancellationToken.None);
+
+        Assert.Equal(2, firstPage.Results.Count);
+        var spotifyContinuation = Assert.Single(firstPage.Results,
+            result => result.Provider.Key == "spotify").ContinuationToken;
+        Assert.False(Assert.Single(firstPage.Results,
+            result => result.Provider.Key == "deezer").HasMore);
+        Assert.NotNull(spotifyContinuation);
+
+        var secondPage = await handler.HandleAsync(
+            new ReleaseSearchRequest(Query: "The Wall",
+                ContinuationTokens: new Dictionary<string, string> { ["spotify"] = spotifyContinuation }),
+            "consumer-1", "correlation-second-page", CancellationToken.None);
+
+        var continuedResult = Assert.Single(secondPage.Results);
+        Assert.Equal("spotify", continuedResult.Provider.Key);
+        Assert.Equal(2, spotify.CallCount);
+        Assert.Equal(1, deezer.CallCount);
+    }
+
+    [Fact]
     public async Task DoesNotIssueContinuationWhenProviderReportsNoMoreEvenIfCursorExists()
     {
         var provider = new FakeProvider(new("catalog", "Test Catalog"),
@@ -175,10 +207,12 @@ public sealed class ReleaseSearchTests
         bool throwOperationCanceled = false) : IReleaseSearchProvider
     {
         public ProviderReference Provider { get; } = provider;
+        public int CallCount { get; private set; }
 
         public Task<ProviderSearchResult<ReleaseSearchResult>> SearchAsync(
             ReleaseProviderSearchRequest request, CancellationToken cancellationToken)
         {
+            CallCount++;
             if (throwTimeout) throw new TimeoutException();
             if (throwOperationCanceled) throw new OperationCanceledException("Provider timed out.");
             return Task.FromResult(result ?? new ProviderSearchResult<ReleaseSearchResult>(
