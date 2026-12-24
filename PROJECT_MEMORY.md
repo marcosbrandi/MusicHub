@@ -166,18 +166,35 @@ or MusicHub runtime capability was implemented by this decision.
 - Application-level credentials and user-delegated provider connections are distinct. Auth-Gateway is expected to own secure credential custody/authorization; MusicHub executes music API calls, normalizes responses and provides Discovery.
 - No Auth-Gateway code, phase or PR was changed as part of this MusicHub work.
 
+## Rockpedia ecosystem membership — owner-confirmed (2026-12-22)
 
-## Mandatory query-efficiency standard — no N+1; batch by default
+This repository is an active component of the **Rockpedia ecosystem**. The
+complete active component set is:
 
-This is a repository-wide engineering rule for every feature, maintenance change, and integration.
+- **Rockpedia** — central catalog/product.
+- **Auth-Gateway** — shared authentication component.
+- **MusicHub** — reusable music-provider integration and discovery component.
+- **AI-Gateway** — AI gateway component.
+- **Sentinel** — marketplace-monitoring component.
 
-- Prefer collection-level/batch API contracts and set-based database reads (joins, projections, grouped aggregates, and bounded key-set lookups) whenever loading related collections.
-- Audit both HTTP/API request fan-out in clients and SQL command fan-out in handlers, Application services, repositories, Infrastructure stores, and ORM queries. A single endpoint is not batched if its handler still reads once per child.
-- Do not perform per-item network or database I/O inside loops, LINQ projections, callbacks, or nested handlers when the same data can be loaded in a bounded number of batch operations.
-- Never disguise N+1 by parallelizing per-item calls with Task.WhenAll; request/query counts must remain bounded as collection size grows.
-- Do not classify legitimate single-entity lookups or processing of already-loaded in-memory data as N+1; confirm that repeated operations actually perform I/O.
-- Preserve deterministic ordering, soft-delete/restore behavior, authorization, tenant/user isolation, publication/visibility rules, merge semantics, and all existing domain invariants.
-- Add tests or instrumentation proving HTTP request counts and SQL command counts remain bounded as related-row counts grow. Keep HTTP and SQL measurements distinct; use relational/PostgreSQL-backed tests where query translation or execution matters.
-- Capture baseline and post-fix measurements for representative collection sizes when runtime measurement is feasible. Static inspection alone is not runtime performance evidence.
-- During integrations, inspect upstream/downstream contracts and inherited code for N+1 before adopting them. Fix the pattern in the repository that owns the repeated I/O, not merely at the caller.
-- Before closing a feature or integration task, perform and record a focused N+1 scan across the relevant client, API, Application, and Infrastructure paths.
+This is an ecosystem-membership statement, not a claim that every component
+has a direct runtime dependency on every other component. Each repository
+retains its own product scope and authoritative project decisions; cross-repo
+dependencies and integration contracts must be explicit and verified.
+
+**Out of scope:** Forge is not part of the Rockpedia ecosystem or this
+ecosystem-governance scope. A possible future adaptation of Forge to shared
+practices would require a separate decision and does not make it a current
+member. Historical/reference repositories RockLibV2, RockLib-V1, RockLibNew
+and RockCatalog are not active ecosystem components.
+
+When consulting or updating cross-repository context, use this exact
+five-repository membership list. Do not infer membership from architectural
+similarity, shared tooling, or historical lineage.
+
+
+## Query-efficiency standard — proposed in PR #14 (2026-12-23)
+
+- PR #14 proposes adding the repository-wide batch-query/no-N+1 standard to `AGENTS.md`, the contributor and engineering instruction source, rather than treating working memory as the policy source.
+- The change is documentation-only. No runtime query optimization, performance measurement or repository-wide N+1 audit is claimed.
+- The proposal is based on `master` at `e653c02fb7c4ac5ff5f362b206c60555bc30f051` and remains unintegrated until PR #14 is merged and the required post-merge validation succeeds.
