@@ -64,7 +64,7 @@ Progress follows the adopted [Repo-Governance v1.3.0 project documentation stand
 
 - [ ] **2.1** Approve and implement the provider capability taxonomy and registry configuration model.
 - [ ] **2.2** Integrate configuration-backed provider definitions and application grants with fail-closed eligibility.
-- [ ] **2.3** Deliver PostgreSQL persistence, migrations, concurrency and lifecycle behavior for the registry.
+- [ ] **2.3** Deliver PostgreSQL persistence, migrations, concurrency and lifecycle behavior for the registry, including a partial unique constraint that allows a replacement grant only after the previous grant is revoked.
 - [ ] **2.4** Deliver authorized provider administration, auditing and operational diagnostics without storing provider secrets in registry records.
 
 ## Phase 3 — Provider adapters
