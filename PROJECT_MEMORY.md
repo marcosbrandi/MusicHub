@@ -191,3 +191,12 @@ and RockCatalog are not active ecosystem components.
 When consulting or updating cross-repository context, use this exact
 five-repository membership list. Do not infer membership from architectural
 similarity, shared tooling, or historical lineage.
+
+
+## Query-efficiency standard — proposed in PR #14 (2026-12-23)
+
+- PR #14 proposes adding the repository-wide batch-query/no-N+1 standard to `AGENTS.md`, the contributor and engineering instruction source, rather than treating working memory as the policy source.
+- The change is documentation-only. No runtime query optimization, performance measurement or repository-wide N+1 audit is claimed.
+- The proposal is based on `master` at `e653c02fb7c4ac5ff5f362b206c60555bc30f051` and remains unintegrated until PR #14 is merged and the required post-merge validation succeeds.
+
+- The initial branch reconciliation commit is `35fca01726ee238d11ba09b9c11898d3fda60bd4`; the branch also contains the current master history as a merge parent.
