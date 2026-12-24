@@ -259,8 +259,8 @@ This section supersedes the earlier proposal-status statements for PRs #11 and #
 
 ## Provider Registry branch reconciliation — 2026-12-24
 
-- Draft PR #4 remains open and unmerged. Its source branch `design/provider-registry-foundation` is being updated by merging the then-current `master` history; no rebase or force-push is used.
-- Reconciliation parents: prior PR #4 head `4d01b07036b053d066b0d062a71f1c4dc9310bab` and `master` `51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`; common ancestor `2b995c83a4f70cde83a307c0ee72d92f37a0884a`.
+- Draft PR #4 remains open and unmerged. Its source branch `design/provider-registry-foundation` was updated by merging the then-current `master` history; no rebase or force-push was used.
+- Reconciliation merge commit: `a6a21c72d600824afe6c90d3f36d5f82f5b27cf3`. Parents: prior PR #4 head `4d01b07036b053d066b0d062a71f1c4dc9310bab` and `master` `51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`; common ancestor `2b995c83a4f70cde83a307c0ee72d92f37a0884a`.
 - The reconciliation preserves current master implementation and its later Release-search correctness fixes, then reapplies the Provider Registry capability-scoped access integration and PR #4-only files.
 - README continues to classify PR #4 as proposed, not an integrated master capability. Roadmap progress is unchanged because the PR remains open/Draft.
 - The PR #4 review finding that effective provider availability must account for actually registered adapters remains an explicit technical review item; this reconciliation does not claim it is resolved.
