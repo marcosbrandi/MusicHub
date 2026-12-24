@@ -365,6 +365,6 @@ This section supersedes the earlier proposal-status statements for PRs #11 and #
 
 ## 2026-12-24 — PR #25 validation update
 
-- Exact PR #25 head `cd6ab52914984f626362959c07e4516f8a483543` passed CI [run #51678236806](https://github.com/marcosbrandi/MusicHub/actions/runs/51678236806): Restore, Build and Test succeeded.
+- PR #25 validation head `cd6ab52914984f626362959c07e4516f8a483543` passed CI [run #51678236806](https://github.com/marcosbrandi/MusicHub/actions/runs/51678236806): Restore, Build and Test succeeded. Documentation-only synchronization then advanced the branch to `96d6dfe2c574678f7de4e727164a71d6f7bd89f8`; no CI run is recorded for that final docs-only head.
 - Technical cross-check against PR #6's `MusicHubDbContext` confirmed the documented seven table names and modeled relational invariants (composite grant-capability FKs, active-only identity binding uniqueness, non-revoked grant partial index, status/revocation check, JSONB audit and concurrency tokens).
 - PR #25 remains Draft and documentation-only. No PostgreSQL schema/migration/role/trigger/integration test, runtime repository, admin API/UI or cutover is implemented or authorized. No merge to `master`; progress remains 4/27 (14.8%).
