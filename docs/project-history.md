@@ -19,3 +19,12 @@ This file records significant completed milestones and corrections. Routine comm
 - The resulting authoritative `master` commit is [`30a314af85cda4ae370dbccaf4b12795f61d085d`](https://github.com/marcosbrandi/MusicHub/commit/30a314af85cda4ae370dbccaf4b12795f61d085d).
 - Post-merge CI [run #51625036669](https://github.com/marcosbrandi/MusicHub/actions/runs/51625036669) completed successfully on that exact SHA.
 - The active roadmap remains at 14.8% (4/27). Draft implementation PRs #3–#6 remain proposals; their content is not counted as integrated progress.
+
+
+## 2026-12-24 — Roadmap reconciliation PR #22 integrated
+
+- [PR #22](https://github.com/marcosbrandi/MusicHub/pull/22) reconciled the project roadmap, history and working memory after PRs #11 and #14.
+- Merge commit: [`c905bf82027cb459d59b56591b3959204c745f99`](https://github.com/marcosbrandi/MusicHub/commit/c905bf82027cb459d59b56591b3959204c745f99).
+- PR-specific CI [run #51626182120](https://github.com/marcosbrandi/MusicHub/actions/runs/51626182120) passed on the exact PR head; post-merge CI [run #51626565902](https://github.com/marcosbrandi/MusicHub/actions/runs/51626565902) passed on the exact merge commit.
+- The active acceptance-criteria baseline remains 4/27 (14.8%). Draft PRs #3–#6 remain unintegrated.
+- The next queued review is PR #3; its review findings and independent merge gate remain open.
