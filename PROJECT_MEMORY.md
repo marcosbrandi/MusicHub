@@ -109,12 +109,15 @@ Do not silently decide:
 
 ## 8. Next steps
 
-1. The technical readiness review of [Draft PR #4](https://github.com/marcosbrandi/MusicHub/pull/4) is complete; await the owner's separate readiness/integration decision and preserve its Draft state.
-2. Keep PR #5 Draft; its logical model is owner-approved. Review its documentation/validation evidence against the reconciled PR #4 base.
-3. Review Draft PR #6 on exact head `55916d557821abfb9c820e2fe02ae05d94da0258`; exact-head CI run #51675695104 passed. No migration or runtime persistence work is authorized by that validation.
+1. Complete the technical review of [Draft PR #4](https://github.com/marcosbrandi/MusicHub/pull/4), preserving its Draft state until the owner makes an integration decision.
+2. Review the persistence/admin design gate in PR #5 and the stacked EF model in PR #6; do not implement persistence before the design is approved.
 3. Design the separate boundary for application-level music API credentials and optional user-delegated music OAuth; current Auth-Gateway OIDC federation does not provide these generically.
 4. Validate official provider APIs and terms before selecting live integrations.
 5. Run local restore/build/test, then validate Docker + Aspire topology and API/Web endpoints.
+
+## Provider grant replacement lifecycle — owner-approved (2026-12-24)
+
+The PR #5 logical design and PR #6 EF Core model must enforce at most one non-revoked grant per `(ConsumerApplicationId, ProviderDefinitionId)` pair through a partial unique index filtered to `status <> 'Revoked'`. `Enabled` and `Disabled` both occupy the unique slot; a terminally `Revoked` grant remains historical and releases the slot so a later approval creates a new grant row. This is a design/model requirement only until migration and runtime command paths are implemented.
 
 ## 9. Current Discovery API design
 
@@ -235,7 +238,7 @@ This section supersedes the earlier proposal-status statements for PRs #11 and #
 - PR #22 pre-merge CI run #51626182120 succeeded on exact head `f8445a28c8366818cd4f48a963da299d5540e1c4`; post-merge CI run #51626565902 succeeded on exact merge commit `c905bf82027cb459d59b56591b3959204c745f99`.
 - Canonical roadmap: `docs/project-roadmap.md`; progress baseline remains 4 Completed, 0 Partial, 23 Pending = 14.8%.
 - PR #3 is merged into `master` at `51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`; PRs #4–#6 remain open Draft proposals. Initial review findings for PR #4 and #6 remain tracked; PR #5 remains the owner-approval gate for the stacked persistence implementation PR #6.
-- The end-to-end technical readiness review of PR #4 is complete; no blocking defect was identified in its configuration-backed registry foundation. The owner readiness/integration decision remains pending; PR #4 stays Draft.
+- Next queued work: complete the end-to-end technical review of PR #4, then revisit PR #5's persistence/admin design and PR #6's schema constraints after the owner reviews the design.
 - The CI evidence proves only the configured GitHub Actions Restore/Build/Test workflow. No local Docker/Aspire, live-provider, production authentication, database migration or production-readiness validation is claimed.
 - No Auth-Gateway or AI-Gateway repository was changed by PR #22 or this reconciliation.
 
@@ -345,46 +348,3 @@ This section supersedes the earlier proposal-status statements for PRs #11 and #
 - The PR #5 source branch before this memory refresh was `design/provider-registry-persistence-admin` at `e0b4450edb77c9917db2a7ec4d4d846cb54e15fa`; it compared 14 commits ahead and 0 behind PR #4's `89ea2cdfc407e5761e7ca385048626f046b2c9bd` head.
 - PR #4 exact-head CI [run #51667635688](https://github.com/marcosbrandi/MusicHub/actions/runs/51667635688) succeeded. PR #5 remains documentation-only and no CI run is present for its current stacked head; no CI success is claimed for PR #5.
 - The documentation changes do not alter the 4/27 (14.8%) integrated roadmap progress. PR #4, #5 and #6 remain Draft; no PR was merged into `master`.
-
-
-## PR #6 branch reconciliation and approved-model EF updates — 2026-12-24
-
-- The owner authorized reconciling PR #6 with the updated PR #5 base and implementing the approved model corrections, while keeping PR #6 Draft.
-- Reconciliation commit [`9ec5ea926c5498815aacd32c1914541302217d8f`](https://github.com/marcosbrandi/MusicHub/commit/9ec5ea926c5498815aacd32c1914541302217d8f) has the former PR #6 head `eb412c28f393d3f3e978ae571498e214b0022ae3` as first parent and PR #5 head `d4b225e6039e8ea6b59c458a560a6f590d921b96` as second parent. This was a normal merge; no rebase or force-push. The branch compares 18 commits ahead and 0 behind PR #5.
-- `ApplicationProviderGrantCapabilityEntity` now carries `ProviderDefinitionId`. EF Core declares composite FKs to the grant's (Id, ProviderDefinitionId) candidate key and provider capability's (ProviderDefinitionId, CapabilityKey) alternate key.
-- Added `ConsumerApplicationIdentityBindingEntity` with ConsumerApplication FK, issuer authority, exact external application identifier, creation and nullable revocation timestamps. A partial unique index enforces one active binding per exact issuer/identifier pair while preserving revoked history. No Auth-Gateway claim/issuer normalization or runtime identity resolver is invented.
-- Replaced grant `IsEnabled` + `RevokedAt` combination with `ApplicationProviderGrantStatus` (Enabled, Disabled, Revoked) and a check constraint that requires RevokedAt exactly for Revoked rows. The check validates row consistency; terminal state transition enforcement remains future command/trigger work.
-- Provider keys are canonical lowercase by PostgreSQL check constraint and unique index. Application/API normalization and input validation remain future write-path responsibilities.
-- Added model tests for mappings, composite FKs, active identity-binding uniqueness, grant status/check constraint, lowercase provider-key constraint, existing concurrency metadata and jsonb audit mapping.
-- Audit append-only database privileges are not implemented by EF metadata. Future migration/deployment must use separate migration-owner and runtime roles; runtime must not own the table/schema or have UPDATE/DELETE/TRUNCATE. Actual PostgreSQL privilege and mutation/audit atomicity tests remain required.
-- Concurrency tokens are metadata only: no write path increments versions or tests stale writes. No migrations, PostgreSQL integration tests, schema creation, seed, repository cutover, admin endpoint or UI is included.
-- README and the architecture design now distinguish the owner-approved logical model (PR #5) from the EF model proposal (PR #6). PR #6 remains Draft; no merge into master is authorized.
-- No Auth-Gateway or AI-Gateway repository changes were made. Integrated roadmap progress remains 4/27 (14.8%); open Draft work is not counted.
-
-
-## PR #6 CI validation — 2026-12-24
-
-- The first post-reconciliation CI run #51674930475 failed Restore because the merged Directory.Packages.props omitted central versions for Microsoft.AspNetCore.Mvc.Testing and YamlDotNet. Those entries were restored alongside Npgsql.EntityFrameworkCore.PostgreSQL 11.0.0.
-- CI run #51675100566 then passed Restore and Build but exposed two test failures: EF Core's read-optimized IModel does not retain relational check-constraint metadata. The model tests were corrected to inspect context.GetService<IDesignTimeModel>().Model.
-- CI run #51675282692 passed Restore, Build and Test on test-fix head e012e7d83f60e624fc1fbb233db643c0c67e5c19.
-- Final exact model/workflow validation: CI [run #51675315933](https://github.com/marcosbrandi/MusicHub/actions/runs/51675315933) succeeded on source head [`857605d1a8f42aa5d76c3bb298fc463add573c0d`](https://github.com/marcosbrandi/MusicHub/commit/857605d1a8f42aa5d76c3bb298fc463add573c0d). Restore, Build and Test all passed; Build reported 0 warnings and 0 errors. Infrastructure tests passed 27/27.
-- The CI workflow now also supports workflow_dispatch for a deliberate manual validation run. No migration, PostgreSQL integration test, runtime registry repository, admin endpoint, Auth-Gateway integration or production readiness is implied by CI.
-
-
-## Final PR #6 exact-head CI — 2026-12-24
-
-- After the documentation synchronization, PR #6 exact source head `f1e558104ee3fc60de386b8f44032895a2b59582` passed GitHub Actions CI [run #51675508825](https://github.com/marcosbrandi/MusicHub/actions/runs/51675508825).
-- Restore, Build and Test all succeeded on that exact head. Build reported 0 warnings and 0 errors. Infrastructure tests passed 27/27.
-- The successful exact-head CI supersedes the earlier intermediate failure records for final status; those records remain as useful remediation history.
-- PR #6 was still open Draft at validation. Its branch was 27 commits ahead and 0 behind PR #5. No PR was merged into master.
-- CI validates only the configured restore/build/test workflow and EF model metadata tests. Migrations, PostgreSQL integration, actual audit role privileges, mutation/audit transaction behavior, terminal revocation command enforcement, concurrency version increments, runtime repository/cutover and admin endpoints remain future gates.
-
-
-## PR #4 readiness review and PR #6 exact-head CI — 2026-12-24
-
-- Reviewed PR #4 exact head `89ea2cdfc407e5761e7ca385048626f046b2c9bd`, based on master `51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`; branch comparison is 42 ahead, 0 behind. Exact-head CI [run #51667635688](https://github.com/marcosbrandi/MusicHub/actions/runs/51667635688) succeeded (Restore, Build and Test).
-- The configuration-backed registry correctly intersects global enablement, declared capability, consumer grant and executable adapter support for the implemented Release-search capability. Configuration validation and provider-catalog API tests are present. No blocking defect was identified in this foundation review.
-- A future identity integration gate remains: `ConsumerIdentity.GetConsumerId` falls back from `client_id` to `NameIdentifier`. The authentication handler remains closed by default; do not treat a user subject as a consumer-application identifier or enable production authentication until the versioned Auth-Gateway contract explicitly defines trusted application identity.
-- PR #4 remains open Draft pending a separate owner readiness/integration decision. No review promotion or merge was performed.
-- PR #6 exact source head `55916d557821abfb9c820e2fe02ae05d94da0258` passed CI [run #51675695104](https://github.com/marcosbrandi/MusicHub/actions/runs/51675695104): Restore, Build and Test. The branch is 30 commits ahead and 0 behind PR #5.
-- PR #5 and PR #6 remain open Draft. No migration, live PostgreSQL schema, database-role enforcement, audit mutation path, runtime repository/cutover, admin endpoint/UI or production readiness is claimed. Integrated progress remains 4/27 (14.8%).

@@ -1,6 +1,6 @@
 # Provider Registry — Persistence and Administration Design
 
-**Status:** Owner-approved logical model; EF Core model implementation is proposed in Draft PR #6. No migration, database schema, administrative endpoint, authorization integration or UI is implemented.  
+**Status:** Owner-approved logical model; documentation-only proposal. No persistence schema, migration, administrative endpoint, authorization integration or UI is implemented.  
 **Date:** 2026-12-24  
 **Depends on:** PR #3 is merged into `master`; Draft PR #4 provides the configuration-backed Provider Registry foundation.
 
@@ -70,7 +70,7 @@ Use PostgreSQL through the existing Infrastructure persistence boundary. This is
 - Created/updated timestamps and actor identifiers.
 - Concurrency version.
 
-A provider key is a stable adapter/configuration identity, not an endpoint supplied by an administrator. Persist it in canonical lowercase and enforce provider_key = lower(provider_key) with a database check constraint plus a unique key. Normalize input before persistence and reject malformed/non-canonical values. Do not allow changing it after creation; create a replacement definition and migrate grants deliberately if a key must change.
+A provider key is a stable adapter/configuration identity, not an endpoint supplied by an administrator. Do not allow changing it after creation; create a replacement definition and migrate grants deliberately if a key must change.
 
 ### ProviderCapability
 
@@ -97,7 +97,7 @@ Model trusted external application identities as an explicit child/association:
 - Exact external application/client identifier as established by the reviewed identity contract.
 - Creation metadata and revocation lifecycle (including nullable `RevokedAt`).
 
-Allow multiple active bindings for one MusicHub consumer application when the approved integration requires them. Enforce uniqueness of the exact active `(IssuerAuthority, ExternalApplicationIdentifier)` pair so one external identity cannot resolve ambiguously to multiple MusicHub applications. A PostgreSQL partial unique index on those columns with revoked_at IS NULL preserves revoked history while allowing a replacement active binding. Revocation is terminal for a binding; a replacement binding is created when an identity must be re-established.
+Allow multiple active bindings for one MusicHub consumer application when the approved integration requires them. Enforce uniqueness of the exact `(IssuerAuthority, ExternalApplicationIdentifier)` pair so one external identity cannot resolve ambiguously to multiple MusicHub applications. Revocation is terminal for a binding; a replacement binding is created when an identity must be re-established.
 
 The exact issuer representation, normalization/canonicalization rules, external identifier semantics, claim names, audience and token validation remain unresolved until a versioned Auth-Gateway contract is reviewed. Store and compare the values according to that contract; do not invent case folding, URI normalization or claim extraction rules in advance.
 
@@ -109,9 +109,9 @@ The exact issuer representation, normalization/canonicalization rules, external 
 - `RevokedAt`, populated if and only if status is `Revoked`.
 - Created/updated timestamps and actor identifiers.
 - Concurrency version.
-- Unique `(ConsumerApplicationId, ProviderDefinitionId)`.
+- A unique partial index on `(ConsumerApplicationId, ProviderDefinitionId)` for rows whose status is not `Revoked` (`Enabled` or `Disabled`). This permits a new grant after revocation while retaining revoked grants as history.
 
-A grant may move between Enabled and Disabled. Either state may transition to Revoked. Revoked is terminal and cannot be re-enabled; a new grant must be created if access is later approved again. Do not add a second enabled boolean that can contradict the status. The EF model maps the status as a string enum and adds a database check constraint requiring RevokedAt if and only if status is Revoked; terminal transition enforcement remains a future command/authorization behavior.
+A grant may move between Enabled and Disabled. Either state may transition to Revoked. Revoked is terminal and cannot be re-enabled; a new grant must be created if access is later approved again. Enforce at most one non-revoked grant for each `(ConsumerApplicationId, ProviderDefinitionId)` pair with a partial unique index filtered to `status <> 'Revoked'`. This allows any number of historical revoked grants while preventing concurrent Enabled/Disabled grants for the same application/provider pair. Do not add a second enabled boolean that can contradict the status.
 
 ### ApplicationProviderGrantCapability
 
@@ -129,8 +129,6 @@ Enforce provider/capability consistency in PostgreSQL, not only in Application v
 - Add a composite foreign key from `ApplicationProviderGrantCapability(ProviderDefinitionId, CapabilityKey)` to `ProviderCapability(ProviderDefinitionId, CapabilityKey)`.
 
 These relationships make it impossible for a grant-capability row to pair a grant for one provider with a capability declared only by another provider. Application validation should still return a clear domain/API error; it supplements rather than replaces database integrity.
-
-The EF Core model uses alternate keys for both referenced pairs and carries ProviderDefinitionId on the grant-capability row so both composite foreign keys can be generated by a future migration.
 
 ### ProviderRegistryAuditEntry
 
@@ -250,22 +248,3 @@ Until the PostgreSQL implementation and cutover are explicitly delivered, PR #4'
 7. Validate migrations, concurrency, audit atomicity, access isolation, revocation consistency and CI; later perform Docker/Aspire integration validation.
 
 Until these gates are satisfied, PR #4's configuration-backed foundation remains the only implemented Provider Registry source, with empty defaults and closed-by-default consumer authentication. PR #5 is a design proposal; PR #6 is not approved for merge or production use by this logical-model approval.
-
-
-## 11. PR #6 model implementation status — 2026-12-24
-
-Draft PR #6 is being updated against this approved design. The current implementation branch contains EF Core model mappings and model-level tests for:
-
-- Composite grant-capability foreign keys: (GrantId, ProviderDefinitionId) references the grant/provider candidate key, and (ProviderDefinitionId, CapabilityKey) references the provider/capability alternate key.
-- ConsumerApplicationIdentityBinding as a separate entity with issuer authority, exact external application identifier, owning consumer application, creation time and nullable revocation timestamp. A partial unique index applies only to active bindings; issuer/identifier normalization remains deferred to the reviewed Auth-Gateway contract.
-- A single ApplicationProviderGrantStatus enum (Enabled, Disabled, Revoked) rather than an enabled boolean plus timestamp. A database check constraint requires a revocation timestamp exactly when the status is Revoked.
-- Canonical lowercase provider keys enforced by a PostgreSQL check constraint and unique index. Input normalization and validation remain an Application/API responsibility.
-- Model tests inspect the table mappings, composite foreign keys, active identity-binding uniqueness, grant lifecycle metadata/check constraint and provider-key canonicalization constraint.
-
-These are EF model declarations and metadata tests only. No migration has been generated or applied, no PostgreSQL instance has been used to prove the constraints at runtime, and no runtime write path or identity resolution is implemented. In particular:
-
-- The grant's terminal-revocation transition must be enforced by the future command path (or a separately reviewed database trigger); the current check constraint validates row state but cannot prohibit a later update from Revoked back to Enabled by itself.
-- The audit append-only guarantee is not implemented by EF mapping. A migration/deployment change must create separate migration-owner and runtime roles, revoke UPDATE/DELETE/TRUNCATE from the runtime role, grant only required SELECT/INSERT, and ensure the runtime role does not own the table/schema. PostgreSQL integration tests must verify the actual privileges and mutation/audit atomicity.
-- No write path currently increments application-managed concurrency versions. Concurrency tokens are metadata only until the future persistence commands increment them and stale-write tests are added.
-
-PR #6 remains Draft. The current model work does not authorize migrations, runtime cutover, admin endpoints, Auth-Gateway integration, merge or production use.

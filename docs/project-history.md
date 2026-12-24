@@ -55,34 +55,8 @@ This file records significant completed milestones and corrections. Routine comm
 - This supersedes earlier history entries that described PR #3 as open/Draft. The broader Discovery API phase remains incomplete; Artist and Track search slices and other roadmap criteria remain pending.
 
 
-## 2026-12-24 — PR #6 branch reconciled and EF model aligned with approved registry design
+## 2026-12-24 — Provider grant replacement lifecycle clarified
 
-- Owner authorized normal-merge reconciliation of Draft PR #6 with the current PR #5 base and implementation of the approved relational model corrections.
-- Reconciliation commit [`9ec5ea926c5498815aacd32c1914541302217d8f`](https://github.com/marcosbrandi/MusicHub/commit/9ec5ea926c5498815aacd32c1914541302217d8f) preserves former PR #6 head `eb412c28f393d3f3e978ae571498e214b0022ae3` as first parent and PR #5 head `d4b225e6039e8ea6b59c458a560a6f590d921b96` as second parent. It is a two-parent merge; no rebase or force-push.
-- EF Core now declares both composite grant-capability foreign keys, the consumer application identity-binding entity with active-only issuer/application uniqueness, the single grant status plus row-state check constraint, and canonical lowercase provider-key check/uniqueness.
-- Added model metadata tests for the relationships and constraints. The audit privilege boundary, migrations, runtime write paths, concurrency version increments, actual PostgreSQL integration tests and runtime cutover remain unimplemented.
-- PR #6 remains Draft. No PR has been merged into master by this work, and no Auth-Gateway or AI-Gateway changes were made.
-
-
-## 2026-12-24 — PR #6 EF model CI passed
-
-- The first post-reconciliation run exposed missing central package versions for Microsoft.AspNetCore.Mvc.Testing and YamlDotNet; both were restored while retaining Npgsql.EntityFrameworkCore.PostgreSQL 11.0.0.
-- The next run passed Restore and Build but identified two tests querying relational check constraints from EF Core's read-optimized model. Tests were corrected to inspect the EF Core design-time model.
-- Final exact-head CI [run #51675315933](https://github.com/marcosbrandi/MusicHub/actions/runs/51675315933) succeeded on [`857605d1a8f42aa5d76c3bb298fc463add573c0d`](https://github.com/marcosbrandi/MusicHub/commit/857605d1a8f42aa5d76c3bb298fc463add573c0d): Restore, Build and Test all passed; Build had zero warnings and zero errors; Infrastructure tests passed 27/27.
-- PR #6 remains Draft. The CI result validates the configured .NET build/test workflow and model metadata tests only; no PostgreSQL migration, actual database privilege test, runtime repository, audit workflow, Auth-Gateway integration or production readiness is claimed.
-
-
-## 2026-12-24 — PR #6 final exact-head validation passed
-
-- GitHub Actions CI [run #51675508825](https://github.com/marcosbrandi/MusicHub/actions/runs/51675508825) succeeded on the exact documentation-synchronized PR #6 head [`f1e558104ee3fc60de386b8f44032895a2b59582`](https://github.com/marcosbrandi/MusicHub/commit/f1e558104ee3fc60de386b8f44032895a2b59582).
-- Restore, Build and Test passed; Build had zero warnings and zero errors; Infrastructure tests passed 27/27.
-- PR #6 remains Draft and unmerged. No migrations, live PostgreSQL integration, audit privilege enforcement, runtime repository/cutover, administrative API or production readiness is claimed.
-
-
-## 2026-12-24 — PR #4 technical readiness review and PR #6 exact-head CI
-
-- Completed a technical readiness review of PR #4 at exact head `89ea2cdfc407e5761e7ca385048626f046b2c9bd`. Its branch compares 42 commits ahead and 0 behind current `master` `51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`; exact-head CI [run #51667635688](https://github.com/marcosbrandi/MusicHub/actions/runs/51667635688) succeeded (Restore, Build and Test).
-- The review found no blocking defect in the configuration-backed provider registry foundation. Effective availability is intersected with executable adapter support, and configuration validation/API boundary tests are present.
-- Recorded the remaining identity gate: `ConsumerIdentity.GetConsumerId` falls back to `NameIdentifier`; this must not be treated as a consumer-application identifier until the versioned Auth-Gateway contract defines the trusted claim/binding. Consumer authentication remains closed by default. PR #4 remains Draft; no promotion or merge was performed.
-- PR #6 exact head `55916d557821abfb9c820e2fe02ae05d94da0258` passed exact-head CI [run #51675695104](https://github.com/marcosbrandi/MusicHub/actions/runs/51675695104): Restore, Build and Test. Its branch compares 30 commits ahead and 0 behind PR #5.
-- PR #5 and PR #6 remain open Draft. No migrations, PostgreSQL runtime repository, database-role enforcement, audit write path, admin endpoints/UI or production-readiness validation is claimed. Integrated progress remains 4/27 (14.8%).
+- The owner approved correction of a uniqueness contradiction in the PR #5 logical model: terminally revoked grants remain as history, but must not block a later newly approved grant for the same consumer application and provider.
+- The design now requires a partial unique index on `(ConsumerApplicationId, ProviderDefinitionId)` for non-revoked grants (`Enabled` or `Disabled`). This permits multiple historical revoked grants while allowing at most one current grant for each pair.
+- The same invariant is required in the EF Core model in Draft PR #6. No migration, database schema or runtime grant command is implemented by this design correction.
