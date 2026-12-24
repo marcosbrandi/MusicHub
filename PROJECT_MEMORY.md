@@ -119,6 +119,10 @@ Do not silently decide:
 
 The PR #5 logical design and PR #6 EF Core model must enforce at most one non-revoked grant per `(ConsumerApplicationId, ProviderDefinitionId)` pair through a partial unique index filtered to `status <> 'Revoked'`. `Enabled` and `Disabled` both occupy the unique slot; a terminally `Revoked` grant remains historical and releases the slot so a later approval creates a new grant row. This is a design/model requirement only until migration and runtime command paths are implemented.
 
+## Grant replacement lifecycle — EF model implementation proposal (2026-12-24)
+
+Draft PR #6 maps the owner-approved PR #5 rule using a partial unique index on `(ConsumerApplicationId, ProviderDefinitionId)` filtered to `status <> 'Revoked'`. Its Infrastructure model test asserts the filter. This permits multiple historical Revoked rows and at most one current Enabled/Disabled grant per application/provider pair. The implementation remains proposed until PR #6 is merged; no migration, PostgreSQL integration test, or runtime grant command exists.
+
 ## 9. Current Discovery API design
 
 - The initial Discovery API contract was approved by the project owner on 2026-12-17 and is recorded in `docs/architecture/discovery-api-proposal.md`; it is no longer an unapproved proposal. The approved baseline uses provider-grouped outcomes, typed Artist/Release/Track contracts, provider-level statuses and sanitized errors, page size 20 (maximum 50), 15-minute opaque per-provider continuation tokens, generic HTTP 403 for explicitly requested unavailable providers, and HTTP 200 with an empty result collection when no providers are eligible.
