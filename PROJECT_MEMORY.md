@@ -193,6 +193,19 @@ five-repository membership list. Do not infer membership from architectural
 similarity, shared tooling, or historical lineage.
 
 
+## Roadmap and progress governance — proposed in PR #11 (2026-12-23)
+
+- The proposed canonical roadmap is `docs/project-roadmap.md`; the tracking issue is [#10](https://github.com/marcosbrandi/MusicHub/issues/10).
+- The roadmap is reconciled against `master` at `e653c02fb7c4ac5ff5f362b206c60555bc30f051`; exact-SHA GitHub Actions CI run [#51439045966](https://github.com/marcosbrandi/MusicHub/actions/runs/51439045966) completed successfully.
+- The reproducible baseline is 4 Completed, 0 Partial and 23 Pending criteria: 4 / 27 = 14.8%. Open Draft PRs #3–#6 are not counted as integrated progress.
+- The proposed documentation set adds a project history and decision index, and maps the canonical records in `docs/governance/SHARED-GOVERNANCE.md`.
+- This work remains proposed until PR #11 is merged and the required post-merge validation succeeds. No local Docker/Aspire, live-provider or production validation is claimed.
+
+- The initial branch reconciliation commit is `d2e61758fc263d7310611c3211b85e9fbae1d550`; the branch also contains the current master history as a merge parent.
+- The README was reorganized to the adopted documentation-standard section order in commit `bef3534d47a5d03d896d7f309733f3005c867545` on `docs/roadmap-2026-12-19`; the progress table remains synchronized with the roadmap.
+- The canonical artifact mapping in `docs/governance/SHARED-GOVERNANCE.md` was clarified in commit `0c1ff5777f57edf4a26a80ae127b6f47f989cc18` on `docs/roadmap-2026-12-19` to remain accurate after the PR is integrated.
+
+
 ## Query-efficiency standard — proposed in PR #14 (2026-12-23)
 
 - PR #14 proposes adding the repository-wide batch-query/no-N+1 standard to `AGENTS.md`, the contributor and engineering instruction source, rather than treating working memory as the policy source.

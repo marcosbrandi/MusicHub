@@ -4,23 +4,7 @@ MusicHub is an independent, reusable service for integrating music providers and
 
 MusicHub is a discovery and provider-integration service, not a streaming or playback service. It does not host music. Playback remains with external providers.
 
-## Project progress overview
-
-**Estimated overall functional progress: 15%.** The foundation and scaffold are established; the discovery product and provider integrations are not yet implemented.
-
-| Phase | Progress |
-|---|---:|
-| Foundation and architecture | 100% |
-| Domain and discovery contracts | 0% |
-| Provider registry and discovery API | 0% |
-| Provider adapters | 0% |
-| Auth-Gateway integration | 0% |
-| Consumer integration | 0% |
-| Runtime and production operations | 10% |
-
-See the [detailed project roadmap](docs/project-roadmap.md) for planned work and acceptance criteria.
-
-## Scope and ownership
+## Purpose and scope
 
 - Integrate external music providers behind normalized contracts.
 - Expose deterministic provider search and detail retrieval through a Discovery API.
@@ -31,21 +15,9 @@ See the [detailed project roadmap](docs/project-roadmap.md) for planned work and
 
 Rockpedia owns its canonical Artist, Title, Release, Song and track catalog, and initially owns the confirmed associations between its records and external provider recordings. MusicHub returns normalized discovery candidates; consumer applications explicitly select and persist approved matches. MusicHub does not own Rockpedia records, collections or playback.
 
-The initial MusicHub core is AI-independent and must not depend on AI-Gateway. Rockpedia's existing AI agents remain Rockpedia-specific and use AI-Gateway.
+## Current capabilities
 
-## Architecture baseline
-
-- .NET 11 / C# 15
-- Clean Architecture + Vertical Slices
-- Blazor + MudBlazor
-- PostgreSQL
-- Docker + .NET Aspire for local development orchestration
-- OpenAPI
-- No JavaScript unless a genuine Blazor/.NET limitation requires an explicitly justified exception
-
-The accepted solution is a modular monolith. The canonical/default branch is `master`; repository implementation and architecture decisions remain owned by MusicHub.
-
-## Solution structure
+The repository currently contains the initial solution scaffold, development shell, AppHost, test-project scaffold, project documentation and GitHub Actions restore/build/test validation. The exact current `master` validation is recorded in the [project roadmap](docs/project-roadmap.md).
 
 The solution uses `.slnx` and contains these application projects under `src/`:
 
@@ -61,13 +33,31 @@ The solution uses `.slnx` and contains these application projects under `src/`:
 
 The test projects are under `tests/`. See the [accepted solution structure](docs/architecture/solution-structure-proposal.md) and [ADR-0001](docs/decisions/ADR-0001-initial-solution-architecture.md).
 
-## Current implementation status
+The following are not delivered capabilities: complete Discovery API workflows, provider registry/persistence, live provider adapters, Auth-Gateway integration, consumer-facing discovery workflows and production hosting. CI success does not prove local Docker + Aspire execution, live-provider behavior or production readiness.
 
-The repository currently contains the initial solution scaffold, development shell, project documentation and GitHub Actions restore/build/test validation. That CI evidence validates the commit and jobs on which it ran; it does not prove that the Docker + Aspire topology has been executed successfully on a local machine.
+## Planned direction
 
-The following remain implementation and validation work, not delivered capabilities: discovery contracts and use cases, provider registry/persistence, provider adapters, Auth-Gateway integration, consumer-facing discovery workflows, and production hosting. Do not describe the scaffold as production-ready.
+- Deliver normalized Artist, Release and Track discovery contracts and deterministic search/detail use cases.
+- Add a provider registry, capability model, application-level grants and PostgreSQL-backed administration.
+- Implement provider adapters only after official API availability, terms, quotas and access requirements are validated.
+- Provide reusable .NET client and Blazor/MudBlazor components for consumer applications.
+- Integrate with Auth-Gateway's future generic **Other Providers** capability while keeping application credentials separate from user-delegated provider accounts.
+- Keep consumer approval and persistence of confirmed catalog associations in the consuming application.
 
-## Integration boundaries
+## Architecture and integrations
+
+### Architecture baseline
+
+- .NET 11 / C# 15
+- Clean Architecture + Vertical Slices
+- Modular monolith
+- Blazor + MudBlazor
+- PostgreSQL
+- Docker + .NET Aspire for local development orchestration
+- OpenAPI
+- No JavaScript unless a genuine Blazor/.NET limitation requires an explicitly justified exception
+
+The canonical/default branch is `master`; repository implementation and architecture decisions remain owned by MusicHub.
 
 ### Auth-Gateway
 
@@ -75,15 +65,37 @@ Auth-Gateway is the central platform for application identity and OAuth authoriz
 
 ### AI-Gateway
 
-AI-Gateway is not a dependency of MusicHub's initial core. Optional MusicHub-specific AI capabilities may be considered in a separately scoped future phase; basic discovery must remain deterministic and functional without AI.
+The initial MusicHub core is AI-independent and must not depend on AI-Gateway. Optional MusicHub-specific AI capabilities may be considered in a separately scoped future phase; basic discovery must remain deterministic and functional without AI. Rockpedia's existing AI agents remain Rockpedia-specific and use AI-Gateway.
 
-## Project documentation
+## Project progress overview
 
-- [Foundation and current decisions](docs/architecture/foundation.md) — product scope, system boundaries, provider integration and open decisions.
+**Overall progress: 14.8% (4 / 27 active acceptance criteria).** Progress follows the equal-weight Completed (1), Partial (0.5), Pending (0) calculation. Open or Draft pull requests are not counted as integrated progress.
+
+| Phase | Progress |
+|---|---:|
+| Foundation and architecture | 100.0% |
+| Discovery API and normalized contracts | 0.0% |
+| Provider registry and application grants | 0.0% |
+| Provider adapters | 0.0% |
+| Reusable consumer integration | 0.0% |
+| Auth-Gateway integration | 0.0% |
+| Runtime, security and production operations | 0.0% |
+
+See the [detailed project roadmap](docs/project-roadmap.md) for active acceptance criteria, evidence, priorities and the current queue.
+
+## Getting started
+
+Follow the [build and run guide](docs/development/build-and-run.md) for development setup and validation instructions.
+
+## Documentation map
+
+- [Detailed project roadmap](docs/project-roadmap.md) — active work, acceptance criteria, progress and evidence.
+- [Project history](docs/project-history.md) — significant milestones and verified outcomes.
+- [Decision index](docs/decisions/README.md) — accepted and proposed project decisions.
+- [ADR-0001](docs/decisions/ADR-0001-initial-solution-architecture.md) — modular-monolith architecture and dependency rules.
+- [Foundation](docs/architecture/foundation.md) — product scope, system boundaries, provider integration and open decisions.
 - [Auth-Gateway integration boundary](docs/architecture/auth-gateway-integration.md) — Other Providers responsibility split and security requirements.
 - [Accepted solution structure](docs/architecture/solution-structure-proposal.md) — project boundaries and repository layout.
-- [ADR-0001](docs/decisions/ADR-0001-initial-solution-architecture.md) — modular-monolith architecture and dependency rules.
-- [Build and run](docs/development/build-and-run.md) — development setup and validation instructions.
 - [Project memory](PROJECT_MEMORY.md) — repository state, decisions and verified work; revalidate live GitHub state.
 - [Agent and contributor instructions](AGENTS.md) — repository workflow and engineering constraints.
 

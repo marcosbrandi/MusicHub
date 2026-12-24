@@ -31,10 +31,13 @@ All references below are pinned to the exact adopted governance commit:
 ## Project-owned artifact mapping
 
 - **README summary:** `README.md`
-- **Detailed roadmap:** `docs/project-roadmap.md (proposed by open PR #11)`
-- **Tracking issue:** the tracking issue defined by the roadmap PR
+- **Detailed roadmap:** `docs/project-roadmap.md`
+- **Project history:** `docs/project-history.md`
+- **Decision index:** `docs/decisions/README.md`
+- **Decision records:** `docs/decisions/`
+- **Tracking issue:** [#10 — Project roadmap and progress tracking](https://github.com/marcosbrandi/MusicHub/issues/10)
 
-PR #11 is open against master. This adoption reference does not retarget, modify, or supersede it.
+The canonical roadmap and supporting history/decision indexes are maintained at the paths above. [PR #11](https://github.com/marcosbrandi/MusicHub/pull/11) introduces these records and synchronizes their initial publication with the README and tracking issue.
 
 ## Adoption boundaries
 

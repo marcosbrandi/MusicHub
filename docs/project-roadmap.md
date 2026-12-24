@@ -1,74 +1,141 @@
 # MusicHub — Project Roadmap
 
-**Status:** Initial architecture, solution scaffold and GitHub Actions restore/build/test validation are established. Local Docker/Aspire runtime validation and all product capabilities remain pending. Percentages are provisional estimates, not production-readiness claims.
+**Status:** Active project roadmap; reconciled against the authoritative implementation branch.  
+**Last reconciliation:** 2026-12-23  
+**Implementation branch:** `master`  
+**Implementation SHA:** [`e653c02fb7c4ac5ff5f362b206c60555bc30f051`](https://github.com/marcosbrandi/MusicHub/commit/e653c02fb7c4ac5ff5f362b206c60555bc30f051)  
+**Tracking issue:** [#10 — Project roadmap and progress tracking](https://github.com/marcosbrandi/MusicHub/issues/10)
+
+## Purpose and ownership
+
+MusicHub is an independent, reusable music-provider integration and deterministic discovery service. It is not a streaming or playback service. Rockpedia owns its catalog and confirmed provider associations; MusicHub returns normalized discovery candidates. The initial MusicHub core does not depend on AI-Gateway.
+
+MusicHub owns this roadmap, its priorities, acceptance criteria and delivery decisions. Auth-Gateway and Rockpedia are independent integration partners. Their work is tracked as dependencies and contracts; this roadmap does not claim delivery by another repository.
+
+## Progress calculation
+
+Progress follows the adopted [Repo-Governance v1.3.0 project documentation standard](https://github.com/marcosbrandi/Repo-Governance/blob/6658389af2e8bab1068c8750d64e3de2bc73277e/docs/governance/PROJECT-DOCUMENTATION-STANDARD.md):
+
+- **Completed — 1 point:** integrated into the authoritative implementation branch and passed the criterion's required validation.
+- **Partial — 0.5 point:** a measurable part is demonstrated, but the full criterion is not satisfied; evidence and remaining work must be stated.
+- **Pending — 0 points:** active work without a demonstrated partial result.
+- Parked, deferred, cancelled and exploratory work is excluded from the active denominator.
+- Every active criterion has equal weight. Overall progress is calculated directly across all active criteria, not by averaging phase percentages.
+- A Draft/open PR is not integrated work. It may count as Partial only when a measurable part of a criterion is demonstrated and its branch/PR evidence is explicit.
+
+**Current result: 4 / 27 = 14.8%.** Four criteria are Completed; no criterion is currently counted as Partial; twenty-three are Pending. Percentages measure completion of these acceptance criteria only, not code quality, production readiness or schedule.
 
 ## Progress overview
 
-| Phase | Progress | Scope |
-|---|---:|---|
-| Foundation and architecture | 100% | Product boundaries, ADR-0001, solution structure, .NET 11 baseline and CI scaffold |
-| Domain and discovery contracts | 0% | Normalized provider, search, detail and discovery contracts |
-| Provider registry and discovery API | 0% | Provider configuration, capabilities, persistence and consumer API |
-| Provider adapters | 0% | First-party provider integrations, normalization and diagnostics |
-| Auth-Gateway integration | 0% | Application credentials and optional user-delegated connections |
-| Consumer integration | 0% | Reusable .NET client, Blazor components and Rockpedia workflow |
-| Runtime and production operations | 10% | CI scaffold exists; local Aspire/Docker, deployment and operational validation remain |
-
-**Estimated overall functional progress: 15%.** The project has a defined foundation and scaffold, but the discovery product itself is not yet implemented.
+| Phase | Completed | Partial | Pending | Progress |
+|---|---:|---:|---:|---:|
+| 0 — Foundation and architecture | 4 | 0 | 0 | 100.0% |
+| 1 — Discovery API and normalized contracts | 0 | 0 | 4 | 0.0% |
+| 2 — Provider registry and application grants | 0 | 0 | 4 | 0.0% |
+| 3 — Provider adapters | 0 | 0 | 4 | 0.0% |
+| 4 — Reusable consumer integration | 0 | 0 | 4 | 0.0% |
+| 5 — Auth-Gateway integration | 0 | 0 | 3 | 0.0% |
+| 6 — Runtime, security and production operations | 0 | 0 | 4 | 0.0% |
+| **Overall** | **4** | **0** | **23** | **14.8% (4 / 27)** |
 
 ## Phase 0 — Foundation and architecture
 
-- [x] Establish the independent provider-discovery product scope and ownership boundaries.
-- [x] Approve the modular-monolith solution architecture through ADR-0001.
-- [x] Establish .NET 11, Clean Architecture, Vertical Slices, Blazor/MudBlazor and PostgreSQL baseline.
-- [x] Create the solution scaffold and GitHub Actions restore/build/test workflow.
-- [ ] Validate the complete local Docker + Aspire development topology.
+**Goal:** Establish the product boundary, accepted architecture, solution scaffold and automated baseline.
 
-## Phase 1 — Domain and discovery contracts
+- [x] **0.1 Product scope and ownership boundaries documented.** Evidence: [foundation](architecture/foundation.md) on the reconciled `master` SHA.
+- [x] **0.2 Modular-monolith architecture accepted.** Evidence: [ADR-0001](decisions/ADR-0001-initial-solution-architecture.md) and the accepted solution structure on the reconciled `master` SHA.
+- [x] **0.3 Technology baseline and solution scaffold established.** Evidence: `.NET 11/C# 15`, `global.json`, `MusicHub.slnx`, `src/` and `tests/` projects on the reconciled `master` SHA.
+- [x] **0.4 GitHub Actions restore/build/test baseline validated.** Evidence: [CI run #51439045966](https://github.com/marcosbrandi/MusicHub/actions/runs/51439045966), successful for exact `master` SHA [`e653c02fb7c4ac5ff5f362b206c60555bc30f051`](https://github.com/marcosbrandi/MusicHub/commit/e653c02fb7c4ac5ff5f362b206c60555bc30f051).
+  
+**Phase result:** 4 / 4 = 100.0%.
 
-- [ ] Define normalized provider, capability, search, detail and discovery result contracts.
-- [ ] Define provider identity, external identifiers and URL semantics.
-- [ ] Define candidate-versus-confirmed-association boundaries.
-- [ ] Add domain and application tests.
+## Phase 1 — Discovery API and normalized contracts
 
-## Phase 2 — Provider registry and Discovery API
+**Goal:** Deliver a stable, versioned and deterministic Discovery API with provider-specific outcomes.
 
-- [ ] Implement provider registry and application-level enablement.
-- [ ] Implement persistence and provider capability management.
-- [ ] Implement deterministic search and detail use cases.
-- [ ] Publish OpenAPI contracts and API integration tests.
+- [ ] **1.1** Integrate and validate the approved Artist, Release and Track request/result contracts and capability semantics.
+- [ ] **1.2** Integrate the Release search vertical slice, including provider-grouped outcomes, validation, provider availability and protected continuation tokens.
+- [ ] **1.3** Deliver Artist and Track search slices with consistent pagination and provider-level failure isolation.
+- [ ] **1.4** Publish and verify OpenAPI, API compatibility and contract/integration tests.
+
+## Phase 2 — Provider registry and application grants
+
+**Goal:** Manage provider definitions, capabilities and consumer-specific grants safely.
+
+- [ ] **2.1** Approve and implement the provider capability taxonomy and registry configuration model.
+- [ ] **2.2** Integrate configuration-backed provider definitions and application grants with fail-closed eligibility.
+- [ ] **2.3** Deliver PostgreSQL persistence, migrations, concurrency and lifecycle behavior for the registry.
+- [ ] **2.4** Deliver authorized provider administration, auditing and operational diagnostics without storing provider secrets in registry records.
 
 ## Phase 3 — Provider adapters
 
-- [ ] Implement the first provider adapter and its contract tests.
-- [ ] Normalize provider responses and diagnostics.
-- [ ] Add timeout, retry, rate-limit and error-classification policies.
-- [ ] Add further providers through the approved adapter/configuration model.
+**Goal:** Execute supported provider searches through safe, deterministic adapters.
 
-## Phase 4 — Auth-Gateway integration
+- [ ] **3.1** Approve the adapter execution/configuration contract and required SSRF, endpoint, timeout and response-size protections.
+- [ ] **3.2** Select the first provider only after official API availability, terms, quotas and access requirements are verified.
+- [ ] **3.3** Implement and validate the first live provider adapter and its normalized search/detail behavior.
+- [ ] **3.4** Deliver bounded retries, rate limits, caching, partial-failure semantics and provider diagnostics.
 
-- [ ] Define the Other Providers contracts with Auth-Gateway.
-- [ ] Integrate application-level provider credentials.
-- [ ] Add optional user-delegated connections only where provider capabilities require them.
-- [ ] Validate token custody, refresh, rotation and revocation boundaries.
+## Phase 4 — Reusable consumer integration
 
-## Phase 5 — Consumer integration
+**Goal:** Let independent .NET applications consume MusicHub without depending on MusicHub internals.
 
-- [ ] Implement reusable .NET client and Blazor/MudBlazor components.
-- [ ] Integrate provider discovery into Rockpedia's explicit admin review/import workflow.
-- [ ] Keep confirmed provider associations owned by the consuming catalog application.
+- [ ] **4.1** Deliver a typed .NET client with versioned public contracts.
+- [ ] **4.2** Deliver reusable Blazor/MudBlazor provider-discovery components.
+- [ ] **4.3** Deliver consumer configuration and explicit candidate-review/approval workflows while leaving confirmed associations with the consumer.
+- [ ] **4.4** Validate client/API compatibility and consumer integration through automated tests.
 
-## Phase 6 — Runtime and production operations
+## Phase 5 — Auth-Gateway integration
 
-- [ ] Validate local Docker + Aspire execution and PostgreSQL persistence.
-- [ ] Validate provider behavior with real external services.
-- [ ] Define production hosting, secrets, observability, backup/restore and recovery.
-- [ ] Complete security and operational acceptance.
+**Goal:** Integrate the future generic Other Providers capability without coupling MusicHub to OIDC identity-provider configuration.
 
-## Evidence and authority
+- [ ] **5.1** Agree and version the cross-repository Other Providers contract with Auth-Gateway.
+- [ ] **5.2** Integrate application-level provider credential access, custody, rotation and revocation through the approved contract.
+- [ ] **5.3** Add optional user-delegated provider connections only where required by provider capabilities; validate token lifecycle and isolation.
 
-- [Foundation](architecture/foundation.md) — product scope, system boundaries and current decisions.
-- [Accepted solution structure](architecture/solution-structure-proposal.md).
+## Phase 6 — Runtime, security and production operations
+
+**Goal:** Prove local execution, persistence, operational safety and deployment readiness.
+
+- [ ] **6.1** Validate the complete Docker + .NET Aspire topology, API/Web startup and PostgreSQL connectivity locally.
+- [ ] **6.2** Validate database migrations, persistence behavior and backup/restore procedures.
+- [ ] **6.3** Validate security controls, observability, health checks, quotas and provider failure diagnostics.
+- [ ] **6.4** Deliver deployment configuration, CI/CD, rollback and an explicit production-readiness review.
+
+## Current proposals and dependencies
+
+The following PRs are open Draft proposals and are **not integrated or counted in the progress calculation**:
+
+- [PR #3 — Discovery contract and Release search](https://github.com/marcosbrandi/MusicHub/pull/3), branch `design/discovery-api-contract-review`, head `2b995c83a4f70cde83a307c0ee72d92f37a0884a`.
+- [PR #4 — Provider registry and application grants](https://github.com/marcosbrandi/MusicHub/pull/4), branch `design/provider-registry-foundation`, head `4d01b07036b053d066b0d062a71f1c4dc9310bab`.
+- [PR #5 — Persistent registry administration design](https://github.com/marcosbrandi/MusicHub/pull/5), branch `design/provider-registry-persistence-admin`, head `baff3505aef11a5a1d1dd92e598cf74ba49eed19`.
+- [PR #6 — PostgreSQL provider registry EF model](https://github.com/marcosbrandi/MusicHub/pull/6), branch `feature/provider-registry-postgres`, head `eb412c28f393d3f3e978ae571498e214b0022ae3`.
+
+Auth-Gateway and Rockpedia integration remain dependent on independently reviewed contracts and validation in their owning repositories. No external provider has been selected for live integration.
+
+## Current queue
+
+1. Review and reconcile Draft PRs #3–#6 against the current `master` and the approved scope; preserve their independent review gates.
+2. Close any remaining Discovery API contract gaps and integrate the first Release search slice only after review and explicit merge authorization.
+3. Complete provider capability/registry decisions and the persistence/admin lifecycle.
+4. Validate official provider APIs and terms, then select the first adapter.
+5. Coordinate the Auth-Gateway Other Providers contract without changing Auth-Gateway's independent workflow.
+6. Build the reusable client/Blazor integration and later the Rockpedia consumer workflow.
+7. Validate local Docker/Aspire execution, security and production operations.
+
+## Reconciliation record — 2026-12-23
+
+- Authoritative implementation ref: `master`, exact SHA [`e653c02fb7c4ac5ff5f362b206c60555bc30f051`](https://github.com/marcosbrandi/MusicHub/commit/e653c02fb7c4ac5ff5f362b206c60555bc30f051).
+- Exact-SHA CI: [run #51439045966](https://github.com/marcosbrandi/MusicHub/actions/runs/51439045966), conclusion `success`.
+- Verified current implementation: solution/project scaffold, initial Blazor shell, AppHost, test-project scaffold and CI workflow. The master branch does not contain the Discovery API endpoints, provider registry implementation, PostgreSQL registry persistence, provider adapters, Auth-Gateway integration or consumer discovery workflows proposed by the open PRs.
+- Runtime limitation: no local Docker/Aspire topology, live provider, deployment or production-readiness validation is claimed by this reconciliation.
+- Progress calculation: 4 Completed + 0 Partial + 23 Pending = 4 / 27 = 14.8%.
+- Open PRs #3–#6 remain proposals and are not counted as integrated progress.
+
+## Related project records
+
+- [Project history](project-history.md).
+- [Decision index](decisions/README.md).
+- [Foundation](architecture/foundation.md).
 - [ADR-0001](decisions/ADR-0001-initial-solution-architecture.md).
-- [Project memory](../PROJECT_MEMORY.md) — verified work and current repository context.
-- All estimates must be revised only with evidence from merged work and accepted phase criteria.
+- [Project memory](../PROJECT_MEMORY.md).
