@@ -17,7 +17,7 @@ Rockpedia owns its canonical Artist, Title, Release, Song and track catalog, and
 
 ## Current capabilities
 
-The repository currently contains the initial solution scaffold, development shell, AppHost, test-project scaffold, project documentation and GitHub Actions restore/build/test validation. The approved Discovery API contract and first Release search slice are proposed in [Draft PR #3](https://github.com/marcosbrandi/MusicHub/pull/3). The configuration-backed Provider Registry foundation is proposed in [Draft PR #4](https://github.com/marcosbrandi/MusicHub/pull/4). Neither proposal is integrated or a current `master` capability. The exact current `master` validation is recorded in the [project roadmap](docs/project-roadmap.md).
+The repository contains the initial solution scaffold, development shell, AppHost, test-project scaffold, project documentation and GitHub Actions validation. The approved Discovery API contract and first Release search slice were integrated into `master` by [PR #3](https://github.com/marcosbrandi/MusicHub/pull/3), with exact-merge-SHA CI validation. The configuration-backed Provider Registry foundation remains proposed in [Draft PR #4](https://github.com/marcosbrandi/MusicHub/pull/4). The owner-approved logical design for PostgreSQL persistence and administration is proposed in [Draft PR #5](https://github.com/marcosbrandi/MusicHub/pull/5); it does not implement persistence or administration. PRs #4 and #5 are not integrated `master` capabilities. The exact current `master` validation is recorded in the [project roadmap](docs/project-roadmap.md).
 
 The solution uses `.slnx` and contains these application projects under `src/`:
 
@@ -97,6 +97,7 @@ Follow the [build and run guide](docs/development/build-and-run.md) for developm
 - [Discovery API proposal](docs/architecture/discovery-api-proposal.md) — owner-approved initial contract and the Release search slice proposed in Draft PR #3.
 - [Auth-Gateway integration boundary](docs/architecture/auth-gateway-integration.md) — Other Providers responsibility split and security requirements.
 - [Provider Registry proposal](docs/architecture/provider-registry.md) — configuration-backed provider definitions, capabilities and application grants proposed in Draft PR #4.
+- [Provider Registry persistence/admin design](docs/architecture/provider-registry-persistence-admin.md) — owner-approved logical persistence model, authorization boundaries, audit guarantees and PostgreSQL cutover strategy proposed in Draft PR #5.
 - [Accepted solution structure](docs/architecture/solution-structure-proposal.md) — project boundaries and repository layout.
 - [Project memory](PROJECT_MEMORY.md) — repository state, decisions and verified work; revalidate live GitHub state.
 - [Agent and contributor instructions](AGENTS.md) — repository workflow and engineering constraints.
