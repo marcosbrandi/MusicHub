@@ -155,6 +155,7 @@ Proposal:
 - MusicHub wraps each provider's pagination state in an opaque, integrity-protected continuation token.
 - Tokens are scoped to the authenticated consumer, operation, normalized query/context, effective provider set and expiry; they cannot be reused with a different search or consumer.
 - Each provider advances independently. A consumer can continue successful provider streams even if another provider failed.
+- A continuation request queries only providers represented by supplied continuation tokens. Providers without a token are not restarted; they are complete or not safely resumable for that continuation cycle.
 - A provider that returns no continuation state is complete; failed providers receive no token unless safely resumable.
 - Recommended defaults: page size 20, hard maximum 50, token lifetime 15 minutes. These are MusicHub limits, not promises about upstream limits.
 - Reject oversized, expired, malformed or mismatched tokens with HTTP 400 and a stable safe error code.
