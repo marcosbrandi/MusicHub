@@ -2,8 +2,8 @@
 
 **Canonical repository:** https://github.com/marcosbrandi/MusicHub  
 **Default/canonical branch:** `master`  
-**Status:** Public repository; MIT-licensed; scaffold committed; GitHub Actions restore/build/test passed; local Docker/Aspire validation pending  
-**Last reconciled:** 2026-12-17
+**Status:** Public repository; MIT-licensed; initial scaffold and documentation governance integrated; PR #22 post-merge GitHub Actions restore/build/test passed; local Docker/Aspire validation pending  
+**Last reconciled:** 2026-12-24
 
 ## 1. Repository state
 
@@ -224,3 +224,14 @@ This section supersedes the earlier proposal-status statements for PRs #11 and #
 - The canonical roadmap is `docs/project-roadmap.md`; tracking issue is [#10](https://github.com/marcosbrandi/MusicHub/issues/10). Current active progress remains 4/27 (14.8%); PRs #3–#6 remain open Draft proposals and are not integrated progress.
 - Initial review comments have been recorded on PR #3 (token and API-boundary test coverage, pagination consistency, timeout classification and documentation status), PR #4 (effective provider availability must include registered adapters), and PR #6 (database constraints for grant capabilities and case-insensitive provider-key uniqueness; PR #5 approval remains a prerequisite).
 - No Auth-Gateway or AI-Gateway repository was changed. No live provider, local Docker/Aspire topology, production authentication, database migration or production readiness is claimed.
+
+
+## Post-merge reconciliation — 2026-12-24
+
+- PR #22 is merged into `master` at exact commit `c905bf82027cb459d59b56591b3959204c745f99`.
+- PR #22 pre-merge CI run #51626182120 succeeded on exact head `f8445a28c8366818cd4f48a963da299d5540e1c4`; post-merge CI run #51626565902 succeeded on exact merge commit `c905bf82027cb459d59b56591b3959204c745f99`.
+- Canonical roadmap: `docs/project-roadmap.md`; progress baseline remains 4 Completed, 0 Partial, 23 Pending = 14.8%.
+- PRs #3–#6 remain open Draft proposals. Initial review findings are recorded on PR #3, #4 and #6; PR #5 remains the owner-approval gate for the stacked persistence implementation PR #6.
+- Next queued work: continue technical review of PR #3 and resolve its continuation-token test coverage, pagination semantics, upstream timeout handling, API-boundary tests and stale proposal-status documentation.
+- The CI evidence proves only the configured GitHub Actions Restore/Build/Test workflow. No local Docker/Aspire, live-provider, production authentication, database migration or production-readiness validation is claimed.
+- No Auth-Gateway or AI-Gateway repository was changed by PR #22 or this reconciliation.

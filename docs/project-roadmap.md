@@ -149,3 +149,12 @@ Auth-Gateway and Rockpedia integration remain dependent on independently reviewe
 - The roadmap's active acceptance criteria remain 4 Completed, 0 Partial and 23 Pending = 14.8%. PRs #3–#6 remain open Draft proposals and do not count as integrated progress.
 - The next queue remains review/reconciliation of PRs #3–#6. Initial review comments have been recorded on PRs #3, #4 and #6; none has been merged or promoted out of Draft.
 - Validation boundary: the exact-SHA CI proves the repository's configured Restore/Build/Test workflow only. It does not prove local Docker/Aspire execution, live-provider behavior, production authentication, database migrations or production readiness.
+
+
+## Reconciliation record — 2026-12-24 PR #22 post-merge validation
+
+- PR #22 (roadmap/history/working-memory reconciliation after PRs #11 and #14) was merged into `master` at exact commit [`c905bf82027cb459d59b56591b3959204c745f99`](https://github.com/marcosbrandi/MusicHub/commit/c905bf82027cb459d59b56591b3959204c745f99).
+- PR #22 pre-merge CI [run #51626182120](https://github.com/marcosbrandi/MusicHub/actions/runs/51626182120) succeeded on exact head SHA `f8445a28c8366818cd4f48a963da299d5540e1c4`; required post-merge CI [run #51626565902](https://github.com/marcosbrandi/MusicHub/actions/runs/51626565902) succeeded on the exact merge SHA above.
+- The active roadmap remains 4 Completed, 0 Partial and 23 Pending = 14.8%. PRs #3–#6 remain open Draft proposals and are not integrated progress.
+- PR #3 is the next review activity. Its initial review comment requests direct production continuation-token tests, consistent pagination semantics, upstream timeout-cancellation classification, API-boundary integration tests and correction of contradictory proposal status text.
+- Validation boundary remains limited to the repository's configured GitHub Actions Restore/Build/Test workflow. No local Docker/Aspire topology, live provider, production authentication, database migration or production readiness is claimed.
