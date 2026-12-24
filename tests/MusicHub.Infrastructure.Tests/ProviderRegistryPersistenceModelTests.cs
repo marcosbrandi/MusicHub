@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using Xunit;
 using MusicHub.Infrastructure.Persistence;
 
@@ -135,6 +136,6 @@ public sealed class ProviderRegistryPersistenceModelTests
             .Options;
 
         using var context = new MusicHubDbContext(options);
-        return context.Model;
+        return context.GetService<IDesignTimeModel>().Model;
     }
 }
