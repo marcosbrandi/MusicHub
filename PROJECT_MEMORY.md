@@ -213,3 +213,14 @@ similarity, shared tooling, or historical lineage.
 - The proposal is based on `master` at `e653c02fb7c4ac5ff5f362b206c60555bc30f051` and remains unintegrated until PR #14 is merged and the required post-merge validation succeeds.
 
 - The initial branch reconciliation commit is `35fca01726ee238d11ba09b9c11898d3fda60bd4`; the branch also contains the current master history as a merge parent.
+
+
+## Post-merge reconciliation — 2026-12-24
+
+This section supersedes the earlier proposal-status statements for PRs #11 and #14 above.
+
+- PR #11 is merged into `master` at exact commit `30a314af85cda4ae370dbccaf4b12795f61d085d`. The required post-merge GitHub Actions CI run [#51625036669](https://github.com/marcosbrandi/MusicHub/actions/runs/51625036669) succeeded on that exact SHA.
+- PR #14 is merged into `master` at commit `b286039314ed704e22c2fac677d8c4c016bf02e2`. It adds repository instructions for batch queries and N+1 prevention only; no runtime audit, optimization or measurement is claimed.
+- The canonical roadmap is `docs/project-roadmap.md`; tracking issue is [#10](https://github.com/marcosbrandi/MusicHub/issues/10). Current active progress remains 4/27 (14.8%); PRs #3–#6 remain open Draft proposals and are not integrated progress.
+- Initial review comments have been recorded on PR #3 (token and API-boundary test coverage, pagination consistency, timeout classification and documentation status), PR #4 (effective provider availability must include registered adapters), and PR #6 (database constraints for grant capabilities and case-insensitive provider-key uniqueness; PR #5 approval remains a prerequisite).
+- No Auth-Gateway or AI-Gateway repository was changed. No live provider, local Docker/Aspire topology, production authentication, database migration or production readiness is claimed.

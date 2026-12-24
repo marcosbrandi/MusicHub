@@ -1,9 +1,9 @@
 # MusicHub — Project Roadmap
 
 **Status:** Active project roadmap; reconciled against the authoritative implementation branch.  
-**Last reconciliation:** 2026-12-23  
+**Last reconciliation:** 2026-12-24  
 **Implementation branch:** `master`  
-**Implementation SHA:** [`e653c02fb7c4ac5ff5f362b206c60555bc30f051`](https://github.com/marcosbrandi/MusicHub/commit/e653c02fb7c4ac5ff5f362b206c60555bc30f051)  
+**Implementation SHA:** [`30a314af85cda4ae370dbccaf4b12795f61d085d`](https://github.com/marcosbrandi/MusicHub/commit/30a314af85cda4ae370dbccaf4b12795f61d085d)  
 **Tracking issue:** [#10 — Project roadmap and progress tracking](https://github.com/marcosbrandi/MusicHub/issues/10)
 
 ## Purpose and ownership
@@ -139,3 +139,13 @@ Auth-Gateway and Rockpedia integration remain dependent on independently reviewe
 - [Foundation](architecture/foundation.md).
 - [ADR-0001](decisions/ADR-0001-initial-solution-architecture.md).
 - [Project memory](../PROJECT_MEMORY.md).
+
+
+## Reconciliation record — 2026-12-24 post-merge validation
+
+- Authoritative implementation ref: `master`, exact SHA [`30a314af85cda4ae370dbccaf4b12795f61d085d`](https://github.com/marcosbrandi/MusicHub/commit/30a314af85cda4ae370dbccaf4b12795f61d085d).
+- PR #11 (roadmap, progress governance, project history and decision index) was merged into `master` at this SHA. Its required post-merge CI [run #51625036669](https://github.com/marcosbrandi/MusicHub/actions/runs/51625036669) completed successfully against this exact SHA.
+- PR #14 (repository-wide batch-query/no-N+1 engineering instructions) was merged at parent commit [`b286039314ed704e22c2fac677d8c4c016bf02e2`](https://github.com/marcosbrandi/MusicHub/commit/b286039314ed704e22c2fac677d8c4c016bf02e2). PR #14 is documentation-only; no runtime N+1 audit or performance optimization is claimed.
+- The roadmap's active acceptance criteria remain 4 Completed, 0 Partial and 23 Pending = 14.8%. PRs #3–#6 remain open Draft proposals and do not count as integrated progress.
+- The next queue remains review/reconciliation of PRs #3–#6. Initial review comments have been recorded on PRs #3, #4 and #6; none has been merged or promoted out of Draft.
+- Validation boundary: the exact-SHA CI proves the repository's configured Restore/Build/Test workflow only. It does not prove local Docker/Aspire execution, live-provider behavior, production authentication, database migrations or production readiness.
