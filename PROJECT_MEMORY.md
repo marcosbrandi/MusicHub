@@ -334,3 +334,13 @@ This section supersedes the earlier proposal-status statements for PRs #11 and #
 - PR #3 is merged into `master` at `51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`; post-merge CI [run #51645817177](https://github.com/marcosbrandi/MusicHub/actions/runs/51645817177) succeeded on that exact SHA.
 - PR #6 remains Draft and must be re-reviewed against the approved model before it is eligible for integration. Its existing code/model is not automatically approved by PR #5 design approval.
 - No changes were made to Auth-Gateway or AI-Gateway. No PostgreSQL migration, live provider, local Docker/Aspire, production authentication or production readiness is claimed.
+
+
+## PR #5 documentation synchronization — 2026-12-24
+
+- Updated the persistence/admin design to record the owner-approved logical model and its remaining implementation gates.
+- Synchronized README status and documentation navigation, corrected the Discovery API status to reflect PR #3's merge, and updated the detailed roadmap and project history.
+- The authoritative implementation branch remains `master` at `51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`; exact-merge-SHA post-merge CI [run #51645817177](https://github.com/marcosbrandi/MusicHub/actions/runs/51645817177) succeeded.
+- The PR #5 source branch before this memory refresh was `design/provider-registry-persistence-admin` at `e0b4450edb77c9917db2a7ec4d4d846cb54e15fa`; it compared 14 commits ahead and 0 behind PR #4's `89ea2cdfc407e5761e7ca385048626f046b2c9bd` head.
+- PR #4 exact-head CI [run #51667635688](https://github.com/marcosbrandi/MusicHub/actions/runs/51667635688) succeeded. PR #5 remains documentation-only and no CI run is present for its current stacked head; no CI success is claimed for PR #5.
+- The documentation changes do not alter the 4/27 (14.8%) integrated roadmap progress. PR #4, #5 and #6 remain Draft; no PR was merged into `master`.
