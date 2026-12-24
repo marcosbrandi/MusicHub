@@ -1,5 +1,7 @@
 using Microsoft.Extensions.Options;
+using MusicHub.Application.Discovery;
 using MusicHub.Application.Providers;
+using MusicHub.Contracts.Discovery;
 using MusicHub.Infrastructure.Providers;
 using Xunit;
 
@@ -40,7 +42,9 @@ public sealed class ConfiguredProviderRegistryTests
                 }
             ]
         };
-        var registry = new ConfiguredProviderRegistry(new TestOptionsMonitor<ProviderRegistryOptions>(options));
+        var registry = new ConfiguredProviderRegistry(new TestOptionsMonitor<ProviderRegistryOptions>(options),
+            [new TestReleaseSearchAdapter(new("catalog-a", "Catalog A"),
+                new HashSet<string>([ProviderCapabilities.ReleaseSearch], StringComparer.OrdinalIgnoreCase))]);
 
         var provider = Assert.Single(await registry.GetAvailableProvidersAsync("app-one", CancellationToken.None));
 
@@ -51,25 +55,62 @@ public sealed class ConfiguredProviderRegistryTests
     }
 
     [Fact]
+    public async Task DoesNotAdvertiseConfiguredAndGrantedProviderWhenRuntimeAdapterIsAbsent()
+    {
+        var options = CreateOptions([ProviderCapabilities.ReleaseSearch], [ProviderCapabilities.ReleaseSearch]);
+        var registry = new ConfiguredProviderRegistry(
+            new TestOptionsMonitor<ProviderRegistryOptions>(options), []);
+
+        var providers = await registry.GetAvailableProvidersAsync("app-one", CancellationToken.None);
+        var enabledKeys = await registry.GetEnabledProviderKeysAsync(
+            "app-one", ProviderCapabilities.ReleaseSearch, CancellationToken.None);
+
+        Assert.Empty(providers);
+        Assert.Empty(enabledKeys);
+    }
+
+    [Fact]
+    public async Task DoesNotAdvertiseReleaseSearchWhenOnlyGenericAdapterDeclaresTheCapability()
+    {
+        var options = CreateOptions([ProviderCapabilities.ReleaseSearch], [ProviderCapabilities.ReleaseSearch]);
+        var genericAdapter = new TestAdapter("catalog-a",
+            new HashSet<string>([ProviderCapabilities.ReleaseSearch], StringComparer.OrdinalIgnoreCase));
+        var registry = new ConfiguredProviderRegistry(
+            new TestOptionsMonitor<ProviderRegistryOptions>(options), [genericAdapter]);
+
+        var providers = await registry.GetAvailableProvidersAsync("app-one", CancellationToken.None);
+        var enabledKeys = await registry.GetEnabledProviderKeysAsync(
+            "app-one", ProviderCapabilities.ReleaseSearch, CancellationToken.None);
+
+        Assert.Empty(providers);
+        Assert.Empty(enabledKeys);
+    }
+
+    [Fact]
+    public async Task AdvertisesOnlyCapabilitiesImplementedByRegisteredRuntimeAdapter()
+    {
+        var options = CreateOptions(
+            [ProviderCapabilities.ReleaseSearch, ProviderCapabilities.ArtistSearch],
+            [ProviderCapabilities.ReleaseSearch, ProviderCapabilities.ArtistSearch]);
+        var registry = new ConfiguredProviderRegistry(
+            new TestOptionsMonitor<ProviderRegistryOptions>(options),
+            [new TestReleaseSearchAdapter(new("catalog-a", "Catalog A"),
+                new HashSet<string>([ProviderCapabilities.ReleaseSearch], StringComparer.OrdinalIgnoreCase))]);
+
+        var provider = Assert.Single(await registry.GetAvailableProvidersAsync("app-one", CancellationToken.None));
+
+        Assert.Equal([ProviderCapabilities.ReleaseSearch], provider.Capabilities);
+    }
+
+    [Fact]
     public async Task GrantsAreScopedToCapabilityAndConsumer()
     {
-        var options = new ProviderRegistryOptions
-        {
-            Providers =
-            [
-                new() { Key = "catalog-a", DisplayName = "Catalog A", IsEnabled = true,
-                    Capabilities = [ProviderCapabilities.ReleaseSearch, ProviderCapabilities.ArtistSearch] }
-            ],
-            ApplicationGrants =
-            [
-                new()
-                {
-                    ConsumerId = "app-one",
-                    Providers = [new() { ProviderKey = "catalog-a", Capabilities = [ProviderCapabilities.ReleaseSearch] }]
-                }
-            ]
-        };
-        var registry = new ConfiguredProviderRegistry(new TestOptionsMonitor<ProviderRegistryOptions>(options));
+        var options = CreateOptions(
+            [ProviderCapabilities.ReleaseSearch, ProviderCapabilities.ArtistSearch],
+            [ProviderCapabilities.ReleaseSearch]);
+        var registry = new ConfiguredProviderRegistry(new TestOptionsMonitor<ProviderRegistryOptions>(options),
+            [new TestReleaseSearchAdapter(new("catalog-a", "Catalog A"),
+                new HashSet<string>([ProviderCapabilities.ReleaseSearch], StringComparer.OrdinalIgnoreCase))]);
 
         var releaseProviders = await registry.GetEnabledProviderKeysAsync(
             "app-one", ProviderCapabilities.ReleaseSearch, CancellationToken.None);
@@ -81,6 +122,54 @@ public sealed class ConfiguredProviderRegistryTests
         Assert.Contains("catalog-a", releaseProviders);
         Assert.Empty(artistProviders);
         Assert.Empty(otherAppProviders);
+    }
+
+    private static ProviderRegistryOptions CreateOptions(
+        IReadOnlyList<string> providerCapabilities,
+        IReadOnlyList<string> grantedCapabilities) =>
+        new()
+        {
+            Providers =
+            [
+                new()
+                {
+                    Key = "catalog-a",
+                    DisplayName = "Catalog A",
+                    IsEnabled = true,
+                    Capabilities = [.. providerCapabilities]
+                }
+            ],
+            ApplicationGrants =
+            [
+                new()
+                {
+                    ConsumerId = "app-one",
+                    Providers =
+                    [
+                        new()
+                        {
+                            ProviderKey = "catalog-a",
+                            Capabilities = [.. grantedCapabilities]
+                        }
+                    ]
+                }
+            ]
+        };
+
+    private sealed record TestAdapter(string ProviderKey, IReadOnlySet<string> Capabilities)
+        : IProviderCapabilityAdapter;
+
+    private sealed class TestReleaseSearchAdapter(
+        ProviderReference provider,
+        IReadOnlySet<string> capabilities) : IReleaseSearchProvider
+    {
+        public ProviderReference Provider { get; } = provider;
+        public IReadOnlySet<string> Capabilities { get; } = capabilities;
+
+        public Task<ProviderSearchResult<ReleaseSearchResult>> SearchAsync(
+            ReleaseProviderSearchRequest request, CancellationToken cancellationToken) =>
+            Task.FromResult(new ProviderSearchResult<ReleaseSearchResult>(
+                Provider, [], ProviderSearchStatus.Succeeded));
     }
 
     private sealed class TestOptionsMonitor<T>(T value) : IOptionsMonitor<T>

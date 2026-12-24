@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using MusicHub.Api.Discovery;
 using MusicHub.Application.Providers;
 using MusicHub.Contracts.Providers;
 
@@ -12,8 +13,7 @@ public static class ProviderCatalogEndpoints
             async (ClaimsPrincipal principal, IProviderRegistry registry, HttpContext httpContext,
                 CancellationToken cancellationToken) =>
             {
-                var consumerId = principal.FindFirstValue("client_id") ??
-                    principal.FindFirstValue(ClaimTypes.NameIdentifier);
+                var consumerId = ConsumerIdentity.GetConsumerId(principal);
                 if (string.IsNullOrWhiteSpace(consumerId))
                     return Results.Unauthorized();
 
