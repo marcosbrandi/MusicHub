@@ -47,7 +47,7 @@ The first implementation uses the `ProviderRegistry` configuration section in th
 }
 ```
 
-The API binds this configuration through options monitoring, so supported configuration reloads are reflected without recompiling the application. Startup validation rejects duplicate provider keys, malformed keys, unknown capabilities, non-HTTPS websites, duplicate application grants, unknown provider references and grants for capabilities the provider did not declare.
+The API binds this configuration through options monitoring, so supported configuration reloads are reflected without recompiling the application. Startup validation rejects null or malformed configuration collections, duplicate provider keys, malformed keys, unknown capabilities, non-HTTPS websites, website URLs containing embedded credentials, duplicate application grants, unknown provider references and grants for capabilities the provider did not declare.
 
 No provider is enabled or granted by default. The public repository contains no real provider registration, application identifier or credential.
 
