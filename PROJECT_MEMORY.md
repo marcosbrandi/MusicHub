@@ -202,3 +202,4 @@ similarity, shared tooling, or historical lineage.
 - This work remains proposed until PR #11 is merged and the required post-merge validation succeeds. No local Docker/Aspire, live-provider or production validation is claimed.
 
 - The initial branch reconciliation commit is `d2e61758fc263d7310611c3211b85e9fbae1d550`; the branch also contains the current master history as a merge parent.
+- The README was reorganized to the adopted documentation-standard section order in commit `bef3534d47a5d03d896d7f309733f3005c867545` on `docs/roadmap-2026-12-19`; the progress table remains synchronized with the roadmap.
