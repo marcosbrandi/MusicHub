@@ -108,7 +108,7 @@ The following proposals are open Draft work and are **not integrated or counted 
 
 - [PR #4 — Provider registry and application grants](https://github.com/marcosbrandi/MusicHub/pull/4), branch `design/provider-registry-foundation`, head `89ea2cdfc407e5761e7ca385048626f046b2c9bd`. Its exact-head GitHub Actions CI [run #126](https://github.com/marcosbrandi/MusicHub/actions/runs/51667635688) succeeded (Restore, Build and Test).
 - [PR #5 — Persistent registry administration design](https://github.com/marcosbrandi/MusicHub/pull/5), branch `design/provider-registry-persistence-admin`. Its logical model is owner-approved, but the PR remains Draft and documentation-only; no schema, migration, persistence implementation, admin endpoint or UI is delivered.
-- [PR #6 — PostgreSQL provider registry EF model](https://github.com/marcosbrandi/MusicHub/pull/6), branch `feature/provider-registry-postgres`, head `eb412c28f393d3f3e978ae571498e214b0022ae3`. It remains Draft and requires re-review against the approved PR #5 model before it can be considered for integration.
+- [PR #6 — PostgreSQL provider registry EF model](https://github.com/marcosbrandi/MusicHub/pull/6), branch `feature/provider-registry-postgres`. Its branch has been reconciled with PR #5 by normal merge commit [`9ec5ea926c5498815aacd32c1914541302217d8f`](https://github.com/marcosbrandi/MusicHub/commit/9ec5ea926c5498815aacd32c1914541302217d8f) and currently compares 18 commits ahead, 0 behind. The EF model now declares composite grant-capability foreign keys, consumer identity bindings, a single grant lifecycle status and canonical lowercase provider-key constraints, with model-level tests. PR #6 remains Draft; CI and exact head are to be recorded after documentation reconciliation. No migrations or PostgreSQL runtime implementation are delivered.
 
 [PR #3 — Discovery contract and Release search](https://github.com/marcosbrandi/MusicHub/pull/3) was merged into `master` at `51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`; exact-merge-SHA post-merge CI [run #109](https://github.com/marcosbrandi/MusicHub/actions/runs/51645817177) succeeded. Its integrated work is reflected in the implementation branch, but the broader Discovery API phase remains pending.
 
@@ -118,8 +118,8 @@ Auth-Gateway and Rockpedia integration remain dependent on independently reviewe
 
 1. Complete the owner readiness review of PR #4; keep it Draft until an explicit readiness decision.
 2. Keep PR #5 Draft while its owner-approved logical model is reviewed against the reconciled PR #4 base and its documentation/CI evidence is refreshed.
-3. Re-review PR #6 against PR #5's approved composite-FK, identity-binding, grant-lifecycle, audit-privilege and configuration-cutover requirements.
-4. Resolve any PR #6 model gaps and validate its exact branch head before considering implementation approval; do not merge it by implication from PR #5 design approval.
+3. Complete exact-head CI validation and review the reconciled PR #6 model changes; keep it Draft until a separate implementation-readiness decision.
+4. Keep migrations, restricted PostgreSQL audit roles, mutation/audit atomicity integration tests, runtime cutover and concurrency write-path behavior as explicit subsequent gates; do not infer these from model metadata tests.
 5. Validate official provider APIs and terms, then select the first adapter.
 6. Coordinate the Auth-Gateway Other Providers contract without changing Auth-Gateway's independent workflow.
 7. Build the reusable client/Blazor integration and later the Rockpedia consumer workflow.
@@ -187,3 +187,13 @@ Auth-Gateway and Rockpedia integration remain dependent on independently reviewe
 - The owner approved the PR #5 logical ownership boundary, composite grant-capability foreign keys, explicit issuer/application identity bindings, database-enforced append-only audit, and PostgreSQL as the sole runtime authority after controlled cutover. See [persistence/admin design](architecture/provider-registry-persistence-admin.md).
 - The progress baseline remains 4 Completed, 0 Partial and 23 Pending = 14.8%. Design approval and open Draft PRs do not count as integrated implementation.
 - No PR #5 CI success, PostgreSQL migration, runtime persistence, Auth-Gateway integration, local Docker/Aspire execution or production readiness is claimed by this design review.
+
+
+## Reconciliation record — 2026-12-24 PR #6 branch/model update
+
+- PR #6 branch `feature/provider-registry-postgres` was reconciled with the current PR #5 head `d4b225e6039e8ea6b59c458a560a6f590d921b96` by normal two-parent merge commit [`9ec5ea926c5498815aacd32c1914541302217d8f`](https://github.com/marcosbrandi/MusicHub/commit/9ec5ea926c5498815aacd32c1914541302217d8f). Its first parent is the former PR #6 head `eb412c28f393d3f3e978ae571498e214b0022ae3`; its second parent is PR #5's reconciled head. No rebase or force-push was used.
+- The EF model now maps composite foreign keys from grant capabilities to both their grant/provider pair and provider/capability pair; explicit consumer identity bindings with an active-only unique issuer/application index; a single Enabled/Disabled/Revoked grant status with a row-state check constraint; and canonical lowercase provider keys with a database check plus unique key.
+- Model-level tests were added for these relationships and constraints. This is not a migration or a PostgreSQL integration test.
+- Audit append-only enforcement remains a migration/deployment gate: separate migration-owner and runtime roles, no runtime UPDATE/DELETE/TRUNCATE or table/schema ownership, and actual privilege plus mutation/audit atomicity tests are still required.
+- Grant terminal-revocation transition enforcement and application-managed concurrency version increments are not implemented by this model-only PR.
+- PR #6 remains Draft. No runtime registry cutover, admin endpoint, Auth-Gateway contract, production database or production readiness is claimed. Integrated roadmap progress remains 4/27 (14.8%).
