@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using MusicHub.Api.Discovery;
 using MusicHub.Application.Providers;
 using MusicHub.Contracts.Providers;

@@ -14,7 +14,7 @@ The Provider Registry is MusicHub's single source for provider definitions, glob
 - **Application grant:** explicit permission for one authenticated consumer application to use a provider with a selected subset of that provider's declared capabilities.
 - **Effective availability:** intersection of global provider enablement, the provider's declared capabilities, the application's capability grant and the capabilities exposed by runtime adapters registered in the running service.
 
-Application identity must come from a trusted authenticated principal. A caller-supplied consumer ID or provider grant is never authoritative.
+Application identity must come from a trusted authenticated principal. A caller-supplied consumer ID or provider grant is never authoritative. Discovery endpoints use the shared `ConsumerIdentity.GetConsumerId` helper to derive that identity consistently.
 
 ## Initial configuration source
 
