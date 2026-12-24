@@ -2,7 +2,7 @@
 
 **Canonical repository:** https://github.com/marcosbrandi/MusicHub  
 **Default/canonical branch:** `master`  
-**Status:** Public repository; MIT-licensed; initial scaffold and documentation governance integrated; PR #22 post-merge GitHub Actions restore/build/test passed; local Docker/Aspire validation pending  
+**Status:** Public repository; MIT-licensed; initial scaffold and documentation governance integrated; PR #23 post-merge GitHub Actions restore/build/test and automated source-branch cleanup passed; local Docker/Aspire validation pending  
 **Last reconciled:** 2026-12-24
 
 ## 1. Repository state
@@ -235,3 +235,13 @@ This section supersedes the earlier proposal-status statements for PRs #11 and #
 - Next queued work: continue technical review of PR #3 and resolve its continuation-token test coverage, pagination semantics, upstream timeout handling, API-boundary tests and stale proposal-status documentation.
 - The CI evidence proves only the configured GitHub Actions Restore/Build/Test workflow. No local Docker/Aspire, live-provider, production authentication, database migration or production-readiness validation is claimed.
 - No Auth-Gateway or AI-Gateway repository was changed by PR #22 or this reconciliation.
+
+
+## PR #23 post-merge reconciliation — 2026-12-24
+
+- PR #23 is merged into `master` at exact commit `38c23b500945dce9f4508b3d9cc665eada704466`.
+- PR-specific CI run [#51626811190](https://github.com/marcosbrandi/MusicHub/actions/runs/51626811190) passed on exact head `0b4a660c915f50395092b8e40a1c429eea427034`.
+- Required post-merge CI run [#51631304921](https://github.com/marcosbrandi/MusicHub/actions/runs/51631304921) passed on the exact merge SHA `38c23b500945dce9f4508b3d9cc665eada704466`.
+- Automated cleanup run [#51631432055](https://github.com/marcosbrandi/MusicHub/actions/runs/51631432055) succeeded; GitHub branch lookup returned 404 for `docs/reconcile-pr22-post-merge-validation`, confirming the source branch is absent.
+- PR #23 was documentation-only. Active progress remains 4 Completed, 0 Partial and 23 Pending = 14.8%; PRs #3–#6 remain open Draft proposals.
+- No local Docker/Aspire topology, live provider, production authentication, database migration or production readiness is claimed.
