@@ -37,3 +37,12 @@ This file records significant completed milestones and corrections. Routine comm
 - Added regression test `ContinuesOnlyProvidersThatHaveContinuationTokens`, updated the approved pagination explanation, project roadmap and project memory.
 - Implementation/test commit: `5921270b82bf9945a9422bb6b074a8239b7c88d7`. Documentation reconciliation followed on the same Draft branch.
 - PR #3 remains open and Draft. The final consolidated head still requires exact-SHA Restore/Build/Test validation; no merge or progress credit is claimed.
+
+
+## 2026-12-24 — Provider Registry persistence logical model approved
+
+- The owner approved the logical ownership boundary between MusicHub's operational provider registry and Auth-Gateway's future credential/connection services, without assuming a shared provider identifier or unpublished Auth-Gateway contract.
+- The approved design requires composite foreign keys that prove each granted capability belongs to the provider referenced by its grant; explicit issuer + exact external application identity bindings; database-enforced append-only audit privileges with mutation/audit atomicity; and PostgreSQL as the single runtime source after a controlled, insert-only configuration bootstrap/cutover.
+- The design also specifies terminal grant revocation, subsequent-request consistency, restricted audit database roles and a fail-closed rollback strategy. See [Provider Registry persistence and administration design](architecture/provider-registry-persistence-admin.md).
+- PR #5's source branch was reconciled with the current PR #4 branch by merge commit [`d6659a173d35958c2775a3e16336be1e00a65ce6`](https://github.com/marcosbrandi/MusicHub/commit/d6659a173d35958c2775a3e16336be1e00a65ce6). Its parents preserve both the former PR #5 head and the current PR #4 head. PR #4 and PR #5 remain open Draft; no PR was merged into `master`.
+- This is a documentation/design decision only. No PostgreSQL schema, migration, runtime repository, admin endpoint, Auth-Gateway change, live provider or production capability was implemented.
