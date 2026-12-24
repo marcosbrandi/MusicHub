@@ -352,3 +352,19 @@ This section supersedes the earlier proposal-status statements for PRs #11 and #
 - The PR #5 source branch before this memory refresh was `design/provider-registry-persistence-admin` at `e0b4450edb77c9917db2a7ec4d4d846cb54e15fa`; it compared 14 commits ahead and 0 behind PR #4's `89ea2cdfc407e5761e7ca385048626f046b2c9bd` head.
 - PR #4 exact-head CI [run #51667635688](https://github.com/marcosbrandi/MusicHub/actions/runs/51667635688) succeeded. PR #5 remains documentation-only and no CI run is present for its current stacked head; no CI success is claimed for PR #5.
 - The documentation changes do not alter the 4/27 (14.8%) integrated roadmap progress. PR #4, #5 and #6 remain Draft; no PR was merged into `master`.
+
+
+## 2026-12-24 — PostgreSQL migration/audit specification proposal
+
+- Draft PR #25: `design/postgres-migrations-audit-spec`, based on PR #6 head `991d9d798885a2c31d1faf8dbd04c3fb7227d4f1`.
+- Added `docs/architecture/postgres-migrations-audit-security.md`, a documentation-only technical specification for migration sequencing, separate migration/runtime database identities, audit SELECT/INSERT-only runtime privileges, denial of UPDATE/DELETE/TRUNCATE, atomic mutation/audit transactions, terminal grant and identity-binding revocation, and PostgreSQL integration-test acceptance criteria.
+- No migration, schema, database role, trigger, PostgreSQL runtime repository, admin API/UI or cutover was implemented or authorized. This PR is a proposal and must remain Draft.
+- PR #6 exact-head CI run #51676967125 succeeded on `991d9d798885a2c31d1faf8dbd04c3fb7227d4f1`. PR #6 remains Draft and its reviewed EF model was not changed by PR #25.
+- Current integration baseline remains master `51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`; project progress remains 4/27 (14.8%). No changes to Auth-Gateway or AI-Gateway.
+
+
+## 2026-12-24 — PR #25 validation update
+
+- PR #25 validation head `cd6ab52914984f626362959c07e4516f8a483543` passed CI [run #51678236806](https://github.com/marcosbrandi/MusicHub/actions/runs/51678236806): Restore, Build and Test succeeded. Documentation-only synchronization then advanced the branch to `96d6dfe2c574678f7de4e727164a71d6f7bd89f8`; no CI run is recorded for that final docs-only head.
+- Technical cross-check against PR #6's `MusicHubDbContext` confirmed the documented seven table names and modeled relational invariants (composite grant-capability FKs, active-only identity binding uniqueness, non-revoked grant partial index, status/revocation check, JSONB audit and concurrency tokens).
+- PR #25 remains Draft and documentation-only. No PostgreSQL schema/migration/role/trigger/integration test, runtime repository, admin API/UI or cutover is implemented or authorized. No merge to `master`; progress remains 4/27 (14.8%).
