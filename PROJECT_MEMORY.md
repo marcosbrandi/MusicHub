@@ -279,3 +279,15 @@ This section supersedes the earlier proposal-status statements for PRs #11 and #
 - CI run #114 on the preceding implementation commit failed because test collection expressions could not initialize `IReadOnlySet<string>`; the test setup was corrected before run #115.
 - PR #4 remains open and Draft, unmerged and excluded from roadmap progress. No change was made to `master`.
 - No local Docker/Aspire, live-provider, Auth-Gateway integration or production-readiness validation is claimed.
+
+
+## PR #4 executable capability contract correction — 2026-12-24
+
+- Full review found that a generic `IProviderCapabilityAdapter` could declare `releases.search` without implementing the `IReleaseSearchProvider` contract consumed by `SearchReleasesHandler`. The registry could therefore advertise an operation that the handler could not execute.
+- `ConfiguredProviderRegistry.GetRegisteredCapabilities` now derives the currently implemented `releases.search` capability only from registered `IReleaseSearchProvider` adapters. A generic capability declaration alone is insufficient. Future capabilities must be connected to their corresponding executable Application provider contract before being advertised.
+- Added regression test `DoesNotAdvertiseReleaseSearchWhenOnlyGenericAdapterDeclaresTheCapability`; registry tests now use an executable fake Release-search adapter when verifying `releases.search`.
+- Updated `docs/architecture/provider-registry.md` to make the executable capability boundary explicit.
+- Code/test commit: `b3df87c978c9e1071af5fbd26fa93ffb0a518827`. Documentation commit and current PR head: `e74df450f20271d862444dd07057641896067485`.
+- Exact-head GitHub Actions CI [run #119](https://github.com/marcosbrandi/MusicHub/actions/runs/51666576264) succeeded on `e74df450f20271d862444dd07057641896067485`: Restore, Build and Test all passed.
+- PR #4 remains open and Draft, unmerged and excluded from roadmap progress. Its base is `master` at `51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`; the branch is 32 commits ahead and 0 behind. No change was made to `master`.
+- This remains a configuration-backed foundation: no live provider adapter is registered, provider/grant defaults remain empty, and consumer authentication remains closed by default. No local Docker/Aspire, live-provider, Auth-Gateway integration or production-readiness validation is claimed.
