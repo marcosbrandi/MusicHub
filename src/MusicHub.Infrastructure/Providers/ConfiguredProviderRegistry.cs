@@ -64,10 +64,14 @@ public sealed class ConfiguredProviderRegistry(
 
     private Dictionary<string, HashSet<string>> GetRegisteredCapabilities() =>
         adapters
-            .GroupBy(adapter => adapter.ProviderKey, StringComparer.OrdinalIgnoreCase)
+            .OfType<IReleaseSearchProvider>()
+            .GroupBy(adapter => adapter.Provider.Key, StringComparer.OrdinalIgnoreCase)
             .ToDictionary(
                 group => group.Key,
-                group => group.SelectMany(adapter => adapter.Capabilities)
+                group => group
+                    .SelectMany(adapter => adapter.Capabilities)
+                    .Where(capability => string.Equals(
+                        capability, ProviderCapabilities.ReleaseSearch, StringComparison.OrdinalIgnoreCase))
                     .ToHashSet(StringComparer.OrdinalIgnoreCase),
                 StringComparer.OrdinalIgnoreCase);
 
