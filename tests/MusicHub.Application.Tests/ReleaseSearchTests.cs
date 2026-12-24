@@ -1,6 +1,7 @@
 using Xunit;
 using MusicHub.Application.Discovery;
 using MusicHub.Contracts.Discovery;
+using MusicHub.Application.Providers;
 
 namespace MusicHub.Application.Tests;
 
@@ -179,7 +180,7 @@ public sealed class ReleaseSearchTests
 
     private static SearchReleasesHandler CreateHandler(
         IEnumerable<IReleaseSearchProvider> providers, IEnumerable<string> enabled) =>
-        new(providers, new FakeAccess(enabled), new FakeTokenProtector());
+        new(providers.Cast<IProviderCapabilityAdapter>(), new FakeAccess(enabled), new FakeTokenProtector());
 
     private sealed class FakeAccess(IEnumerable<string> enabled) : IConsumerProviderAccess
     {

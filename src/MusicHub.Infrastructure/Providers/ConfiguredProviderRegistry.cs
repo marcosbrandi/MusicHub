@@ -6,7 +6,8 @@ using MusicHub.Contracts.Providers;
 namespace MusicHub.Infrastructure.Providers;
 
 public sealed class ConfiguredProviderRegistry(
-    IOptionsMonitor<ProviderRegistryOptions> options) : IProviderRegistry, IConsumerProviderAccess
+    IOptionsMonitor<ProviderRegistryOptions> options,
+    IEnumerable<IProviderCapabilityAdapter> adapters) : IProviderRegistry, IConsumerProviderAccess
 {
     public Task<IReadOnlyList<ProviderSummary>> GetAvailableProvidersAsync(
         string consumerId, CancellationToken cancellationToken)
@@ -14,13 +15,16 @@ public sealed class ConfiguredProviderRegistry(
         cancellationToken.ThrowIfCancellationRequested();
         var configuration = options.CurrentValue;
         var grants = GetGrantedCapabilities(configuration, consumerId);
+        var registeredCapabilities = GetRegisteredCapabilities();
         var providers = configuration.Providers
             .Where(provider => provider.IsEnabled && grants.ContainsKey(provider.Key))
             .Select(provider => new
             {
                 Definition = provider,
                 Capabilities = provider.Capabilities
-                    .Where(capability => grants[provider.Key].Contains(capability))
+                    .Where(capability => grants[provider.Key].Contains(capability) &&
+                        registeredCapabilities.TryGetValue(provider.Key, out var available) &&
+                        available.Contains(capability))
                     .Distinct(StringComparer.OrdinalIgnoreCase)
                     .Order(StringComparer.OrdinalIgnoreCase)
                     .ToArray()
@@ -44,9 +48,12 @@ public sealed class ConfiguredProviderRegistry(
         cancellationToken.ThrowIfCancellationRequested();
         var configuration = options.CurrentValue;
         var grants = GetGrantedCapabilities(configuration, consumerId);
+        var registeredCapabilities = GetRegisteredCapabilities();
         var keys = configuration.Providers
             .Where(provider => provider.IsEnabled &&
                 provider.Capabilities.Contains(capability, StringComparer.OrdinalIgnoreCase) &&
+                registeredCapabilities.TryGetValue(provider.Key, out var availableCapabilities) &&
+                availableCapabilities.Contains(capability) &&
                 grants.TryGetValue(provider.Key, out var grantedCapabilities) &&
                 grantedCapabilities.Contains(capability))
             .Select(provider => provider.Key)
@@ -54,6 +61,15 @@ public sealed class ConfiguredProviderRegistry(
 
         return Task.FromResult<IReadOnlySet<string>>(keys);
     }
+
+    private Dictionary<string, HashSet<string>> GetRegisteredCapabilities() =>
+        adapters
+            .GroupBy(adapter => adapter.ProviderKey, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(
+                group => group.Key,
+                group => group.SelectMany(adapter => adapter.Capabilities)
+                    .ToHashSet(StringComparer.OrdinalIgnoreCase),
+                StringComparer.OrdinalIgnoreCase);
 
     private static Dictionary<string, HashSet<string>> GetGrantedCapabilities(
         ProviderRegistryOptions configuration, string consumerId) =>

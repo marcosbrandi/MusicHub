@@ -40,13 +40,73 @@ public sealed class ConfiguredProviderRegistryTests
                 }
             ]
         };
-        var registry = new ConfiguredProviderRegistry(new TestOptionsMonitor<ProviderRegistryOptions>(options));
+        var registry = new ConfiguredProviderRegistry(new TestOptionsMonitor<ProviderRegistryOptions>(options),
+            [new TestAdapter("catalog-a", [ProviderCapabilities.ReleaseSearch])]);
 
         var provider = Assert.Single(await registry.GetAvailableProvidersAsync("app-one", CancellationToken.None));
 
         Assert.Equal("catalog-a", provider.Key);
         Assert.Equal("Catalog A", provider.DisplayName);
         Assert.Equal("https://catalog-a.example/", provider.Website?.ToString());
+        Assert.Equal([ProviderCapabilities.ReleaseSearch], provider.Capabilities);
+    }
+
+    [Fact]
+    public async Task DoesNotAdvertiseConfiguredAndGrantedProviderWhenRuntimeAdapterIsAbsent()
+    {
+        var options = new ProviderRegistryOptions
+        {
+            Providers =
+            [
+                new() { Key = "catalog-a", DisplayName = "Catalog A", IsEnabled = true,
+                    Capabilities = [ProviderCapabilities.ReleaseSearch] }
+            ],
+            ApplicationGrants =
+            [
+                new()
+                {
+                    ConsumerId = "app-one",
+                    Providers = [new() { ProviderKey = "catalog-a", Capabilities = [ProviderCapabilities.ReleaseSearch] }]
+                }
+            ]
+        };
+        var registry = new ConfiguredProviderRegistry(
+            new TestOptionsMonitor<ProviderRegistryOptions>(options), []);
+
+        var providers = await registry.GetAvailableProvidersAsync("app-one", CancellationToken.None);
+        var enabledKeys = await registry.GetEnabledProviderKeysAsync(
+            "app-one", ProviderCapabilities.ReleaseSearch, CancellationToken.None);
+
+        Assert.Empty(providers);
+        Assert.Empty(enabledKeys);
+    }
+
+    [Fact]
+    public async Task AdvertisesOnlyCapabilitiesImplementedByRegisteredRuntimeAdapter()
+    {
+        var options = new ProviderRegistryOptions
+        {
+            Providers =
+            [
+                new() { Key = "catalog-a", DisplayName = "Catalog A", IsEnabled = true,
+                    Capabilities = [ProviderCapabilities.ReleaseSearch, ProviderCapabilities.ArtistSearch] }
+            ],
+            ApplicationGrants =
+            [
+                new()
+                {
+                    ConsumerId = "app-one",
+                    Providers = [new() { ProviderKey = "catalog-a",
+                        Capabilities = [ProviderCapabilities.ReleaseSearch, ProviderCapabilities.ArtistSearch] }]
+                }
+            ]
+        };
+        var registry = new ConfiguredProviderRegistry(
+            new TestOptionsMonitor<ProviderRegistryOptions>(options),
+            [new TestAdapter("catalog-a", [ProviderCapabilities.ReleaseSearch])]);
+
+        var provider = Assert.Single(await registry.GetAvailableProvidersAsync("app-one", CancellationToken.None));
+
         Assert.Equal([ProviderCapabilities.ReleaseSearch], provider.Capabilities);
     }
 
@@ -69,7 +129,8 @@ public sealed class ConfiguredProviderRegistryTests
                 }
             ]
         };
-        var registry = new ConfiguredProviderRegistry(new TestOptionsMonitor<ProviderRegistryOptions>(options));
+        var registry = new ConfiguredProviderRegistry(new TestOptionsMonitor<ProviderRegistryOptions>(options),
+            [new TestAdapter("catalog-a", [ProviderCapabilities.ReleaseSearch])]);
 
         var releaseProviders = await registry.GetEnabledProviderKeysAsync(
             "app-one", ProviderCapabilities.ReleaseSearch, CancellationToken.None);
@@ -82,6 +143,9 @@ public sealed class ConfiguredProviderRegistryTests
         Assert.Empty(artistProviders);
         Assert.Empty(otherAppProviders);
     }
+
+    private sealed record TestAdapter(string ProviderKey, IReadOnlySet<string> Capabilities)
+        : IProviderCapabilityAdapter;
 
     private sealed class TestOptionsMonitor<T>(T value) : IOptionsMonitor<T>
     {
