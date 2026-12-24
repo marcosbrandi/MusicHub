@@ -207,3 +207,11 @@ Auth-Gateway and Rockpedia integration remain dependent on independently reviewe
 - The test suite now inspects relational check constraints through EF Core's design-time model rather than its read-optimized runtime model.
 - PR #6 remains Draft and 21 commits ahead / 0 behind PR #5 at the time of this reconciliation. No migration, PostgreSQL database integration, audit role enforcement, write path, concurrency version increment, runtime cutover or admin endpoint is implemented.
 - Progress remains 4/27 (14.8%); no Draft PR is counted as integrated.
+
+
+## Reconciliation record — 2026-12-24 final PR #6 exact-head validation
+
+- Final documentation-synchronized PR #6 source head at validation: [`f1e558104ee3fc60de386b8f44032895a2b59582`](https://github.com/marcosbrandi/MusicHub/commit/f1e558104ee3fc60de386b8f44032895a2b59582).
+- GitHub Actions CI [run #51675508825](https://github.com/marcosbrandi/MusicHub/actions/runs/51675508825) succeeded on that exact head. Restore, Build and Test passed; Build reported zero warnings and zero errors.
+- The model/test correction is validated, but this is still an EF Core metadata/model proposal only. No migration, live PostgreSQL constraint test, restricted audit-role test, runtime write path, concurrency update behavior, registry repository/cutover, admin endpoint or production readiness is claimed.
+- PR #6 remains Draft, 27 commits ahead and 0 behind PR #5. PR #4 and PR #5 remain Draft. Integrated progress remains 4/27 (14.8%).
