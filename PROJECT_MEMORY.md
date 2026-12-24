@@ -109,8 +109,9 @@ Do not silently decide:
 
 ## 8. Next steps
 
-1. Complete the technical review of [Draft PR #4](https://github.com/marcosbrandi/MusicHub/pull/4), preserving its Draft state until the owner makes an integration decision.
-2. Review the persistence/admin design gate in PR #5 and the stacked EF model in PR #6; do not implement persistence before the design is approved.
+1. The technical readiness review of [Draft PR #4](https://github.com/marcosbrandi/MusicHub/pull/4) is complete; await the owner's separate readiness/integration decision and preserve its Draft state.
+2. Keep PR #5 Draft; its logical model is owner-approved. Review its documentation/validation evidence against the reconciled PR #4 base.
+3. Review Draft PR #6 on exact head `55916d557821abfb9c820e2fe02ae05d94da0258`; exact-head CI run #51675695104 passed. No migration or runtime persistence work is authorized by that validation.
 3. Design the separate boundary for application-level music API credentials and optional user-delegated music OAuth; current Auth-Gateway OIDC federation does not provide these generically.
 4. Validate official provider APIs and terms before selecting live integrations.
 5. Run local restore/build/test, then validate Docker + Aspire topology and API/Web endpoints.
@@ -234,7 +235,7 @@ This section supersedes the earlier proposal-status statements for PRs #11 and #
 - PR #22 pre-merge CI run #51626182120 succeeded on exact head `f8445a28c8366818cd4f48a963da299d5540e1c4`; post-merge CI run #51626565902 succeeded on exact merge commit `c905bf82027cb459d59b56591b3959204c745f99`.
 - Canonical roadmap: `docs/project-roadmap.md`; progress baseline remains 4 Completed, 0 Partial, 23 Pending = 14.8%.
 - PR #3 is merged into `master` at `51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`; PRs #4–#6 remain open Draft proposals. Initial review findings for PR #4 and #6 remain tracked; PR #5 remains the owner-approval gate for the stacked persistence implementation PR #6.
-- Next queued work: complete the end-to-end technical review of PR #4, then revisit PR #5's persistence/admin design and PR #6's schema constraints after the owner reviews the design.
+- The end-to-end technical readiness review of PR #4 is complete; no blocking defect was identified in its configuration-backed registry foundation. The owner readiness/integration decision remains pending; PR #4 stays Draft.
 - The CI evidence proves only the configured GitHub Actions Restore/Build/Test workflow. No local Docker/Aspire, live-provider, production authentication, database migration or production-readiness validation is claimed.
 - No Auth-Gateway or AI-Gateway repository was changed by PR #22 or this reconciliation.
 
@@ -377,3 +378,13 @@ This section supersedes the earlier proposal-status statements for PRs #11 and #
 - The successful exact-head CI supersedes the earlier intermediate failure records for final status; those records remain as useful remediation history.
 - PR #6 was still open Draft at validation. Its branch was 27 commits ahead and 0 behind PR #5. No PR was merged into master.
 - CI validates only the configured restore/build/test workflow and EF model metadata tests. Migrations, PostgreSQL integration, actual audit role privileges, mutation/audit transaction behavior, terminal revocation command enforcement, concurrency version increments, runtime repository/cutover and admin endpoints remain future gates.
+
+
+## PR #4 readiness review and PR #6 exact-head CI — 2026-12-24
+
+- Reviewed PR #4 exact head `89ea2cdfc407e5761e7ca385048626f046b2c9bd`, based on master `51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`; branch comparison is 42 ahead, 0 behind. Exact-head CI [run #51667635688](https://github.com/marcosbrandi/MusicHub/actions/runs/51667635688) succeeded (Restore, Build and Test).
+- The configuration-backed registry correctly intersects global enablement, declared capability, consumer grant and executable adapter support for the implemented Release-search capability. Configuration validation and provider-catalog API tests are present. No blocking defect was identified in this foundation review.
+- A future identity integration gate remains: `ConsumerIdentity.GetConsumerId` falls back from `client_id` to `NameIdentifier`. The authentication handler remains closed by default; do not treat a user subject as a consumer-application identifier or enable production authentication until the versioned Auth-Gateway contract explicitly defines trusted application identity.
+- PR #4 remains open Draft pending a separate owner readiness/integration decision. No review promotion or merge was performed.
+- PR #6 exact source head `55916d557821abfb9c820e2fe02ae05d94da0258` passed CI [run #51675695104](https://github.com/marcosbrandi/MusicHub/actions/runs/51675695104): Restore, Build and Test. The branch is 30 commits ahead and 0 behind PR #5.
+- PR #5 and PR #6 remain open Draft. No migration, live PostgreSQL schema, database-role enforcement, audit mutation path, runtime repository/cutover, admin endpoint/UI or production readiness is claimed. Integrated progress remains 4/27 (14.8%).

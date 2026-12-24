@@ -77,3 +77,12 @@ This file records significant completed milestones and corrections. Routine comm
 - GitHub Actions CI [run #51675508825](https://github.com/marcosbrandi/MusicHub/actions/runs/51675508825) succeeded on the exact documentation-synchronized PR #6 head [`f1e558104ee3fc60de386b8f44032895a2b59582`](https://github.com/marcosbrandi/MusicHub/commit/f1e558104ee3fc60de386b8f44032895a2b59582).
 - Restore, Build and Test passed; Build had zero warnings and zero errors; Infrastructure tests passed 27/27.
 - PR #6 remains Draft and unmerged. No migrations, live PostgreSQL integration, audit privilege enforcement, runtime repository/cutover, administrative API or production readiness is claimed.
+
+
+## 2026-12-24 — PR #4 technical readiness review and PR #6 exact-head CI
+
+- Completed a technical readiness review of PR #4 at exact head `89ea2cdfc407e5761e7ca385048626f046b2c9bd`. Its branch compares 42 commits ahead and 0 behind current `master` `51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`; exact-head CI [run #51667635688](https://github.com/marcosbrandi/MusicHub/actions/runs/51667635688) succeeded (Restore, Build and Test).
+- The review found no blocking defect in the configuration-backed provider registry foundation. Effective availability is intersected with executable adapter support, and configuration validation/API boundary tests are present.
+- Recorded the remaining identity gate: `ConsumerIdentity.GetConsumerId` falls back to `NameIdentifier`; this must not be treated as a consumer-application identifier until the versioned Auth-Gateway contract defines the trusted claim/binding. Consumer authentication remains closed by default. PR #4 remains Draft; no promotion or merge was performed.
+- PR #6 exact head `55916d557821abfb9c820e2fe02ae05d94da0258` passed exact-head CI [run #51675695104](https://github.com/marcosbrandi/MusicHub/actions/runs/51675695104): Restore, Build and Test. Its branch compares 30 commits ahead and 0 behind PR #5.
+- PR #5 and PR #6 remain open Draft. No migrations, PostgreSQL runtime repository, database-role enforcement, audit write path, admin endpoints/UI or production-readiness validation is claimed. Integrated progress remains 4/27 (14.8%).
