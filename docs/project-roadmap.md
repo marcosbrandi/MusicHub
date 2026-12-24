@@ -3,7 +3,7 @@
 **Status:** Active project roadmap; reconciled against the authoritative implementation branch.  
 **Last reconciliation:** 2026-12-24  
 **Implementation branch:** `master`  
-**Implementation SHA:** [`38c23b500945dce9f4508b3d9cc665eada704466`](https://github.com/marcosbrandi/MusicHub/commit/30a314af85cda4ae370dbccaf4b12795f61d085d)  
+**Implementation SHA:** [`38c23b500945dce9f4508b3d9cc665eada704466`](https://github.com/marcosbrandi/MusicHub/commit/38c23b500945dce9f4508b3d9cc665eada704466)  
 **Tracking issue:** [#10 — Project roadmap and progress tracking](https://github.com/marcosbrandi/MusicHub/issues/10)
 
 ## Purpose and ownership
