@@ -359,3 +359,12 @@ This section supersedes the earlier proposal-status statements for PRs #11 and #
 - Concurrency tokens are metadata only: no write path increments versions or tests stale writes. No migrations, PostgreSQL integration tests, schema creation, seed, repository cutover, admin endpoint or UI is included.
 - README and the architecture design now distinguish the owner-approved logical model (PR #5) from the EF model proposal (PR #6). PR #6 remains Draft; no merge into master is authorized.
 - No Auth-Gateway or AI-Gateway repository changes were made. Integrated roadmap progress remains 4/27 (14.8%); open Draft work is not counted.
+
+
+## PR #6 CI validation — 2026-12-24
+
+- The first post-reconciliation CI run #51674930475 failed Restore because the merged Directory.Packages.props omitted central versions for Microsoft.AspNetCore.Mvc.Testing and YamlDotNet. Those entries were restored alongside Npgsql.EntityFrameworkCore.PostgreSQL 11.0.0.
+- CI run #51675100566 then passed Restore and Build but exposed two test failures: EF Core's read-optimized IModel does not retain relational check-constraint metadata. The model tests were corrected to inspect context.GetService<IDesignTimeModel>().Model.
+- CI run #51675282692 passed Restore, Build and Test on test-fix head e012e7d83f60e624fc1fbb233db643c0c67e5c19.
+- Final exact model/workflow validation: CI [run #51675315933](https://github.com/marcosbrandi/MusicHub/actions/runs/51675315933) succeeded on source head [`857605d1a8f42aa5d76c3bb298fc463add573c0d`](https://github.com/marcosbrandi/MusicHub/commit/857605d1a8f42aa5d76c3bb298fc463add573c0d). Restore, Build and Test all passed; Build reported 0 warnings and 0 errors. Infrastructure tests passed 27/27.
+- The CI workflow now also supports workflow_dispatch for a deliberate manual validation run. No migration, PostgreSQL integration test, runtime registry repository, admin endpoint, Auth-Gateway integration or production readiness is implied by CI.
