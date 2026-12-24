@@ -62,3 +62,11 @@ This file records significant completed milestones and corrections. Routine comm
 - EF Core now declares both composite grant-capability foreign keys, the consumer application identity-binding entity with active-only issuer/application uniqueness, the single grant status plus row-state check constraint, and canonical lowercase provider-key check/uniqueness.
 - Added model metadata tests for the relationships and constraints. The audit privilege boundary, migrations, runtime write paths, concurrency version increments, actual PostgreSQL integration tests and runtime cutover remain unimplemented.
 - PR #6 remains Draft. No PR has been merged into master by this work, and no Auth-Gateway or AI-Gateway changes were made.
+
+
+## 2026-12-24 — PR #6 EF model CI passed
+
+- The first post-reconciliation run exposed missing central package versions for Microsoft.AspNetCore.Mvc.Testing and YamlDotNet; both were restored while retaining Npgsql.EntityFrameworkCore.PostgreSQL 11.0.0.
+- The next run passed Restore and Build but identified two tests querying relational check constraints from EF Core's read-optimized model. Tests were corrected to inspect the EF Core design-time model.
+- Final exact-head CI [run #51675315933](https://github.com/marcosbrandi/MusicHub/actions/runs/51675315933) succeeded on [`857605d1a8f42aa5d76c3bb298fc463add573c0d`](https://github.com/marcosbrandi/MusicHub/commit/857605d1a8f42aa5d76c3bb298fc463add573c0d): Restore, Build and Test all passed; Build had zero warnings and zero errors; Infrastructure tests passed 27/27.
+- PR #6 remains Draft. The CI result validates the configured .NET build/test workflow and model metadata tests only; no PostgreSQL migration, actual database privilege test, runtime repository, audit workflow, Auth-Gateway integration or production readiness is claimed.
