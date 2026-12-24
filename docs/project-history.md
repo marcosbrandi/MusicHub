@@ -67,3 +67,11 @@ This file records significant completed milestones and corrections. Routine comm
 - Reconciled Draft PR #6 with the approved PR #5 design through normal two-parent merge commit `7845fe44a2d0c2099c976d80aa128aac6b5c1350`, preserving the previous PR #6 head as first parent and updated PR #5 head as second parent.
 - The EF Core model now maps a partial unique index on `(ConsumerApplicationId, ProviderDefinitionId)` filtered to `status <> 'Revoked'`; model tests assert this filter. This allows a new grant only after the previous grant has been revoked, while retaining revoked history.
 - This is proposed EF model metadata and test coverage only. It does not create a PostgreSQL schema or migration, enforce terminal transitions through a command path, or implement runtime grant operations.
+
+
+## 2026-12-24 — PostgreSQL migration and audit security specification proposed
+
+- Created documentation-only Draft PR #7, stacked on the reviewed EF Core model proposal PR #6. The specification defines initial schema migration requirements, separate migration/runtime database identities, append-only audit privileges, atomic mutation/audit transactions, terminal grant and identity-binding revocation, and real PostgreSQL integration-test acceptance criteria.
+- The specification does not generate/apply migrations, create schema/roles/triggers, implement runtime persistence, expose admin endpoints or authorize database cutover.
+- PR #6 exact head remains `991d9d798885a2c31d1faf8dbd04c3fb7227d4f1`; exact-head CI [run #51676967125](https://github.com/marcosbrandi/MusicHub/actions/runs/51676967125) succeeded (Restore, Build and Test). The EF model was not changed by this specification.
+- PR #7 is based on PR #6 and remains Draft. No PR was merged into `master`; no Auth-Gateway or AI-Gateway repository was changed.
