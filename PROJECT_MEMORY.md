@@ -344,3 +344,18 @@ This section supersedes the earlier proposal-status statements for PRs #11 and #
 - The PR #5 source branch before this memory refresh was `design/provider-registry-persistence-admin` at `e0b4450edb77c9917db2a7ec4d4d846cb54e15fa`; it compared 14 commits ahead and 0 behind PR #4's `89ea2cdfc407e5761e7ca385048626f046b2c9bd` head.
 - PR #4 exact-head CI [run #51667635688](https://github.com/marcosbrandi/MusicHub/actions/runs/51667635688) succeeded. PR #5 remains documentation-only and no CI run is present for its current stacked head; no CI success is claimed for PR #5.
 - The documentation changes do not alter the 4/27 (14.8%) integrated roadmap progress. PR #4, #5 and #6 remain Draft; no PR was merged into `master`.
+
+
+## PR #6 branch reconciliation and approved-model EF updates — 2026-12-24
+
+- The owner authorized reconciling PR #6 with the updated PR #5 base and implementing the approved model corrections, while keeping PR #6 Draft.
+- Reconciliation commit [`9ec5ea926c5498815aacd32c1914541302217d8f`](https://github.com/marcosbrandi/MusicHub/commit/9ec5ea926c5498815aacd32c1914541302217d8f) has the former PR #6 head `eb412c28f393d3f3e978ae571498e214b0022ae3` as first parent and PR #5 head `d4b225e6039e8ea6b59c458a560a6f590d921b96` as second parent. This was a normal merge; no rebase or force-push. The branch compares 18 commits ahead and 0 behind PR #5.
+- `ApplicationProviderGrantCapabilityEntity` now carries `ProviderDefinitionId`. EF Core declares composite FKs to the grant's (Id, ProviderDefinitionId) candidate key and provider capability's (ProviderDefinitionId, CapabilityKey) alternate key.
+- Added `ConsumerApplicationIdentityBindingEntity` with ConsumerApplication FK, issuer authority, exact external application identifier, creation and nullable revocation timestamps. A partial unique index enforces one active binding per exact issuer/identifier pair while preserving revoked history. No Auth-Gateway claim/issuer normalization or runtime identity resolver is invented.
+- Replaced grant `IsEnabled` + `RevokedAt` combination with `ApplicationProviderGrantStatus` (Enabled, Disabled, Revoked) and a check constraint that requires RevokedAt exactly for Revoked rows. The check validates row consistency; terminal state transition enforcement remains future command/trigger work.
+- Provider keys are canonical lowercase by PostgreSQL check constraint and unique index. Application/API normalization and input validation remain future write-path responsibilities.
+- Added model tests for mappings, composite FKs, active identity-binding uniqueness, grant status/check constraint, lowercase provider-key constraint, existing concurrency metadata and jsonb audit mapping.
+- Audit append-only database privileges are not implemented by EF metadata. Future migration/deployment must use separate migration-owner and runtime roles; runtime must not own the table/schema or have UPDATE/DELETE/TRUNCATE. Actual PostgreSQL privilege and mutation/audit atomicity tests remain required.
+- Concurrency tokens are metadata only: no write path increments versions or tests stale writes. No migrations, PostgreSQL integration tests, schema creation, seed, repository cutover, admin endpoint or UI is included.
+- README and the architecture design now distinguish the owner-approved logical model (PR #5) from the EF model proposal (PR #6). PR #6 remains Draft; no merge into master is authorized.
+- No Auth-Gateway or AI-Gateway repository changes were made. Integrated roadmap progress remains 4/27 (14.8%); open Draft work is not counted.
