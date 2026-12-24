@@ -98,7 +98,7 @@ Follow the [build and run guide](docs/development/build-and-run.md) for developm
 - [Auth-Gateway integration boundary](docs/architecture/auth-gateway-integration.md) — Other Providers responsibility split and security requirements.
 - [Provider Registry proposal](docs/architecture/provider-registry.md) — configuration-backed provider definitions, capabilities and application grants proposed in Draft PR #4.
 - [Provider Registry persistence/admin design](docs/architecture/provider-registry-persistence-admin.md) — owner-approved logical persistence model, authorization boundaries, audit guarantees and PostgreSQL cutover strategy proposed in Draft PR #5.
-- [PostgreSQL migrations and audit security](docs/architecture/postgres-migrations-audit-security.md) — proposed migration, database-role, append-only audit and PostgreSQL integration-test requirements in Draft PR #7.
+- [PostgreSQL migrations and audit security](docs/architecture/postgres-migrations-audit-security.md) — proposed migration, database-role, append-only audit and PostgreSQL integration-test requirements in Draft PR #25.
 - [Accepted solution structure](docs/architecture/solution-structure-proposal.md) — project boundaries and repository layout.
 - [Project memory](PROJECT_MEMORY.md) — repository state, decisions and verified work; revalidate live GitHub state.
 - [Agent and contributor instructions](AGENTS.md) — repository workflow and engineering constraints.
