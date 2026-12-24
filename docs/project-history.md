@@ -70,3 +70,10 @@ This file records significant completed milestones and corrections. Routine comm
 - The next run passed Restore and Build but identified two tests querying relational check constraints from EF Core's read-optimized model. Tests were corrected to inspect the EF Core design-time model.
 - Final exact-head CI [run #51675315933](https://github.com/marcosbrandi/MusicHub/actions/runs/51675315933) succeeded on [`857605d1a8f42aa5d76c3bb298fc463add573c0d`](https://github.com/marcosbrandi/MusicHub/commit/857605d1a8f42aa5d76c3bb298fc463add573c0d): Restore, Build and Test all passed; Build had zero warnings and zero errors; Infrastructure tests passed 27/27.
 - PR #6 remains Draft. The CI result validates the configured .NET build/test workflow and model metadata tests only; no PostgreSQL migration, actual database privilege test, runtime repository, audit workflow, Auth-Gateway integration or production readiness is claimed.
+
+
+## 2026-12-24 — PR #6 final exact-head validation passed
+
+- GitHub Actions CI [run #51675508825](https://github.com/marcosbrandi/MusicHub/actions/runs/51675508825) succeeded on the exact documentation-synchronized PR #6 head [`f1e558104ee3fc60de386b8f44032895a2b59582`](https://github.com/marcosbrandi/MusicHub/commit/f1e558104ee3fc60de386b8f44032895a2b59582).
+- Restore, Build and Test passed; Build had zero warnings and zero errors; Infrastructure tests passed 27/27.
+- PR #6 remains Draft and unmerged. No migrations, live PostgreSQL integration, audit privilege enforcement, runtime repository/cutover, administrative API or production readiness is claimed.
