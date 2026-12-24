@@ -200,3 +200,5 @@ similarity, shared tooling, or historical lineage.
 - The reproducible baseline is 4 Completed, 0 Partial and 23 Pending criteria: 4 / 27 = 14.8%. Open Draft PRs #3–#6 are not counted as integrated progress.
 - The proposed documentation set adds a project history and decision index, and maps the canonical records in `docs/governance/SHARED-GOVERNANCE.md`.
 - This work remains proposed until PR #11 is merged and the required post-merge validation succeeds. No local Docker/Aspire, live-provider or production validation is claimed.
+
+- The initial branch reconciliation commit is `d2e61758fc263d7310611c3211b85e9fbae1d550`; the branch also contains the current master history as a merge parent.
