@@ -307,3 +307,14 @@ This section supersedes the earlier proposal-status statements for PRs #11 and #
 - Current PR #4 branch head at this validation: `f24140c320ba7acd7fe8a11fc39b4527d4fff303`; comparison against `master` `51192e3e71f466cdd2a7fc416a1b7a1f87d3510f` is 37 commits ahead and 0 behind.
 - PR #4 remains open and Draft, unmerged and excluded from roadmap progress. No change was made to `master`.
 - No local Docker/Aspire, live-provider, production Auth-Gateway, database migration or production-readiness validation is claimed.
+
+
+## PR #4 provider registry configuration validation hardening — 2026-12-24
+
+- Startup validation now rejects provider website URLs containing embedded user-info credentials, preventing credentials from being returned through the consumer-facing provider catalog.
+- Startup validation also returns an invalid result for null configuration roots, collections, entries and nested capability/grant collections instead of throwing null-reference exceptions during validation.
+- Added regression tests for embedded website credentials and malformed/null configuration structures.
+- Code/test commit: `e2f59a12b9278c24bf47ae58fab8c88fb8a4eb2d`; exact-head GitHub Actions CI [run #124](https://github.com/marcosbrandi/MusicHub/actions/runs/51667286506) succeeded: Restore, Build and Test.
+- Documentation commit and current PR #4 head: `8d286097262f85c71eb34350b5f311c9bd30bf9f`; exact-head GitHub Actions CI [run #125](https://github.com/marcosbrandi/MusicHub/actions/runs/51667451545) succeeded: Restore, Build and Test.
+- Current comparison against `master` `51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`: 41 commits ahead, 0 behind. PR #4 remains open and Draft; `master` was not modified.
+- No local Docker/Aspire, live-provider, production Auth-Gateway, database migration or production-readiness validation is claimed.
