@@ -1,6 +1,6 @@
 # Discovery API — Initial Contract Proposal
 
-**Status:** Proposal for review; not an accepted architecture decision  
+**Status:** Owner-approved initial contract baseline; implementation and integration remain subject to technical validation  
 **Date:** 2026-12-17  
 **Scope:** First functional vertical slice of MusicHub
 
@@ -180,7 +180,7 @@ Recommended HTTP/provider boundary and no-provider behavior:
 - HTTP 200 for valid requests whose provider outcomes can be represented, including partial failure. If no providers are enabled or support the operation, return results: [] with the correlation ID; do not fabricate provider failures.
 - HTTP 5xx only when MusicHub cannot produce a meaningful response due to its own failure.
 
-Exact Problem Details fields, stable error-code catalogue, retry policy, caching and audit-event taxonomy remain open.
+Exact Problem Details extensions, the complete stable error-code catalogue, retry policy, caching and audit-event taxonomy remain implementation details to validate.
 
 ## 8. Initial vertical-slice implementation sequence
 
@@ -267,7 +267,7 @@ Recommended provider outcome values:
 | `temporarilyUnavailable` | Timeout, transient network/service failure or temporary provider outage | Bounded retry policy may apply |
 | `failed` | Non-transient provider-specific failure that can be safely represented | Do not automatically retry unless classified |
 
-Each provider group should expose an optional safe error object with a stable MusicHub error code, a non-sensitive message and optional `retryAfterSeconds`. It must not expose exception text, provider response bodies, internal URLs or secrets. The final public enum and error-code taxonomy require approval.
+Each provider group should expose an optional safe error object with a stable MusicHub error code, a non-sensitive message and optional `retryAfterSeconds`. It must not expose exception text, provider response bodies, internal URLs or secrets. The public provider outcome enum is accepted as listed above. The internal classification rules and final stable error-code catalogue remain implementation details to validate.
 
 A successful empty result is distinct from an unsupported capability and from a provider failure.
 
@@ -291,7 +291,7 @@ The recommended boundary is:
 - HTTP 200 when the discovery operation itself was valid and provider outcomes can be represented in the provider-grouped response, including partial failure or all-provider temporary failure.
 - HTTP 5xx only for a MusicHub-wide failure that prevents a meaningful discovery response.
 
-This keeps provider-specific outages from being confused with API-wide failures. Exact problem-details schema, error codes and the behavior when no providers are enabled remain open.
+This keeps provider-specific outages from being confused with API-wide failures. Exact Problem Details extensions, the complete stable error-code catalogue and MusicHub-wide quota policy remain implementation details to validate. The no-eligible-provider behavior is approved: HTTP 200 with an empty results collection and correlation ID.
 
 ## 8.5 Authentication boundary
 
@@ -301,18 +301,18 @@ Ordinary public-catalog search must not require a user's personal provider conne
 
 The current Auth-Gateway OIDC implementation does not yet define the generic Other Providers contract. Therefore, this proposal defines the security requirement but does not select an Auth-Gateway endpoint, claim shape, token exchange or credential-brokering mechanism. Production authentication wiring remains gated on the reviewed Auth-Gateway consumer contract. Automated tests may use explicit test authentication only.
 
-## 9. Decisions still required
+## 9. Remaining validation gates
 
-- Route naming is approved: `/api/v1/discovery/releases/search` represents provider release/catalog objects, including albums, EPs and singles.
-- Approve the recommended provider-grouped response or request a flattened alternative.
-- Approve distinct Artist/Release/Track result DTOs and their normalized fields.
-- Decide exact capability taxonomy and status/error enums.
-- Set page-size limits and continuation-token lifetime.
-- Decide whether provider detail endpoints are needed in the first consumer workflow.
-- Verify authentication claims and application identity against the current Auth-Gateway contract.
-- Validate provider API availability, terms, rate limits and permitted use before selecting integrations.
+The owner-approved initial contract is recorded in section 11 and is not awaiting another approval. The following implementation and integration gates remain:
 
-Until these are reviewed, this document is a proposal and must not be treated as an approved public API contract.
+- Verify consumer identity claims and application authentication against the future Auth-Gateway consumer contract. The current API remains closed by default.
+- Define the provider registry, consumer grants and capability availability model in their separately reviewed slices.
+- Validate official provider API availability, terms, rate limits and permitted use before selecting live integrations.
+- Add Client typed methods and contract tests when a real consumer workflow is introduced.
+- Add Artist and Track search vertical slices after the Release slice is technically accepted.
+- Keep provider detail lookup deferred unless a concrete consumer workflow demonstrates the need.
+
+These gates do not reopen the approved response shape, status model, pagination defaults or HTTP boundary described in section 11.
 
 
 ## 10. Approved naming decision — 2026-12-17
@@ -322,7 +322,7 @@ The project owner approved `Release` as the public MusicHub concept for provider
 
 ## 11. Consolidated recommendations for owner approval — 2026-12-17
 
-The following is the proposed baseline for the first Discovery API contract. Only the Release public naming/route has been approved so far; every item below remains subject to explicit owner approval:
+The project owner approved the following consolidated baseline on 2026-12-17. It is the accepted initial Discovery API contract and supersedes earlier proposal text that described these items as awaiting approval:
 
 1. Provider-grouped response, with independent status, items and continuation token per provider. No cross-provider sorting, deduplication or identity resolution.
 2. Separate request/result contracts for Artist, Release and Track. Share only a small request envelope and small value objects; keep entity-specific context typed. Do not repeat entityType on route-specific results.
@@ -334,7 +334,7 @@ The following is the proposed baseline for the first Discovery API contract. Onl
 8. HTTP 400 for invalid requests/tokens, 401 for missing/invalid consumer authentication, 429 for MusicHub consumer quota, and 5xx only for MusicHub-wide failures. Provider outages remain provider-level outcomes under HTTP 200.
 9. Provider detail lookup is deferred from the first MVP; add it only when a concrete consumer workflow requires it.
 
-These recommendations do not resolve the Auth-Gateway consumer authentication contract or select/authorize any real provider. Both remain separate validation gates.
+The approved contract does not resolve the future Auth-Gateway consumer authentication contract or select/authorize any real provider. Both remain separate validation gates.
 
 
 ## 12. Owner approval and implementation status — 2026-12-17
