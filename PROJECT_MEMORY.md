@@ -264,4 +264,5 @@ This section supersedes the earlier proposal-status statements for PRs #11 and #
 - The reconciliation preserves current master implementation and its later Release-search correctness fixes, then reapplies the Provider Registry capability-scoped access integration and PR #4-only files.
 - README continues to classify PR #4 as proposed, not an integrated master capability. Roadmap progress is unchanged because the PR remains open/Draft.
 - The PR #4 review finding that effective provider availability must account for actually registered adapters remains an explicit technical review item; this reconciliation does not claim it is resolved.
-- No local build, Docker/Aspire execution, live-provider validation or production readiness is claimed. Exact-SHA GitHub Actions validation must be checked after the branch update.
+- Exact-head CI run #111 on `793e728fe06ac625bb1bced1eb7e51d20d4f7601` completed Restore but failed Build because `ReleaseSearchEndpointTests.TestProviderAccess` still implemented the pre-capability `IConsumerProviderAccess` signature. The API test double is corrected in the follow-up commit; a new exact-head CI run is required.
+- No local build, Docker/Aspire execution, live-provider validation or production readiness is claimed.

@@ -102,7 +102,7 @@ public sealed class ReleaseSearchEndpointTests
     private sealed class TestProviderAccess : IConsumerProviderAccess
     {
         public Task<IReadOnlySet<string>> GetEnabledProviderKeysAsync(
-            string consumerId, CancellationToken cancellationToken) =>
+            string consumerId, string capability, CancellationToken cancellationToken) =>
             Task.FromResult<IReadOnlySet<string>>(
                 new HashSet<string>(["spotify"], StringComparer.OrdinalIgnoreCase));
     }
