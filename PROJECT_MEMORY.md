@@ -361,3 +361,10 @@ This section supersedes the earlier proposal-status statements for PRs #11 and #
 - No migration, schema, database role, trigger, PostgreSQL runtime repository, admin API/UI or cutover was implemented or authorized. This PR is a proposal and must remain Draft.
 - PR #6 exact-head CI run #51676967125 succeeded on `991d9d798885a2c31d1faf8dbd04c3fb7227d4f1`. PR #6 remains Draft and its reviewed EF model was not changed by PR #25.
 - Current integration baseline remains master `51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`; project progress remains 4/27 (14.8%). No changes to Auth-Gateway or AI-Gateway.
+
+
+## 2026-12-24 — PR #25 validation update
+
+- Exact PR #25 head `cd6ab52914984f626362959c07e4516f8a483543` passed CI [run #51678236806](https://github.com/marcosbrandi/MusicHub/actions/runs/51678236806): Restore, Build and Test succeeded.
+- Technical cross-check against PR #6's `MusicHubDbContext` confirmed the documented seven table names and modeled relational invariants (composite grant-capability FKs, active-only identity binding uniqueness, non-revoked grant partial index, status/revocation check, JSONB audit and concurrency tokens).
+- PR #25 remains Draft and documentation-only. No PostgreSQL schema/migration/role/trigger/integration test, runtime repository, admin API/UI or cutover is implemented or authorized. No merge to `master`; progress remains 4/27 (14.8%).
