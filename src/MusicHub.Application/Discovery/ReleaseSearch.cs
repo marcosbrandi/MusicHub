@@ -1,4 +1,5 @@
 using MusicHub.Contracts.Discovery;
+using MusicHub.Application.Providers;
 
 namespace MusicHub.Application.Discovery;
 
@@ -8,9 +9,13 @@ public sealed record ReleaseProviderSearchRequest(
     ReleaseSearchContext? Context,
     string? ContinuationToken);
 
-public interface IReleaseSearchProvider
+public interface IReleaseSearchProvider : IProviderCapabilityAdapter
 {
     ProviderReference Provider { get; }
+
+    string IProviderCapabilityAdapter.ProviderKey => Provider.Key;
+    IReadOnlySet<string> IProviderCapabilityAdapter.Capabilities => ProviderCapabilities.ReleaseSearchOnly;
+
     Task<ProviderSearchResult<ReleaseSearchResult>> SearchAsync(
         ReleaseProviderSearchRequest request, CancellationToken cancellationToken);
 }
@@ -37,7 +42,7 @@ public sealed class InvalidDiscoveryRequestException(string code, string message
 }
 
 public sealed class SearchReleasesHandler(
-    IEnumerable<IReleaseSearchProvider> providers,
+    IEnumerable<IProviderCapabilityAdapter> adapters,
     IConsumerProviderAccess access,
     IContinuationTokenProtector tokenProtector)
 {
@@ -74,7 +79,8 @@ public sealed class SearchReleasesHandler(
         if (pageSize is < 1 or > MaximumPageSize)
             throw new InvalidDiscoveryRequestException("invalid_page_size", $"Page size must be between 1 and {MaximumPageSize}.");
 
-        var allProviders = providers.ToDictionary(p => p.Provider.Key, StringComparer.OrdinalIgnoreCase);
+        var allProviders = adapters.OfType<IReleaseSearchProvider>()
+            .ToDictionary(provider => provider.Provider.Key, StringComparer.OrdinalIgnoreCase);
         var grantedKeys = await access.GetEnabledProviderKeysAsync(consumerId, MusicHub.Application.Providers.ProviderCapabilities.ReleaseSearch, cancellationToken);
         var enabledKeys = new HashSet<string>(grantedKeys, StringComparer.OrdinalIgnoreCase);
         var effectiveKeys = enabledKeys.Where(allProviders.ContainsKey).Order(StringComparer.OrdinalIgnoreCase).ToArray();
@@ -98,8 +104,13 @@ public sealed class SearchReleasesHandler(
             }
         }
 
+        var providersToSearch = request.ContinuationTokens is { Count: > 0 }
+            ? effectiveKeys.Where(key => request.ContinuationTokens.Keys.Any(tokenKey =>
+                string.Equals(tokenKey, key, StringComparison.OrdinalIgnoreCase))).ToArray()
+            : effectiveKeys;
+
         var results = new List<ProviderSearchResult<ReleaseSearchResult>>();
-        foreach (var key in effectiveKeys)
+        foreach (var key in providersToSearch)
         {
             cancellationToken.ThrowIfCancellationRequested();
             var provider = allProviders[key];
@@ -122,6 +133,11 @@ public sealed class SearchReleasesHandler(
                     new ReleaseProviderSearchRequest(query, pageSize, context, providerToken), cancellationToken);
             }
             catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) { throw; }
+            catch (OperationCanceledException)
+            {
+                result = new(provider.Provider, [], ProviderSearchStatus.TemporarilyUnavailable,
+                    Error: new("provider_timeout", "The provider did not respond in time."));
+            }
             catch (TimeoutException)
             {
                 result = new(provider.Provider, [], ProviderSearchStatus.TemporarilyUnavailable,
@@ -138,16 +154,18 @@ public sealed class SearchReleasesHandler(
                     Error: new("provider_error", "The provider could not complete the search."));
             }
 
-            var continuation = result.Status != ProviderSearchStatus.Succeeded || result.ContinuationToken is null ? null :
+            var canContinue = result.Status == ProviderSearchStatus.Succeeded &&
+                result.HasMore && !string.IsNullOrWhiteSpace(result.ContinuationToken);
+            var continuation = !canContinue ? null :
                 tokenProtector.Protect(consumerId, "releases.search", fingerprint, key,
-                    result.ContinuationToken, DateTimeOffset.UtcNow.Add(TokenLifetime));
+                    result.ContinuationToken!, DateTimeOffset.UtcNow.Add(TokenLifetime));
             results.Add(result with
             {
                 Provider = provider.Provider,
                 Status = Enum.IsDefined(result.Status) ? result.Status : ProviderSearchStatus.Failed,
                 Error = SanitizeError(result.Status, result.Error),
                 ContinuationToken = continuation,
-                HasMore = continuation is not null,
+                HasMore = canContinue && continuation is not null,
                 Items = result.Items ?? []
             });
         }
