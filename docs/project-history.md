@@ -79,6 +79,6 @@ This file records significant completed milestones and corrections. Routine comm
 
 ## 2026-12-24 — PR #25 exact-head CI and model cross-check
 
-- Draft PR #25 exact head `cd6ab52914984f626362959c07e4516f8a483543` passed GitHub Actions [run #51678236806](https://github.com/marcosbrandi/MusicHub/actions/runs/51678236806): Restore, Build and Test succeeded.
+- Draft PR #25 validation head `cd6ab52914984f626362959c07e4516f8a483543` passed GitHub Actions [run #51678236806](https://github.com/marcosbrandi/MusicHub/actions/runs/51678236806): Restore, Build and Test succeeded. Subsequent documentation-only synchronization advanced the branch to `96d6dfe2c574678f7de4e727164a71d6f7bd89f8`; no CI run is recorded for that final documentation-only head.
 - Cross-check against the PR #6 EF Core model confirmed the seven expected table names, composite grant-capability constraints, active-only identity-binding uniqueness, non-revoked grant partial index, grant status/revocation check, JSONB audit column and concurrency-token properties match the current mapping.
 - PR #25 remains a documentation-only Draft proposal. No migrations, schema, roles, triggers, PostgreSQL integration tests, runtime repository, admin API/UI or cutover were implemented. No PR was merged into `master`; integrated progress remains 4/27 (14.8%).
