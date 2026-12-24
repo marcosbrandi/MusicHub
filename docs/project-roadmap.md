@@ -107,8 +107,8 @@ Progress follows the adopted [Repo-Governance v1.3.0 project documentation stand
 The following proposals are open Draft work and are **not integrated or counted in the progress calculation**:
 
 - [PR #4 — Provider registry and application grants](https://github.com/marcosbrandi/MusicHub/pull/4), branch `design/provider-registry-foundation`, head `89ea2cdfc407e5761e7ca385048626f046b2c9bd`. Its exact-head GitHub Actions CI [run #126](https://github.com/marcosbrandi/MusicHub/actions/runs/51667635688) succeeded (Restore, Build and Test).
-- [PR #5 — Persistent registry administration design](https://github.com/marcosbrandi/MusicHub/pull/5), branch `design/provider-registry-persistence-admin`. Its logical model is owner-approved, but the PR remains Draft and documentation-only; no schema, migration, persistence implementation, admin endpoint or UI is delivered.
-- [PR #6 — PostgreSQL provider registry EF model](https://github.com/marcosbrandi/MusicHub/pull/6), branch `feature/provider-registry-postgres`, head `eb412c28f393d3f3e978ae571498e214b0022ae3`. It remains Draft and requires re-review against the approved PR #5 model before it can be considered for integration.
+- [PR #5 — Persistent registry administration design](https://github.com/marcosbrandi/MusicHub/pull/5), branch `design/provider-registry-persistence-admin`, head `cb835c528810dff8eaa1b7117d4eb59055abf3a2`. Its logical model is owner-approved and remains Draft/documentation-only. It requires terminal grant revocation and a partial unique index over application/provider for non-revoked grants, preserving revoked history while permitting a replacement grant. No schema, migration, persistence implementation, admin endpoint or UI is delivered.
+- [PR #6 — PostgreSQL provider registry EF model](https://github.com/marcosbrandi/MusicHub/pull/6), branch `feature/provider-registry-postgres`, head `a84f42397f018821f3c5b5100a6839a689f553ff` (38 commits ahead, 0 behind PR #5). It remains Draft. The EF model maps the non-revoked partial unique index and an Infrastructure model test asserts the exact filter. Exact-head CI [run #51676903737](https://github.com/marcosbrandi/MusicHub/actions/runs/51676903737) is pending; no success is claimed yet. No migration, PostgreSQL integration test or runtime grant command is implemented.
 
 [PR #3 — Discovery contract and Release search](https://github.com/marcosbrandi/MusicHub/pull/3) was merged into `master` at `51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`; exact-merge-SHA post-merge CI [run #109](https://github.com/marcosbrandi/MusicHub/actions/runs/51645817177) succeeded. Its integrated work is reflected in the implementation branch, but the broader Discovery API phase remains pending.
 
@@ -118,8 +118,8 @@ Auth-Gateway and Rockpedia integration remain dependent on independently reviewe
 
 1. Complete the owner readiness review of PR #4; keep it Draft until an explicit readiness decision.
 2. Keep PR #5 Draft while its owner-approved logical model is reviewed against the reconciled PR #4 base and its documentation/CI evidence is refreshed.
-3. Re-review PR #6 against PR #5's approved composite-FK, identity-binding, grant-lifecycle, audit-privilege and configuration-cutover requirements.
-4. Resolve any PR #6 model gaps and validate its exact branch head before considering implementation approval; do not merge it by implication from PR #5 design approval.
+3. Complete exact-head validation and technical re-review of PR #6, including the partial unique index that allows replacement only after terminal revocation.
+4. Keep migration, actual PostgreSQL privilege/integration tests, terminal-transition command enforcement, concurrency write paths and runtime cutover as separate future gates; do not infer their completion from EF model tests.
 5. Validate official provider APIs and terms, then select the first adapter.
 6. Coordinate the Auth-Gateway Other Providers contract without changing Auth-Gateway's independent workflow.
 7. Build the reusable client/Blazor integration and later the Rockpedia consumer workflow.
