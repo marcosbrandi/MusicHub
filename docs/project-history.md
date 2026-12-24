@@ -53,3 +53,12 @@ This file records significant completed milestones and corrections. Routine comm
 - PR #3 was merged into `master` at exact commit [`51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`](https://github.com/marcosbrandi/MusicHub/commit/51192e3e71f466cdd2a7fc416a1b7a1f87d3510f).
 - Required post-merge GitHub Actions CI [run #51645817177](https://github.com/marcosbrandi/MusicHub/actions/runs/51645817177) succeeded on that exact merge SHA.
 - This supersedes earlier history entries that described PR #3 as open/Draft. The broader Discovery API phase remains incomplete; Artist and Track search slices and other roadmap criteria remain pending.
+
+
+## 2026-12-24 — PR #6 branch reconciled and EF model aligned with approved registry design
+
+- Owner authorized normal-merge reconciliation of Draft PR #6 with the current PR #5 base and implementation of the approved relational model corrections.
+- Reconciliation commit [`9ec5ea926c5498815aacd32c1914541302217d8f`](https://github.com/marcosbrandi/MusicHub/commit/9ec5ea926c5498815aacd32c1914541302217d8f) preserves former PR #6 head `eb412c28f393d3f3e978ae571498e214b0022ae3` as first parent and PR #5 head `d4b225e6039e8ea6b59c458a560a6f590d921b96` as second parent. It is a two-parent merge; no rebase or force-push.
+- EF Core now declares both composite grant-capability foreign keys, the consumer application identity-binding entity with active-only issuer/application uniqueness, the single grant status plus row-state check constraint, and canonical lowercase provider-key check/uniqueness.
+- Added model metadata tests for the relationships and constraints. The audit privilege boundary, migrations, runtime write paths, concurrency version increments, actual PostgreSQL integration tests and runtime cutover remain unimplemented.
+- PR #6 remains Draft. No PR has been merged into master by this work, and no Auth-Gateway or AI-Gateway changes were made.
