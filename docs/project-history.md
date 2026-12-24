@@ -60,3 +60,10 @@ This file records significant completed milestones and corrections. Routine comm
 - The owner approved correction of a uniqueness contradiction in the PR #5 logical model: terminally revoked grants remain as history, but must not block a later newly approved grant for the same consumer application and provider.
 - The design now requires a partial unique index on `(ConsumerApplicationId, ProviderDefinitionId)` for non-revoked grants (`Enabled` or `Disabled`). This permits multiple historical revoked grants while allowing at most one current grant for each pair.
 - The same invariant is required in the EF Core model in Draft PR #6. No migration, database schema or runtime grant command is implemented by this design correction.
+
+
+## 2026-12-24 — Grant replacement uniqueness mapped in Draft PR #6
+
+- Reconciled Draft PR #6 with the approved PR #5 design through normal two-parent merge commit `7845fe44a2d0c2099c976d80aa128aac6b5c1350`, preserving the previous PR #6 head as first parent and updated PR #5 head as second parent.
+- The EF Core model now maps a partial unique index on `(ConsumerApplicationId, ProviderDefinitionId)` filtered to `status <> 'Revoked'`; model tests assert this filter. This allows a new grant only after the previous grant has been revoked, while retaining revoked history.
+- This is proposed EF model metadata and test coverage only. It does not create a PostgreSQL schema or migration, enforce terminal transitions through a command path, or implement runtime grant operations.
