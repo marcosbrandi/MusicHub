@@ -17,7 +17,7 @@ Rockpedia owns its canonical Artist, Title, Release, Song and track catalog, and
 
 ## Current capabilities
 
-The repository currently contains the initial solution scaffold, development shell, AppHost, test-project scaffold, project documentation and GitHub Actions restore/build/test validation. The exact current `master` validation is recorded in the [project roadmap](docs/project-roadmap.md).
+The repository currently contains the initial solution scaffold, development shell, AppHost, test-project scaffold, project documentation and GitHub Actions restore/build/test validation. The approved Discovery API contract and first Release search slice are proposed in [Draft PR #3](https://github.com/marcosbrandi/MusicHub/pull/3); they are not integrated and are not current `master` capabilities. The exact current `master` validation is recorded in the [project roadmap](docs/project-roadmap.md).
 
 The solution uses `.slnx` and contains these application projects under `src/`:
 
@@ -94,6 +94,7 @@ Follow the [build and run guide](docs/development/build-and-run.md) for developm
 - [Decision index](docs/decisions/README.md) — accepted and proposed project decisions.
 - [ADR-0001](docs/decisions/ADR-0001-initial-solution-architecture.md) — modular-monolith architecture and dependency rules.
 - [Foundation](docs/architecture/foundation.md) — product scope, system boundaries, provider integration and open decisions.
+- [Discovery API proposal](docs/architecture/discovery-api-proposal.md) — owner-approved initial contract and the Release search slice proposed in Draft PR #3.
 - [Auth-Gateway integration boundary](docs/architecture/auth-gateway-integration.md) — Other Providers responsibility split and security requirements.
 - [Accepted solution structure](docs/architecture/solution-structure-proposal.md) — project boundaries and repository layout.
 - [Project memory](PROJECT_MEMORY.md) — repository state, decisions and verified work; revalidate live GitHub state.

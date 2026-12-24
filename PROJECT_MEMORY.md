@@ -2,7 +2,7 @@
 
 **Canonical repository:** https://github.com/marcosbrandi/MusicHub  
 **Default/canonical branch:** `master`  
-**Status:** Public repository; MIT-licensed; initial scaffold and documentation governance integrated; PR #22 post-merge GitHub Actions restore/build/test passed; local Docker/Aspire validation pending  
+**Status:** Public repository; MIT-licensed; initial scaffold and documentation governance integrated; PR #23 post-merge GitHub Actions Restore/Build/Test passed; PR #24 is an open documentation follow-up; local Docker/Aspire validation pending  
 **Last reconciled:** 2026-12-24
 
 ## 1. Repository state
@@ -235,3 +235,13 @@ This section supersedes the earlier proposal-status statements for PRs #11 and #
 - Next queued work: continue technical review of PR #3 and resolve its continuation-token test coverage, pagination semantics, upstream timeout handling, API-boundary tests and stale proposal-status documentation.
 - The CI evidence proves only the configured GitHub Actions Restore/Build/Test workflow. No local Docker/Aspire, live-provider, production authentication, database migration or production-readiness validation is claimed.
 - No Auth-Gateway or AI-Gateway repository was changed by PR #22 or this reconciliation.
+
+
+## Discovery API contract and implementation proposal — PR #3
+
+- The project owner approved the consolidated initial Discovery API contract recommendations on 2026-12-17. The approved baseline is recorded in `docs/architecture/discovery-api-proposal.md`: provider-grouped independent outcomes; typed Artist/Release/Track contracts; statuses succeeded, unsupported, rateLimited, temporarilyUnavailable and failed; sanitized provider errors; page size 20/50; opaque per-provider continuation tokens scoped to consumer, operation, normalized query/context and provider set with 15-minute expiry; generic HTTP 403 for explicitly requested unavailable providers; HTTP 200 with empty results when no providers are eligible; and provider detail lookup deferred from MVP.
+- The Release search vertical slice is proposed in [Draft PR #3](https://github.com/marcosbrandi/MusicHub/pull/3), branch `design/discovery-api-contract-review`. It adds the typed contracts, Application orchestration, Infrastructure Data Protection continuation tokens, deny-all provider-access default, closed-by-default consumer authentication boundary, Release search endpoint and Application tests.
+- These source changes are **not integrated into master**. No live provider adapter, provider credentials, production Auth-Gateway contract, provider grant registry, persistence, or AI-Gateway dependency is introduced. Artist and Track DTOs exist in the proposal but their use cases/endpoints remain later slices.
+- Branch reconciliation was authorized on 2026-12-24. Before reconciliation, PR #3 head was `2b995c83a4f70cde83a307c0ee72d92f37a0884a`, current master was `38c23b500945dce9f4508b3d9cc665eada704466`, and merge base was `9b635d48691d01b3f58b5f672857c3e20d457d93`. The branch had 30 commits ahead and 41 behind. The reconciliation preserves the PR branch commits and current master history; it does not merge the PR.
+- Technical review findings remain open: direct production continuation-token tests (round-trip, tampering, expiry and scope mismatch); consistent `HasMore` semantics with provider `HasMore`; mapping upstream HttpClient timeout cancellation to TemporarilyUnavailable; API-boundary integration tests for 401/403/400/200; and correction of contradictory proposal-status wording.
+- The resulting reconciled branch head and its exact-head CI result must be recorded after the merge commit is created and the workflow completes. No local Docker/Aspire, live-provider or production-readiness validation is claimed.
