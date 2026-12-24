@@ -94,7 +94,7 @@ Follow the [build and run guide](docs/development/build-and-run.md) for developm
 - [Decision index](docs/decisions/README.md) — accepted and proposed project decisions.
 - [ADR-0001](docs/decisions/ADR-0001-initial-solution-architecture.md) — modular-monolith architecture and dependency rules.
 - [Foundation](docs/architecture/foundation.md) — product scope, system boundaries, provider integration and open decisions.
-- [Discovery API proposal](docs/architecture/discovery-api-proposal.md) — owner-approved initial contract and the Release search slice proposed in Draft PR #3.
+- [Discovery API proposal](docs/architecture/discovery-api-proposal.md) — owner-approved initial contract and the Release search slice integrated by PR #3.
 - [Auth-Gateway integration boundary](docs/architecture/auth-gateway-integration.md) — Other Providers responsibility split and security requirements.
 - [Provider Registry proposal](docs/architecture/provider-registry.md) — configuration-backed provider definitions, capabilities and application grants proposed in Draft PR #4.
 - [Provider Registry persistence/admin design](docs/architecture/provider-registry-persistence-admin.md) — owner-approved logical persistence model, authorization boundaries, audit guarantees and PostgreSQL cutover strategy proposed in Draft PR #5.
