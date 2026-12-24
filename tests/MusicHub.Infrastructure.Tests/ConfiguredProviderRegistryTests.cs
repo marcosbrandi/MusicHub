@@ -41,7 +41,7 @@ public sealed class ConfiguredProviderRegistryTests
             ]
         };
         var registry = new ConfiguredProviderRegistry(new TestOptionsMonitor<ProviderRegistryOptions>(options),
-            [new TestAdapter("catalog-a", [ProviderCapabilities.ReleaseSearch])]);
+            [new TestAdapter("catalog-a", new HashSet<string>([ProviderCapabilities.ReleaseSearch], StringComparer.OrdinalIgnoreCase))]);
 
         var provider = Assert.Single(await registry.GetAvailableProvidersAsync("app-one", CancellationToken.None));
 
@@ -103,7 +103,7 @@ public sealed class ConfiguredProviderRegistryTests
         };
         var registry = new ConfiguredProviderRegistry(
             new TestOptionsMonitor<ProviderRegistryOptions>(options),
-            [new TestAdapter("catalog-a", [ProviderCapabilities.ReleaseSearch])]);
+            [new TestAdapter("catalog-a", new HashSet<string>([ProviderCapabilities.ReleaseSearch], StringComparer.OrdinalIgnoreCase))]);
 
         var provider = Assert.Single(await registry.GetAvailableProvidersAsync("app-one", CancellationToken.None));
 
@@ -130,7 +130,7 @@ public sealed class ConfiguredProviderRegistryTests
             ]
         };
         var registry = new ConfiguredProviderRegistry(new TestOptionsMonitor<ProviderRegistryOptions>(options),
-            [new TestAdapter("catalog-a", [ProviderCapabilities.ReleaseSearch])]);
+            [new TestAdapter("catalog-a", new HashSet<string>([ProviderCapabilities.ReleaseSearch], StringComparer.OrdinalIgnoreCase))]);
 
         var releaseProviders = await registry.GetEnabledProviderKeysAsync(
             "app-one", ProviderCapabilities.ReleaseSearch, CancellationToken.None);
