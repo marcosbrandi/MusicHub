@@ -1,6 +1,6 @@
 # Provider Registry — Persistence and Administration Design
 
-**Status:** Owner-approved logical model; documentation-only proposal. No persistence schema, migration, administrative endpoint, authorization integration or UI is implemented.  
+**Status:** Owner-approved logical model; EF Core model proposed in Draft PR #6. No migration, runtime persistence, administrative endpoint, authorization integration or UI is implemented.  
 **Date:** 2026-12-24  
 **Depends on:** PR #3 and PR #4 are merged into `master`; PR #4 provides the integrated configuration-backed Provider Registry foundation.
 

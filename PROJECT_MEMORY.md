@@ -377,3 +377,7 @@ The PR #5 logical design and PR #6 EF Core model must enforce at most one non-re
 - At the validation checkpoint, PR #5 compared 32 commits ahead and 0 behind `master`; GitHub reported it mergeable. Exact-head CI [run #51795726255](https://github.com/marcosbrandi/MusicHub/actions/runs/51795726255) succeeded on `08fce7540961df0fb83c7c71151ab3bc32485e2d`. Its owner-approved logical model remains documentation-only.
 - The identity-binding model uses active-only uniqueness for `(IssuerAuthority, ExternalApplicationIdentifier)` filtered to `RevokedAt IS NULL`, retaining revoked history and permitting a replacement only after revocation. This matches the existing EF model mapping in Draft PR #6; migrations and live PostgreSQL constraint tests remain unimplemented.
 - PR #6 remains Draft and based on PR #5; its branch needs a separate reconciliation/re-review after the PR #5 design gate.
+
+## PR #6 — PostgreSQL model reconciliation
+
+Draft PR #6 proposes EF Core model metadata, not a migration or runtime persistence. The model includes required provider and grant creation/update actor identifiers, composite capability foreign keys, active identity-binding uniqueness and non-revoked grant uniqueness. Model tests cover the mappings; PostgreSQL execution, migrations, audit privileges and runtime transitions remain pending. PR #5 remains the design base and is not merged by this work.
