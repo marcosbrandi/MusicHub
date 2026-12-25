@@ -17,7 +17,7 @@ Rockpedia owns its canonical Artist, Title, Release, Song and track catalog, and
 
 ## Current capabilities
 
-The repository currently contains the initial solution scaffold, development shell, AppHost, test-project scaffold, project documentation and GitHub Actions restore/build/test validation. The approved Discovery API contract and first Release search slice are proposed in [Draft PR #3](https://github.com/marcosbrandi/MusicHub/pull/3); they are not integrated and are not current `master` capabilities. The exact current `master` validation is recorded in the [project roadmap](docs/project-roadmap.md).
+The repository contains the initial solution scaffold, development shell, AppHost, test-project scaffold, project documentation and GitHub Actions restore/build/test validation. The approved Discovery API contracts and the first Release search vertical slice are integrated into `master` at [`51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`](https://github.com/marcosbrandi/MusicHub/commit/51192e3e71f466cdd2a7fc416a1b7a1f87d3510f), with exact-merge-SHA CI [run #51645817177](https://github.com/marcosbrandi/MusicHub/actions/runs/51645817177) succeeding. The configuration-backed Provider Registry foundation remains proposed in [Draft PR #4](https://github.com/marcosbrandi/MusicHub/pull/4) and is not a current `master` capability. The exact current `master` reconciliation is recorded in the [project roadmap](docs/project-roadmap.md).
 
 The solution uses `.slnx` and contains these application projects under `src/`:
 
@@ -69,12 +69,12 @@ The initial MusicHub core is AI-independent and must not depend on AI-Gateway. O
 
 ## Project progress overview
 
-**Overall progress: 14.8% (4 / 27 active acceptance criteria).** Progress follows the equal-weight Completed (1), Partial (0.5), Pending (0) calculation. Open or Draft pull requests are not counted as integrated progress.
+**Overall progress: 20.4% (5.5 / 27 active acceptance criteria).** Progress follows the equal-weight Completed (1), Partial (0.5), Pending (0) calculation. Open or Draft pull requests are not counted as integrated progress.
 
 | Phase | Progress |
 |---|---:|
 | Foundation and architecture | 100.0% |
-| Discovery API and normalized contracts | 0.0% |
+| Discovery API and normalized contracts | 62.5% |
 | Provider registry and application grants | 0.0% |
 | Provider adapters | 0.0% |
 | Reusable consumer integration | 0.0% |
@@ -94,8 +94,9 @@ Follow the [build and run guide](docs/development/build-and-run.md) for developm
 - [Decision index](docs/decisions/README.md) — accepted and proposed project decisions.
 - [ADR-0001](docs/decisions/ADR-0001-initial-solution-architecture.md) — modular-monolith architecture and dependency rules.
 - [Foundation](docs/architecture/foundation.md) — product scope, system boundaries, provider integration and open decisions.
-- [Discovery API proposal](docs/architecture/discovery-api-proposal.md) — owner-approved initial contract and the Release search slice proposed in Draft PR #3.
+- [Discovery API contract](docs/architecture/discovery-api-proposal.md) — owner-approved contracts and the integrated Release search slice; Artist and Track search workflows remain planned.
 - [Auth-Gateway integration boundary](docs/architecture/auth-gateway-integration.md) — Other Providers responsibility split and security requirements.
+- [Provider Registry proposal](docs/architecture/provider-registry.md) — configuration-backed provider definitions, capabilities and application grants proposed in Draft PR #4.
 - [Accepted solution structure](docs/architecture/solution-structure-proposal.md) — project boundaries and repository layout.
 - [Project memory](PROJECT_MEMORY.md) — repository state, decisions and verified work; revalidate live GitHub state.
 - [Agent and contributor instructions](AGENTS.md) — repository workflow and engineering constraints.

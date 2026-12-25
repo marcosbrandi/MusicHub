@@ -1,11 +1,24 @@
 using Xunit;
 using MusicHub.Application.Discovery;
 using MusicHub.Contracts.Discovery;
+using MusicHub.Application.Providers;
 
 namespace MusicHub.Application.Tests;
 
 public sealed class ReleaseSearchTests
 {
+    [Fact]
+    public void RejectsDuplicateReleaseAdapterKeysIgnoringCase()
+    {
+        var first = new FakeProvider(new("catalog", "First"));
+        var second = new FakeProvider(new("CATALOG", "Second"));
+
+        var error = Assert.Throws<InvalidOperationException>(() =>
+            ReleaseSearchProviderIndex.Create([first, second]));
+
+        Assert.Contains("Duplicate release search adapter key", error.Message);
+    }
+
     [Fact]
     public async Task ReturnsEmptyResultsWhenConsumerHasNoEligibleProviders()
     {
@@ -179,12 +192,12 @@ public sealed class ReleaseSearchTests
 
     private static SearchReleasesHandler CreateHandler(
         IEnumerable<IReleaseSearchProvider> providers, IEnumerable<string> enabled) =>
-        new(providers, new FakeAccess(enabled), new FakeTokenProtector());
+        new(providers.Cast<IProviderCapabilityAdapter>(), new FakeAccess(enabled), new FakeTokenProtector());
 
     private sealed class FakeAccess(IEnumerable<string> enabled) : IConsumerProviderAccess
     {
         public Task<IReadOnlySet<string>> GetEnabledProviderKeysAsync(
-            string consumerId, CancellationToken cancellationToken) =>
+            string consumerId, string capability, CancellationToken cancellationToken) =>
             Task.FromResult<IReadOnlySet<string>>(new HashSet<string>(enabled, StringComparer.OrdinalIgnoreCase));
     }
 

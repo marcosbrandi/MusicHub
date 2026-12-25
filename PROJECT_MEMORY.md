@@ -3,7 +3,7 @@
 **Canonical repository:** https://github.com/marcosbrandi/MusicHub  
 **Default/canonical branch:** `master`  
 **Status:** Public repository; MIT-licensed; initial scaffold and documentation governance integrated; PR #23 post-merge GitHub Actions Restore/Build/Test passed; PR #24 is an open documentation follow-up; local Docker/Aspire validation pending  
-**Last reconciled:** 2026-12-24
+**Last reconciled:** 2026-12-25
 
 ## 1. Repository state
 
@@ -84,7 +84,7 @@ The initial architecture is a modular monolith. No project per provider, no sepa
 | Repository instructions | Initial `AGENTS.md` added |
 | Persistent project memory | Initialized and reconciled |
 | Solution and projects | Scaffolded |
-| API contracts/routes | Initial Discovery API contract approved; Release search slice implemented on open Draft PR #3, not integrated |
+| API contracts/routes | Initial Discovery API contract and Release search slice integrated into master; Artist and Track search slices remain pending |
 | Provider capability taxonomy | Open design |
 | Provider configuration schema | Open design |
 | Initial provider selection | Requires official API/terms validation |
@@ -109,8 +109,8 @@ Do not silently decide:
 
 ## 8. Next steps
 
-1. Complete the final readiness review of [Draft PR #3](https://github.com/marcosbrandi/MusicHub/pull/3); keep it Draft and integrate only after explicit owner authorization.
-2. Review provider registry/grant behavior in PR #4 and the persistence/admin design gate in PRs #5–#6.
+1. Complete the technical review of [Draft PR #4](https://github.com/marcosbrandi/MusicHub/pull/4), preserving its Draft state until the owner makes an integration decision.
+2. Review the persistence/admin design gate in PR #5 and the stacked EF model in PR #6; do not implement persistence before the design is approved.
 3. Design the separate boundary for application-level music API credentials and optional user-delegated music OAuth; current Auth-Gateway OIDC federation does not provide these generically.
 4. Validate official provider APIs and terms before selecting live integrations.
 5. Run local restore/build/test, then validate Docker + Aspire topology and API/Web endpoints.
@@ -118,7 +118,7 @@ Do not silently decide:
 ## 9. Current Discovery API design
 
 - The initial Discovery API contract was approved by the project owner on 2026-12-17 and is recorded in `docs/architecture/discovery-api-proposal.md`; it is no longer an unapproved proposal. The approved baseline uses provider-grouped outcomes, typed Artist/Release/Track contracts, provider-level statuses and sanitized errors, page size 20 (maximum 50), 15-minute opaque per-provider continuation tokens, generic HTTP 403 for explicitly requested unavailable providers, and HTTP 200 with an empty result collection when no providers are eligible.
-- The Release search vertical slice is implemented on the open Draft [PR #3](https://github.com/marcosbrandi/MusicHub/pull/3), branch `design/discovery-api-contract-review`. It includes typed contracts, Application orchestration, provider access, validation, provider-level outcomes, protected continuation tokens, closed-by-default consumer authentication and the Release search endpoint. It is not integrated into `master`.
+- The Release search vertical slice was implemented on [PR #3](https://github.com/marcosbrandi/MusicHub/pull/3), branch `design/discovery-api-contract-review`, and subsequently integrated into `master` at merge commit `51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`. It includes typed contracts, Application orchestration, provider access, validation, provider-level outcomes, protected continuation tokens, closed-by-default consumer authentication and the Release search endpoint.
 - Continuation requests query only providers represented by the supplied token map. Providers without a continuation token are not restarted; they are complete or not safely resumable for that continuation cycle. An empty token map is treated as an initial search.
 - The default provider-access implementation denies all providers. Consumer authentication remains closed by default until the reviewed Auth-Gateway consumer identity contract is available.
 - Artist and Track DTOs are defined, but their search use cases/endpoints are later slices. No provider has been selected and no live adapter is implemented.
@@ -233,8 +233,8 @@ This section supersedes the earlier proposal-status statements for PRs #11 and #
 - PR #22 is merged into `master` at exact commit `c905bf82027cb459d59b56591b3959204c745f99`.
 - PR #22 pre-merge CI run #51626182120 succeeded on exact head `f8445a28c8366818cd4f48a963da299d5540e1c4`; post-merge CI run #51626565902 succeeded on exact merge commit `c905bf82027cb459d59b56591b3959204c745f99`.
 - Canonical roadmap: `docs/project-roadmap.md`; progress baseline remains 4 Completed, 0 Partial, 23 Pending = 14.8%.
-- PRs #3–#6 remain open Draft proposals. Initial review findings are recorded on PR #3, #4 and #6; PR #5 remains the owner-approval gate for the stacked persistence implementation PR #6.
-- Next queued work: continue technical review of PR #3 and resolve its continuation-token test coverage, pagination semantics, upstream timeout handling, API-boundary tests and stale proposal-status documentation.
+- PR #3 is merged into `master` at `51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`; PRs #4–#6 remain open Draft proposals. Initial review findings for PR #4 and #6 remain tracked; PR #5 remains the owner-approval gate for the stacked persistence implementation PR #6.
+- Next queued work: complete the end-to-end technical review of PR #4, then revisit PR #5's persistence/admin design and PR #6's schema constraints after the owner reviews the design.
 - The CI evidence proves only the configured GitHub Actions Restore/Build/Test workflow. No local Docker/Aspire, live-provider, production authentication, database migration or production-readiness validation is claimed.
 - No Auth-Gateway or AI-Gateway repository was changed by PR #22 or this reconciliation.
 
@@ -242,8 +242,8 @@ This section supersedes the earlier proposal-status statements for PRs #11 and #
 ## Discovery API contract and implementation proposal — PR #3
 
 - The project owner approved the consolidated initial Discovery API contract recommendations on 2026-12-17. The approved baseline is recorded in `docs/architecture/discovery-api-proposal.md`: provider-grouped independent outcomes; typed Artist/Release/Track contracts; statuses succeeded, unsupported, rateLimited, temporarilyUnavailable and failed; sanitized provider errors; page size 20/50; opaque per-provider continuation tokens scoped to consumer, operation, normalized query/context and provider set with 15-minute expiry; generic HTTP 403 for explicitly requested unavailable providers; HTTP 200 with empty results when no providers are eligible; and provider detail lookup deferred from MVP.
-- The Release search vertical slice is proposed in [Draft PR #3](https://github.com/marcosbrandi/MusicHub/pull/3), branch `design/discovery-api-contract-review`. It adds the typed contracts, Application orchestration, Infrastructure Data Protection continuation tokens, deny-all provider-access default, closed-by-default consumer authentication boundary, Release search endpoint and Application tests.
-- These source changes are **not integrated into master**. No live provider adapter, provider credentials, production Auth-Gateway contract, provider grant registry, persistence, or AI-Gateway dependency is introduced. Artist and Track DTOs exist in the proposal but their use cases/endpoints remain later slices.
+- The Release search vertical slice was proposed in [PR #3](https://github.com/marcosbrandi/MusicHub/pull/3), branch `design/discovery-api-contract-review`, and later integrated into `master` at `51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`. It adds typed contracts, Application orchestration, Infrastructure Data Protection continuation tokens, deny-all provider-access default, closed-by-default consumer authentication boundary, the Release search endpoint and Application tests.
+- The integrated slice still has no live provider adapter, provider credentials, production Auth-Gateway contract, provider grant registry, persistence, or AI-Gateway dependency. Artist and Track DTOs exist, but their use cases/endpoints remain later slices.
 - Branch reconciliation was authorized on 2026-12-24. Before reconciliation, PR #3 head was `2b995c83a4f70cde83a307c0ee72d92f37a0884a`, current master was `38c23b500945dce9f4508b3d9cc665eada704466`, and merge base was `9b635d48691d01b3f58b5f672857c3e20d457d93`. The branch had 30 commits ahead and 41 behind. The reconciliation preserves the PR branch commits and current master history; it does not merge the PR.
 - The five initial technical review findings were remediated: Data Protection token tests, consistent `HasMore` semantics, upstream timeout cancellation classification, API-boundary tests for 401/403/400/200, and corrected proposal-status wording. Final review then found and fixed the independent-provider continuation restart defect; see the final-review correction section below.
 - Reconciliation commit: `981b893dea9b6a1fbf0ec7d98ec3e5b568a2ed9d`. Exact-head GitHub Actions CI run [#51632313156](https://github.com/marcosbrandi/MusicHub/actions/runs/51632313156) completed successfully (Restore, Build and Test). This validates the reconciled branch on GitHub-hosted CI only; no local Docker/Aspire, live-provider or production-readiness validation is claimed.
@@ -254,4 +254,79 @@ This section supersedes the earlier proposal-status statements for PRs #11 and #
 - Final review found and corrected a continuation bug: when a request supplied a continuation token for one provider, the handler also restarted providers with no token. It now invokes only providers represented by a non-empty continuation-token map; empty maps remain initial searches.
 - Regression test `ContinuesOnlyProvidersThatHaveContinuationTokens` verifies that a completed provider is not queried again while another provider advances.
 - Implementation/test commit: `5921270b82bf9945a9422bb6b074a8239b7c88d7`. The approved proposal and roadmap were updated to make the behavior explicit.
-- PR #3 remains Draft and unmerged; exact-head CI for the consolidated documentation and code changes is pending.
+- At the time of this historical entry, PR #3 remained Draft and unmerged. It was subsequently merged into `master` at `51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`; exact-SHA post-merge CI run #109 succeeded.
+
+
+## Provider Registry branch reconciliation — 2026-12-24
+
+- Draft PR #4 remains open and unmerged. Its source branch `design/provider-registry-foundation` was updated by merging the then-current `master` history; no rebase or force-push was used.
+- Reconciliation merge commit: `a6a21c72d600824afe6c90d3f36d5f82f5b27cf3`. Parents: prior PR #4 head `4d01b07036b053d066b0d062a71f1c4dc9310bab` and `master` `51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`; common ancestor `2b995c83a4f70cde83a307c0ee72d92f37a0884a`.
+- The reconciliation preserves current master implementation and its later Release-search correctness fixes, then reapplies the Provider Registry capability-scoped access integration and PR #4-only files.
+- README continues to classify PR #4 as proposed, not an integrated master capability. Roadmap progress is unchanged because the PR remains open/Draft.
+- The PR #4 review finding that effective provider availability must account for actually registered adapters remains an explicit technical review item; this reconciliation does not claim it is resolved.
+- Exact-head CI run #111 on `793e728fe06ac625bb1bced1eb7e51d20d4f7601` exposed a stale API test double implementing the pre-capability interface signature. The test double was corrected in commit `9dd2b7d0fa6ccab601bf4fd7dec9c66c810880ec`.
+- Exact-head GitHub Actions CI run #112 [succeeded](https://github.com/marcosbrandi/MusicHub/actions/runs/51664495704) on `9dd2b7d0fa6ccab601bf4fd7dec9c66c810880ec`: Restore, Build and Test all passed. The subsequent change to this memory record is documentation-only.
+- No local build, Docker/Aspire execution, live-provider validation or production readiness is claimed.
+
+
+## PR #4 runtime-adapter gate and identity review remediation — 2026-12-24
+
+- Review finding resolved in code/test commit `769e86f16bd52eaf2b149b1e41e77eb39ad8ddfa`: introduced the shared `IProviderCapabilityAdapter` runtime contract. The Provider Registry and Release search handler consume the same registered adapter collection; the registry intersects global enablement, declared capabilities, consumer grants and registered adapter capabilities.
+- A configured and granted provider without a matching runtime adapter is now omitted from `GET /api/v1/providers` and excluded from capability-scoped provider access. Release-search adapters expose `releases.search` through the shared capability contract.
+- Added regression tests for a configured/granted provider with no registered adapter and for a provider whose registered adapter implements only a subset of its configured capabilities.
+- The Provider Catalog endpoint now uses the shared `ConsumerIdentity.GetConsumerId` helper already used by Release search, eliminating duplicated claim resolution.
+- Exact-head GitHub Actions CI [run #115](https://github.com/marcosbrandi/MusicHub/actions/runs/51665358482) succeeded on `769e86f16bd52eaf2b149b1e41e77eb39ad8ddfa`: Restore, Build and Test all passed.
+- CI run #114 on the preceding implementation commit failed because test collection expressions could not initialize `IReadOnlySet<string>`; the test setup was corrected before run #115.
+- PR #4 remains open and Draft, unmerged and excluded from roadmap progress. No change was made to `master`.
+- No local Docker/Aspire, live-provider, Auth-Gateway integration or production-readiness validation is claimed.
+
+
+## PR #4 executable capability contract correction — 2026-12-24
+
+- Full review found that a generic `IProviderCapabilityAdapter` could declare `releases.search` without implementing the `IReleaseSearchProvider` contract consumed by `SearchReleasesHandler`. The registry could therefore advertise an operation that the handler could not execute.
+- `ConfiguredProviderRegistry.GetRegisteredCapabilities` now derives the currently implemented `releases.search` capability only from registered `IReleaseSearchProvider` adapters. A generic capability declaration alone is insufficient. Future capabilities must be connected to their corresponding executable Application provider contract before being advertised.
+- Added regression test `DoesNotAdvertiseReleaseSearchWhenOnlyGenericAdapterDeclaresTheCapability`; registry tests now use an executable fake Release-search adapter when verifying `releases.search`.
+- Updated `docs/architecture/provider-registry.md` to make the executable capability boundary explicit.
+- Code/test commit: `b3df87c978c9e1071af5fbd26fa93ffb0a518827`. Documentation commit and current PR head: `e74df450f20271d862444dd07057641896067485`.
+- Exact-head GitHub Actions CI [run #119](https://github.com/marcosbrandi/MusicHub/actions/runs/51666576264) succeeded on `e74df450f20271d862444dd07057641896067485`: Restore, Build and Test all passed.
+- PR #4 remains open and Draft, unmerged and excluded from roadmap progress. Its base is `master` at `51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`; the branch is 32 commits ahead and 0 behind. No change was made to `master`.
+- This remains a configuration-backed foundation: no live provider adapter is registered, provider/grant defaults remain empty, and consumer authentication remains closed by default. No local Docker/Aspire, live-provider, Auth-Gateway integration or production-readiness validation is claimed.
+
+
+## PR #3 post-merge reconciliation — 2026-12-24
+
+- PR #3 was merged into `master` at exact merge commit `51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`.
+- Required post-merge GitHub Actions CI [run #109](https://github.com/marcosbrandi/MusicHub/actions/runs/51645817177) succeeded on that exact merge SHA.
+- This supersedes earlier status statements in this memory that described PR #3 as open/Draft and unintegrated.
+- The current `README.md` and `docs/project-roadmap.md` still contain some pre-merge PR #3 proposal wording. This is a separate documentation-reconciliation item and is not being mixed into PR #4's provider-registry implementation scope.
+
+## PR #4 provider catalog API integration tests — 2026-12-24
+
+- Added `ProviderCatalogEndpointTests` for unauthenticated access (401), `client_id` consumer resolution, `NameIdentifier` fallback and authenticated principals without a consumer identity (401).
+- Exact-head GitHub Actions CI [run #121](https://github.com/marcosbrandi/MusicHub/actions/runs/51666844593) succeeded on `f24140c320ba7acd7fe8a11fc39b4527d4fff303`: Restore, Build and Test all passed.
+- Current PR #4 branch head at this validation: `f24140c320ba7acd7fe8a11fc39b4527d4fff303`; comparison against `master` `51192e3e71f466cdd2a7fc416a1b7a1f87d3510f` is 37 commits ahead and 0 behind.
+- PR #4 remains open and Draft, unmerged and excluded from roadmap progress. No change was made to `master`.
+- No local Docker/Aspire, live-provider, production Auth-Gateway, database migration or production-readiness validation is claimed.
+
+
+## PR #4 provider registry configuration validation hardening — 2026-12-24
+
+- Startup validation now rejects provider website URLs containing embedded user-info credentials, preventing credentials from being returned through the consumer-facing provider catalog.
+- Startup validation also returns an invalid result for null configuration roots, collections, entries and nested capability/grant collections instead of throwing null-reference exceptions during validation.
+- Added regression tests for embedded website credentials and malformed/null configuration structures.
+- Code/test commit: `e2f59a12b9278c24bf47ae58fab8c88fb8a4eb2d`; exact-head GitHub Actions CI [run #124](https://github.com/marcosbrandi/MusicHub/actions/runs/51667286506) succeeded: Restore, Build and Test.
+- Documentation commit and current PR #4 head: `8d286097262f85c71eb34350b5f311c9bd30bf9f`; exact-head GitHub Actions CI [run #125](https://github.com/marcosbrandi/MusicHub/actions/runs/51667451545) succeeded: Restore, Build and Test.
+- Current comparison against `master` `51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`: 41 commits ahead, 0 behind. PR #4 remains open and Draft; `master` was not modified.
+- No local Docker/Aspire, live-provider, production Auth-Gateway, database migration or production-readiness validation is claimed.
+
+
+## 2026-12-25 — Current governance and PR #4 branch handoff
+
+- Current shared governance baseline adopted by MusicHub: Repo-Governance v1.5.0, exact SHA `40defd73fb4fbb11e5aa0f53969fd5989dab745b`; adoption is recorded in `docs/governance/SHARED-GOVERNANCE.md` and validated on master.
+- Current master SHA: `3782b643de0628f1326ef2e9d52c25244577ca42`. This includes PR #27 v1.5.0 adoption, PR #28 adoption evidence reconciliation and PR #29 active-baseline synchronization.
+- PR #3 is integrated at `51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`; exact merge-SHA CI run #51645817177 succeeded. README and roadmap wording was corrected accordingly.
+- PR #4 remains open and Draft. Its branch `design/provider-registry-foundation` was synchronized with current master using merge commit `4b5cb14e22f0409b0ce7908eae29321c113862fe` (first parent previous PR #4 head `89ea2cdfc407e5761e7ca385048626f046b2c9bd`; second parent master `3782b643de0628f1326ef2e9d52c25244577ca42`). No rebase or force-push was used; master was not modified.
+- The first documentation-reconciled PR #4 head `e5740ac27346df6645d3dc9f80292fe2083a8b8f` passed exact-head CI [run #51719439900](https://github.com/marcosbrandi/MusicHub/actions/runs/51719439900) (Restore, Build and Test). Subsequent commits only update the roadmap and working-memory evidence; consult PR #4 and tracking issue #10 for the latest branch head and validation result. Earlier code/test CI run #125 also succeeded on `8d286097262f85c71eb34350b5f311c9bd30bf9f`.
+- The roadmap is recalculated to 5 Completed, 1 Partial and 21 Pending = 5.5/27 = 20.4%. Criterion 1.2 (Release search slice) is Completed from PR #3 exact-SHA evidence. Criterion 1.1 is Partial: normalized request/result contracts are integrated, while capability taxonomy remains in PR #4. PR #4 registry work is not integrated and is not counted Completed.
+- No local Docker/Aspire, PostgreSQL migration/runtime persistence, live-provider adapter, production Auth-Gateway contract or production-readiness validation is claimed.
+- Next action: finish technical/readiness review of PR #4, record any remaining findings, and keep it open/Draft until a separate owner readiness decision. Do not merge or delete its source branch without the required authorization and validated lifecycle.

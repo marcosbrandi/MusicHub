@@ -1,4 +1,5 @@
 using MusicHub.Contracts.Discovery;
+using MusicHub.Application.Providers;
 
 namespace MusicHub.Application.Discovery;
 
@@ -8,17 +9,37 @@ public sealed record ReleaseProviderSearchRequest(
     ReleaseSearchContext? Context,
     string? ContinuationToken);
 
-public interface IReleaseSearchProvider
+public interface IReleaseSearchProvider : IProviderCapabilityAdapter
 {
     ProviderReference Provider { get; }
+
+    string IProviderCapabilityAdapter.ProviderKey => Provider.Key;
+    IReadOnlySet<string> IProviderCapabilityAdapter.Capabilities => ProviderCapabilities.ReleaseSearchOnly;
+
     Task<ProviderSearchResult<ReleaseSearchResult>> SearchAsync(
         ReleaseProviderSearchRequest request, CancellationToken cancellationToken);
+}
+
+public static class ReleaseSearchProviderIndex
+{
+    public static IReadOnlyDictionary<string, IReleaseSearchProvider> Create(
+        IEnumerable<IProviderCapabilityAdapter> adapters)
+    {
+        var providers = new Dictionary<string, IReleaseSearchProvider>(StringComparer.OrdinalIgnoreCase);
+        foreach (var provider in adapters.OfType<IReleaseSearchProvider>())
+        {
+            if (!providers.TryAdd(provider.Provider.Key, provider))
+                throw new InvalidOperationException($"Duplicate release search adapter key: {provider.Provider.Key}.");
+        }
+
+        return providers;
+    }
 }
 
 public interface IConsumerProviderAccess
 {
     Task<IReadOnlySet<string>> GetEnabledProviderKeysAsync(
-        string consumerId, CancellationToken cancellationToken);
+        string consumerId, string capability, CancellationToken cancellationToken);
 }
 
 public interface IContinuationTokenProtector
@@ -37,7 +58,7 @@ public sealed class InvalidDiscoveryRequestException(string code, string message
 }
 
 public sealed class SearchReleasesHandler(
-    IEnumerable<IReleaseSearchProvider> providers,
+    IEnumerable<IProviderCapabilityAdapter> adapters,
     IConsumerProviderAccess access,
     IContinuationTokenProtector tokenProtector)
 {
@@ -74,8 +95,8 @@ public sealed class SearchReleasesHandler(
         if (pageSize is < 1 or > MaximumPageSize)
             throw new InvalidDiscoveryRequestException("invalid_page_size", $"Page size must be between 1 and {MaximumPageSize}.");
 
-        var allProviders = providers.ToDictionary(p => p.Provider.Key, StringComparer.OrdinalIgnoreCase);
-        var grantedKeys = await access.GetEnabledProviderKeysAsync(consumerId, cancellationToken);
+        var allProviders = ReleaseSearchProviderIndex.Create(adapters);
+        var grantedKeys = await access.GetEnabledProviderKeysAsync(consumerId, MusicHub.Application.Providers.ProviderCapabilities.ReleaseSearch, cancellationToken);
         var enabledKeys = new HashSet<string>(grantedKeys, StringComparer.OrdinalIgnoreCase);
         var effectiveKeys = enabledKeys.Where(allProviders.ContainsKey).Order(StringComparer.OrdinalIgnoreCase).ToArray();
 

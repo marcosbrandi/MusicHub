@@ -37,3 +37,11 @@ This file records significant completed milestones and corrections. Routine comm
 - Added regression test `ContinuesOnlyProvidersThatHaveContinuationTokens`, updated the approved pagination explanation, project roadmap and project memory.
 - Implementation/test commit: `5921270b82bf9945a9422bb6b074a8239b7c88d7`. Documentation reconciliation followed on the same Draft branch.
 - PR #3 remains open and Draft. The final consolidated head still requires exact-SHA Restore/Build/Test validation; no merge or progress credit is claimed.
+
+
+## 2026-12-25 — PR #4 branch synchronized with current master
+
+- The PR #4 branch `design/provider-registry-foundation` was 3 commits behind `master` after the v1.5.0 adoption documentation updates. It was synchronized using normal merge commit [`4b5cb14e22f0409b0ce7908eae29321c113862fe`](https://github.com/marcosbrandi/MusicHub/commit/4b5cb14e22f0409b0ce7908eae29321c113862fe), preserving the PR branch as first parent and current master `3782b643de0628f1326ef2e9d52c25244577ca42` as second parent. No rebase, force-push or master modification occurred.
+- The v1.5.0 shared-governance adoption record from master was preserved. PR #4 remains open and Draft.
+- Corrected the stale PR #3 proposal status: PR #3 is integrated at [`51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`](https://github.com/marcosbrandi/MusicHub/commit/51192e3e71f466cdd2a7fc416a1b7a1f87d3510f), with exact-merge-SHA CI [run #51645817177](https://github.com/marcosbrandi/MusicHub/actions/runs/51645817177) successful.
+- Roadmap progress is corrected to 5 Completed, 1 Partial and 21 Pending = 20.4%; only the integrated Release search criterion is counted Completed. The remaining capability taxonomy work is identified as Partial and linked to PR #4.
