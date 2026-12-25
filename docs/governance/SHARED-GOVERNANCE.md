@@ -1,10 +1,10 @@
 # Shared Governance Adoption
 
-**Status:** Adopted and validated (v1.3.0).  
+**Status:** Adopted and validated (v1.5.0).  
 **Adoption date:** 2026-12-23  
 **Governance repository:** https://github.com/marcosbrandi/Repo-Governance  
-**Published release alias:** `v1.3.0`  
-**Authoritative governance commit:** `6658389af2e8bab1068c8750d64e3de2bc73277e`
+**Published release alias:** `v1.5.0`  
+**Authoritative governance commit:** `40defd73fb4fbb11e5aa0f53969fd5989dab745b`
 
 ## v1.3.0 adoption evidence
 
@@ -13,20 +13,31 @@
 - Post-merge validation: [CI workflow run #51427985482](https://github.com/marcosbrandi/MusicHub/actions/runs/51427985482) succeeded on the exact merge commit SHA above.
 - Automated source-branch cleanup: [workflow run #51428161488](https://github.com/marcosbrandi/MusicHub/actions/runs/51428161488) succeeded; a subsequent branch lookup confirmed that the adoption source branch is absent.
 
+## Adopted v1.5.0 baseline
+
+- **Adopted release:** [`v1.5.0`](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.5.0).
+- **Authoritative governance commit:** [`40defd73fb4fbb11e5aa0f53969fd5989dab745b`](https://github.com/marcosbrandi/Repo-Governance/commit/40defd73fb4fbb11e5aa0f53969fd5989dab745b).
+- **Normative requirement:** [Decision 0007 — Verify GitHub workflow event identity](https://github.com/marcosbrandi/Repo-Governance/blob/40defd73fb4fbb11e5aa0f53969fd5989dab745b/docs/decisions/0007-github-workflow-event-identity.md), incorporated into [Normative Process Verification](https://github.com/marcosbrandi/Repo-Governance/blob/40defd73fb4fbb11e5aa0f53969fd5989dab745b/docs/governance/PROCESS-VERIFICATION.md).
+- **Adoption PR:** this repository's baseline-adoption PR has been merged into `master`.
+- **Merge commit:** `7588375a4b0b85348239054c10a4291101f9c5d3`.
+- **Exact-merge-SHA validation:** [workflow run #51717005648](https://github.com/marcosbrandi/MusicHub/actions/runs/51717005648) completed successfully against the merge commit above.
+- **Source-branch cleanup:** [workflow run #51717100696](https://github.com/marcosbrandi/MusicHub/actions/runs/51717100696) completed successfully; the adoption source branch was confirmed absent.
+- **Status:** adopted and validated. This repository now records Repo-Governance v1.5.0 as its shared-process baseline.
+
 ## Applicable shared documents
 
 All references below are pinned to the exact adopted governance commit:
 
-- [Repository adoption policy](https://github.com/marcosbrandi/Repo-Governance/blob/6658389af2e8bab1068c8750d64e3de2bc73277e/docs/adoption/REPOSITORY-ADOPTION.md)
-- [Shared roadmap-maintenance process](https://github.com/marcosbrandi/Repo-Governance/blob/6658389af2e8bab1068c8750d64e3de2bc73277e/docs/governance/ROADMAP-MAINTENANCE.md)
-- [Branch lifecycle](https://github.com/marcosbrandi/Repo-Governance/blob/6658389af2e8bab1068c8750d64e3de2bc73277e/docs/governance/BRANCH-LIFECYCLE.md)
-- [Normative process verification](https://github.com/marcosbrandi/Repo-Governance/blob/6658389af2e8bab1068c8750d64e3de2bc73277e/docs/governance/PROCESS-VERIFICATION.md)
-- [Versioning and publication policy](https://github.com/marcosbrandi/Repo-Governance/blob/6658389af2e8bab1068c8750d64e3de2bc73277e/docs/governance/VERSIONING.md)
+- [Repository adoption policy](https://github.com/marcosbrandi/Repo-Governance/blob/40defd73fb4fbb11e5aa0f53969fd5989dab745b/docs/adoption/REPOSITORY-ADOPTION.md)
+- [Shared roadmap-maintenance process](https://github.com/marcosbrandi/Repo-Governance/blob/40defd73fb4fbb11e5aa0f53969fd5989dab745b/docs/governance/ROADMAP-MAINTENANCE.md)
+- [Branch lifecycle](https://github.com/marcosbrandi/Repo-Governance/blob/40defd73fb4fbb11e5aa0f53969fd5989dab745b/docs/governance/BRANCH-LIFECYCLE.md)
+- [Normative process verification](https://github.com/marcosbrandi/Repo-Governance/blob/40defd73fb4fbb11e5aa0f53969fd5989dab745b/docs/governance/PROCESS-VERIFICATION.md)
+- [Versioning and publication policy](https://github.com/marcosbrandi/Repo-Governance/blob/40defd73fb4fbb11e5aa0f53969fd5989dab745b/docs/governance/VERSIONING.md)
 
-- [Roadmap-to-codebase reconciliation](https://github.com/marcosbrandi/Repo-Governance/blob/6658389af2e8bab1068c8750d64e3de2bc73277e/docs/governance/ROADMAP-CODEBASE-RECONCILIATION.md)
-- [Project documentation standard](https://github.com/marcosbrandi/Repo-Governance/blob/6658389af2e8bab1068c8750d64e3de2bc73277e/docs/governance/PROJECT-DOCUMENTATION-STANDARD.md)
-- [Documentation synchronization](https://github.com/marcosbrandi/Repo-Governance/blob/6658389af2e8bab1068c8750d64e3de2bc73277e/docs/governance/DOCUMENTATION-SYNC.md)
-- [Documentation validation](https://github.com/marcosbrandi/Repo-Governance/blob/6658389af2e8bab1068c8750d64e3de2bc73277e/docs/governance/DOCUMENTATION-VALIDATION.md)
+- [Roadmap-to-codebase reconciliation](https://github.com/marcosbrandi/Repo-Governance/blob/40defd73fb4fbb11e5aa0f53969fd5989dab745b/docs/governance/ROADMAP-CODEBASE-RECONCILIATION.md)
+- [Project documentation standard](https://github.com/marcosbrandi/Repo-Governance/blob/40defd73fb4fbb11e5aa0f53969fd5989dab745b/docs/governance/PROJECT-DOCUMENTATION-STANDARD.md)
+- [Documentation synchronization](https://github.com/marcosbrandi/Repo-Governance/blob/40defd73fb4fbb11e5aa0f53969fd5989dab745b/docs/governance/DOCUMENTATION-SYNC.md)
+- [Documentation validation](https://github.com/marcosbrandi/Repo-Governance/blob/40defd73fb4fbb11e5aa0f53969fd5989dab745b/docs/governance/DOCUMENTATION-VALIDATION.md)
 
 ## Project-owned artifact mapping
 
@@ -41,7 +52,7 @@ The canonical roadmap and supporting history/decision indexes are maintained at 
 
 ## Adoption boundaries
 
-This repository explicitly adopted the v1.3.0 baseline through the project-owned adoption pull request recorded below. The adoption is integrated into `master` and passed the required post-merge validation against the exact merge commit SHA. This repository retains ownership of its product scope, architecture, technical standards, priorities, estimates, acceptance criteria, issues, release decisions and delivery history.
+This repository explicitly adopted the v1.5.0 baseline through the project-owned adoption pull request recorded above. The adoption is integrated into `master` and passed the required post-merge validation against the exact merge commit SHA. This repository retains ownership of its product scope, architecture, technical standards, priorities, estimates, acceptance criteria, issues, release decisions and delivery history.
 
 The shared process requires the project to keep its own detailed roadmap, concise README summary and tracking issue synchronized; distinguish proposed, in-progress, integrated and validated work; and record exact branch/SHA, PR, exact-SHA CI and validation evidence for completed activities.
 
