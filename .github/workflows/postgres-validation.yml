@@ -1,0 +1,43 @@
+name: PostgreSQL validation
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: musichub
+          POSTGRES_PASSWORD: musichub
+          POSTGRES_DB: musichub_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U musichub -d musichub_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      ConnectionStrings__MusicHub: Host=localhost;Port=5432;Database=musichub_test;Username=musichub;Password=musichub
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.101
+      - name: Verify environment
+        run: |
+          dotnet --info
+          pg_isready -h localhost -p 5432 -U musichub -d musichub_test
+      - name: Restore
+        run: dotnet restore MusicHub.slnx
+      - name: Build
+        run: dotnet build MusicHub.slnx --no-restore --configuration Release
+      - name: Test
+        run: dotnet test MusicHub.slnx --no-build --configuration Release
