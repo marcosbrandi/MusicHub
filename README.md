@@ -17,7 +17,7 @@ Rockpedia owns its canonical Artist, Title, Release, Song and track catalog, and
 
 ## Current capabilities
 
-The repository contains the initial solution scaffold, development shell, AppHost, test-project scaffold, project documentation and GitHub Actions restore/build/test validation. The approved Discovery API contracts and the first Release search vertical slice are integrated into `master` at [`51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`](https://github.com/marcosbrandi/MusicHub/commit/51192e3e71f466cdd2a7fc416a1b7a1f87d3510f), with exact-merge-SHA CI [run #51645817177](https://github.com/marcosbrandi/MusicHub/actions/runs/51645817177) succeeding. The configuration-backed Provider Registry foundation remains proposed in [Draft PR #4](https://github.com/marcosbrandi/MusicHub/pull/4) and is not a current `master` capability. The exact current `master` reconciliation is recorded in the [project roadmap](docs/project-roadmap.md).
+The repository contains the initial solution scaffold, development shell, AppHost, test-project scaffold, project documentation and GitHub Actions restore/build/test validation. The approved Discovery API contracts and Release search vertical slice are integrated in `master` at [`51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`](https://github.com/marcosbrandi/MusicHub/commit/51192e3e71f466cdd2a7fc416a1b7a1f87d3510f). The configuration-backed Provider Registry foundation is integrated at [`fb6bfdb0fa009855cebebf386c322161ebb3f6da`](https://github.com/marcosbrandi/MusicHub/commit/fb6bfdb0fa009855cebebf386c322161ebb3f6da), with exact-merge-SHA GitHub Actions CI [run #51794808712](https://github.com/marcosbrandi/MusicHub/actions/runs/51794808712) succeeding. The roadmap records the exact implementation SHA and validation evidence.
 
 The solution uses `.slnx` and contains these application projects under `src/`:
 
@@ -33,12 +33,12 @@ The solution uses `.slnx` and contains these application projects under `src/`:
 
 The test projects are under `tests/`. See the [accepted solution structure](docs/architecture/solution-structure-proposal.md) and [ADR-0001](docs/decisions/ADR-0001-initial-solution-architecture.md).
 
-The following are not delivered capabilities: complete Discovery API workflows, provider registry/persistence, live provider adapters, Auth-Gateway integration, consumer-facing discovery workflows and production hosting. CI success does not prove local Docker + Aspire execution, live-provider behavior or production readiness.
+The following are not delivered capabilities: Artist and Track search workflows, PostgreSQL registry persistence and administration, live provider adapters, production Auth-Gateway integration, consumer-facing discovery workflows and production hosting. CI success does not prove local Docker + Aspire execution, live-provider behavior or production readiness.
 
 ## Planned direction
 
 - Deliver normalized Artist, Release and Track discovery contracts and deterministic search/detail use cases.
-- Add a provider registry, capability model, application-level grants and PostgreSQL-backed administration.
+- Extend the integrated configuration-backed provider registry with PostgreSQL persistence, capability administration and application-level grant management.
 - Implement provider adapters only after official API availability, terms, quotas and access requirements are validated.
 - Provide reusable .NET client and Blazor/MudBlazor components for consumer applications.
 - Integrate with Auth-Gateway's future generic **Other Providers** capability while keeping application credentials separate from user-delegated provider accounts.
@@ -69,13 +69,13 @@ The initial MusicHub core is AI-independent and must not depend on AI-Gateway. O
 
 ## Project progress overview
 
-**Overall progress: 20.4% (5.5 / 27 active acceptance criteria).** Progress follows the equal-weight Completed (1), Partial (0.5), Pending (0) calculation. Open or Draft pull requests are not counted as integrated progress.
+**Overall progress: 29.6% (8 / 27 active acceptance criteria).** Eight criteria are Completed and nineteen are Pending. Progress follows the equal-weight Completed (1), Partial (0.5), Pending (0) calculation. Open or Draft pull requests are not counted as integrated progress.
 
 | Phase | Progress |
 |---|---:|
 | Foundation and architecture | 100.0% |
-| Discovery API and normalized contracts | 62.5% |
-| Provider registry and application grants | 0.0% |
+| Discovery API and normalized contracts | 50.0% |
+| Provider registry and application grants | 50.0% |
 | Provider adapters | 0.0% |
 | Reusable consumer integration | 0.0% |
 | Auth-Gateway integration | 0.0% |
@@ -96,7 +96,8 @@ Follow the [build and run guide](docs/development/build-and-run.md) for developm
 - [Foundation](docs/architecture/foundation.md) — product scope, system boundaries, provider integration and open decisions.
 - [Discovery API contract](docs/architecture/discovery-api-proposal.md) — owner-approved contracts and the integrated Release search slice; Artist and Track search workflows remain planned.
 - [Auth-Gateway integration boundary](docs/architecture/auth-gateway-integration.md) — Other Providers responsibility split and security requirements.
-- [Provider Registry proposal](docs/architecture/provider-registry.md) — configuration-backed provider definitions, capabilities and application grants proposed in Draft PR #4.
+- [Provider Registry](docs/architecture/provider-registry.md) — integrated configuration-backed provider definitions, executable capabilities and application grants.
+- [Provider Registry persistence/admin design](docs/architecture/provider-registry-persistence-admin.md) — owner-approved logical model for PostgreSQL persistence, authorization boundaries, append-only audit and controlled cutover; implementation remains pending.
 - [Accepted solution structure](docs/architecture/solution-structure-proposal.md) — project boundaries and repository layout.
 - [Project memory](PROJECT_MEMORY.md) — repository state, decisions and verified work; revalidate live GitHub state.
 - [Agent and contributor instructions](AGENTS.md) — repository workflow and engineering constraints.
