@@ -63,8 +63,7 @@ public sealed class ConfiguredProviderRegistry(
     }
 
     private Dictionary<string, HashSet<string>> GetRegisteredCapabilities() =>
-        adapters
-            .OfType<IReleaseSearchProvider>()
+        ReleaseSearchProviderIndex.Create(adapters).Values
             .GroupBy(adapter => adapter.Provider.Key, StringComparer.OrdinalIgnoreCase)
             .ToDictionary(
                 group => group.Key,

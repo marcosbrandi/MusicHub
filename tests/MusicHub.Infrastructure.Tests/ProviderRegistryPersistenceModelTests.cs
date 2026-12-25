@@ -143,6 +143,20 @@ public sealed class ProviderRegistryPersistenceModelTests
         Assert.Contains("provider_key = lower(provider_key)", check.Sql);
     }
 
+    [Fact]
+    public void Model_MapsRequiredProviderAndGrantActorMetadata()
+    {
+        var model = CreateModel();
+        foreach (var type in new[] { typeof(ProviderDefinitionEntity), typeof(ApplicationProviderGrantEntity) })
+        {
+            var entity = model.FindEntityType(type)!;
+            Assert.False(entity.FindProperty("CreatedBy")!.IsNullable);
+            Assert.False(entity.FindProperty("UpdatedBy")!.IsNullable);
+            Assert.Equal(300, entity.FindProperty("CreatedBy")!.GetMaxLength());
+            Assert.Equal(300, entity.FindProperty("UpdatedBy")!.GetMaxLength());
+        }
+    }
+
     private static IModel CreateModel()
     {
         var options = new DbContextOptionsBuilder<MusicHubDbContext>()

@@ -16,6 +16,8 @@ public sealed class ProviderDefinitionEntity
     public bool IsEnabled { get; set; }
     public DateTimeOffset CreatedAt { get; set; }
     public DateTimeOffset UpdatedAt { get; set; }
+    public string CreatedBy { get; set; } = string.Empty;
+    public string UpdatedBy { get; set; } = string.Empty;
     public long Version { get; set; }
     public List<ProviderCapabilityEntity> Capabilities { get; set; } = [];
     public List<ApplicationProviderGrantEntity> Grants { get; set; } = [];
@@ -62,6 +64,8 @@ public sealed class ApplicationProviderGrantEntity
     public DateTimeOffset CreatedAt { get; set; }
     public DateTimeOffset UpdatedAt { get; set; }
     public DateTimeOffset? RevokedAt { get; set; }
+    public string CreatedBy { get; set; } = string.Empty;
+    public string UpdatedBy { get; set; } = string.Empty;
     public long Version { get; set; }
     public ConsumerApplicationEntity ConsumerApplication { get; set; } = null!;
     public ProviderDefinitionEntity Provider { get; set; } = null!;

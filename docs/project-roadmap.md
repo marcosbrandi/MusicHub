@@ -1,9 +1,9 @@
 # MusicHub — Project Roadmap
 
 **Status:** Active project roadmap; reconciled against the authoritative implementation branch.  
-**Last reconciliation:** 2026-12-24  
+**Last reconciliation:** 2026-12-25  
 **Implementation branch:** `master`  
-**Implementation SHA:** [`51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`](https://github.com/marcosbrandi/MusicHub/commit/51192e3e71f466cdd2a7fc416a1b7a1f87d3510f)  
+**Implementation SHA:** [`fb6bfdb0fa009855cebebf386c322161ebb3f6da`](https://github.com/marcosbrandi/MusicHub/commit/fb6bfdb0fa009855cebebf386c322161ebb3f6da)  
 **Tracking issue:** [#10 — Project roadmap and progress tracking](https://github.com/marcosbrandi/MusicHub/issues/10)
 
 ## Purpose and ownership
@@ -14,7 +14,7 @@ MusicHub owns this roadmap, its priorities, acceptance criteria and delivery dec
 
 ## Progress calculation
 
-Progress follows the adopted [Repo-Governance v1.3.0 project documentation standard](https://github.com/marcosbrandi/Repo-Governance/blob/6658389af2e8bab1068c8750d64e3de2bc73277e/docs/governance/PROJECT-DOCUMENTATION-STANDARD.md):
+Progress follows the adopted [Repo-Governance v1.5.0 project documentation standard](https://github.com/marcosbrandi/Repo-Governance/blob/40defd73fb4fbb11e5aa0f53969fd5989dab745b/docs/governance/PROJECT-DOCUMENTATION-STANDARD.md):
 
 - **Completed — 1 point:** integrated into the authoritative implementation branch and passed the criterion's required validation.
 - **Partial — 0.5 point:** a measurable part is demonstrated, but the full criterion is not satisfied; evidence and remaining work must be stated.
@@ -23,20 +23,20 @@ Progress follows the adopted [Repo-Governance v1.3.0 project documentation stand
 - Every active criterion has equal weight. Overall progress is calculated directly across all active criteria, not by averaging phase percentages.
 - A Draft/open PR is not integrated work. It may count as Partial only when a measurable part of a criterion is demonstrated and its branch/PR evidence is explicit.
 
-**Current result: 4 / 27 = 14.8%.** Four criteria are Completed; no criterion is currently counted as Partial; twenty-three are Pending. Percentages measure completion of these acceptance criteria only, not code quality, production readiness or schedule.
+**Current result: 8 / 27 = 29.6%.** Eight criteria are Completed, none are Partial and nineteen are Pending. The approved capability taxonomy and configuration-backed provider registry are now integrated and validated. Percentages measure completion of these acceptance criteria only, not code quality, production readiness or schedule.
 
 ## Progress overview
 
 | Phase | Completed | Partial | Pending | Progress |
 |---|---:|---:|---:|---:|
 | 0 — Foundation and architecture | 4 | 0 | 0 | 100.0% |
-| 1 — Discovery API and normalized contracts | 0 | 0 | 4 | 0.0% |
-| 2 — Provider registry and application grants | 0 | 0 | 4 | 0.0% |
+| 1 — Discovery API and normalized contracts | 2 | 0 | 2 | 50.0% |
+| 2 — Provider registry and application grants | 2 | 0 | 2 | 50.0% |
 | 3 — Provider adapters | 0 | 0 | 4 | 0.0% |
 | 4 — Reusable consumer integration | 0 | 0 | 4 | 0.0% |
 | 5 — Auth-Gateway integration | 0 | 0 | 3 | 0.0% |
 | 6 — Runtime, security and production operations | 0 | 0 | 4 | 0.0% |
-| **Overall** | **4** | **0** | **23** | **14.8% (4 / 27)** |
+| **Overall** | **8** | **0** | **19** | **29.6% (8 / 27)** |
 
 ## Phase 0 — Foundation and architecture
 
@@ -53,8 +53,8 @@ Progress follows the adopted [Repo-Governance v1.3.0 project documentation stand
 
 **Goal:** Deliver a stable, versioned and deterministic Discovery API with provider-specific outcomes.
 
-- [ ] **1.1** Integrate and validate the approved Artist, Release and Track request/result contracts and capability semantics.
-- [ ] **1.2** Integrate the Release search vertical slice, including provider-grouped outcomes, validation, provider availability and protected continuation tokens.
+- [x] **1.1** Integrate and validate the approved Artist, Release and Track request/result contracts and capability semantics. Evidence: [`SearchContracts.cs`](../src/MusicHub.Contracts/Discovery/SearchContracts.cs), the integrated capability taxonomy and executable adapter mapping in [`ProviderRegistry`](architecture/provider-registry.md), and exact-merge-SHA CI [run #51794808712](https://github.com/marcosbrandi/MusicHub/actions/runs/51794808712).
+- [x] **1.2** Integrate the Release search vertical slice, including provider-grouped outcomes, validation, provider availability and protected continuation tokens. Evidence: [PR #3 merge](https://github.com/marcosbrandi/MusicHub/commit/51192e3e71f466cdd2a7fc416a1b7a1f87d3510f) and exact-merge-SHA [CI run #51645817177](https://github.com/marcosbrandi/MusicHub/actions/runs/51645817177) succeeded. The integrated slice includes authenticated API handling, consumer-scoped provider access, normalized provider outcomes and protected per-provider continuation tokens.
 - [ ] **1.3** Deliver Artist and Track search slices with consistent pagination and provider-level failure isolation.
 - [ ] **1.4** Publish and verify OpenAPI, API compatibility and contract/integration tests.
 
@@ -62,9 +62,9 @@ Progress follows the adopted [Repo-Governance v1.3.0 project documentation stand
 
 **Goal:** Manage provider definitions, capabilities and consumer-specific grants safely.
 
-- [ ] **2.1** Approve and implement the provider capability taxonomy and registry configuration model.
-- [ ] **2.2** Integrate configuration-backed provider definitions and application grants with fail-closed eligibility.
-- [ ] **2.3** Deliver PostgreSQL persistence, migrations, concurrency and lifecycle behavior for the registry, including a partial unique constraint that allows a replacement grant only after the previous grant is revoked.
+- [x] **2.1** Approve and implement the provider capability taxonomy and configuration-backed registry model. Evidence: [`ProviderRegistry`](architecture/provider-registry.md), capability constants and startup configuration validation integrated by [PR #4](https://github.com/marcosbrandi/MusicHub/pull/4); exact-merge-SHA CI [run #51794808712](https://github.com/marcosbrandi/MusicHub/actions/runs/51794808712) succeeded.
+- [x] **2.2** Integrate configuration-backed provider definitions and application grants with fail-closed eligibility. Evidence: authenticated `GET /api/v1/providers`, consumer-scoped grants, executable adapter intersection, and regression/API tests in PR #4; exact-merge-SHA CI [run #51794808712](https://github.com/marcosbrandi/MusicHub/actions/runs/51794808712) succeeded.
+- [ ] **2.3** Deliver PostgreSQL persistence, migrations, concurrency and lifecycle behavior for the registry, including a partial unique index on `(ConsumerApplicationId, ProviderDefinitionId)` for non-revoked grants so revoked history is retained while a replacement grant can be issued.
 - [ ] **2.4** Deliver authorized provider administration, auditing and operational diagnostics without storing provider secrets in registry records.
 
 ## Phase 3 — Provider adapters
@@ -104,22 +104,20 @@ Progress follows the adopted [Repo-Governance v1.3.0 project documentation stand
 
 ## Current proposals and dependencies
 
-The following proposals are open Draft work and are **not integrated or counted in the progress calculation**:
+The following PRs remain open Draft proposals and are **not integrated or counted as Completed**:
 
-- [PR #4 — Provider registry and application grants](https://github.com/marcosbrandi/MusicHub/pull/4), branch `design/provider-registry-foundation`, head `89ea2cdfc407e5761e7ca385048626f046b2c9bd`. Its exact-head GitHub Actions CI [run #126](https://github.com/marcosbrandi/MusicHub/actions/runs/51667635688) succeeded (Restore, Build and Test).
-- [PR #5 — Persistent registry administration design](https://github.com/marcosbrandi/MusicHub/pull/5), branch `design/provider-registry-persistence-admin`, head `cb835c528810dff8eaa1b7117d4eb59055abf3a2`. Its logical model is owner-approved and remains Draft/documentation-only. It requires terminal grant revocation and a partial unique index over application/provider for non-revoked grants, preserving revoked history while permitting a replacement grant. No schema, migration, persistence implementation, admin endpoint or UI is delivered.
-- [PR #6 — PostgreSQL provider registry EF model](https://github.com/marcosbrandi/MusicHub/pull/6), branch `feature/provider-registry-postgres`, head `a84f42397f018821f3c5b5100a6839a689f553ff` (38 commits ahead, 0 behind PR #5). It remains Draft. The EF model maps the non-revoked partial unique index and an Infrastructure model test asserts the exact filter. Exact-head CI [run #51676903737](https://github.com/marcosbrandi/MusicHub/actions/runs/51676903737) is pending; no success is claimed yet. No migration, PostgreSQL integration test or runtime grant command is implemented.
-
-[PR #3 — Discovery contract and Release search](https://github.com/marcosbrandi/MusicHub/pull/3) was merged into `master` at `51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`; exact-merge-SHA post-merge CI [run #109](https://github.com/marcosbrandi/MusicHub/actions/runs/51645817177) succeeded. Its integrated work is reflected in the implementation branch, but the broader Discovery API phase remains pending.
+- [PR #5 — Persistent registry administration design](https://github.com/marcosbrandi/MusicHub/pull/5), branch `design/provider-registry-persistence-admin`, retargeted to `master` and reconciled by normal merge commit `1c99cdf5e65426d796faede580495275e6be0958`. Exact-head CI [run #51795726255](https://github.com/marcosbrandi/MusicHub/actions/runs/51795726255) succeeded on checkpoint head `08fce7540961df0fb83c7c71151ab3bc32485e2d`. The owner-approved logical model remains documentation-only; no schema, migration, persistence implementation, admin endpoint or UI is delivered.
+- [PR #6 — PostgreSQL provider registry EF model](https://github.com/marcosbrandi/MusicHub/pull/6), branch `feature/provider-registry-postgres`, is being reconciled with the current PR #5 design baseline. It remains Draft; exact-head validation and review are required before integration.
+- [PR #25 — PostgreSQL migration and audit security specification](https://github.com/marcosbrandi/MusicHub/pull/25), branch `design/postgres-migrations-audit-spec`, head `3601382d15daae406170b7e459eb18f395343a2d`. It remains Draft and documentation-only.
 
 Auth-Gateway and Rockpedia integration remain dependent on independently reviewed contracts and validation in their owning repositories. No external provider has been selected for live integration.
 
 ## Current queue
 
-1. Complete the owner readiness review of PR #4; keep it Draft until an explicit readiness decision.
-2. Keep PR #5 Draft while its owner-approved logical model is reviewed against the reconciled PR #4 base and its documentation/CI evidence is refreshed.
-3. Complete exact-head validation and technical re-review of PR #6, including the partial unique index that allows replacement only after terminal revocation.
-4. Keep migration, actual PostgreSQL privilege/integration tests, terminal-transition command enforcement, concurrency write paths and runtime cutover as separate future gates; do not infer their completion from EF model tests.
+1. Complete the technical review of the owner-approved PR #5 persistence/admin design and validate its exact branch head; keep it Draft until readiness is established.
+2. Re-review PR #6 against PR #5's approved composite-FK, identity-binding, grant-lifecycle, audit-privilege and configuration-cutover requirements.
+3. Resolve any PR #6 model gaps and validate its exact branch head before considering implementation approval; do not merge it by implication from PR #5 design approval.
+4. Review PR #25's migration/audit security specification and keep migrations, roles, triggers and runtime cutover out of scope until separately approved.
 5. Validate official provider APIs and terms, then select the first adapter.
 6. Coordinate the Auth-Gateway Other Providers contract without changing Auth-Gateway's independent workflow.
 7. Build the reusable client/Blazor integration and later the Rockpedia consumer workflow.
@@ -178,12 +176,31 @@ Auth-Gateway and Rockpedia integration remain dependent on independently reviewe
 - Final exact-head Restore/Build/Test validation is pending. PR #3 remains Draft, unmerged and excluded from progress. The tracking issue and PR description will be synchronized after exact-head validation.
 
 
-## Reconciliation record — 2026-12-24 provider registry design review
+## Reconciliation record — 2026-12-25 branch synchronization and PR #3 integration correction
 
-- Authoritative implementation ref: `master`, exact SHA [`51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`](https://github.com/marcosbrandi/MusicHub/commit/51192e3e71f466cdd2a7fc416a1b7a1f87d3510f).
-- PR #3 is integrated at this exact merge commit; required post-merge CI [run #51645817177](https://github.com/marcosbrandi/MusicHub/actions/runs/51645817177) succeeded on the exact SHA.
-- PR #4 current head `89ea2cdfc407e5761e7ca385048626f046b2c9bd` passed exact-head CI [run #51667635688](https://github.com/marcosbrandi/MusicHub/actions/runs/51667635688). PR #4 remains Draft and unmerged.
-- PR #5's stacked branch was reconciled by merge commit [`d6659a173d35958c2775a3e16336be1e00a65ce6`](https://github.com/marcosbrandi/MusicHub/commit/d6659a173d35958c2775a3e16336be1e00a65ce6), with prior PR #5 head `baff3505aef11a5a1d1dd92e598cf74ba49eed19` as first parent and current PR #4 head `89ea2cdfc407e5761e7ca385048626f046b2c9bd` as second parent. PR #5 remains Draft; this did not merge PR #4 or change `master`.
-- The owner approved the PR #5 logical ownership boundary, composite grant-capability foreign keys, explicit issuer/application identity bindings, database-enforced append-only audit, and PostgreSQL as the sole runtime authority after controlled cutover. See [persistence/admin design](architecture/provider-registry-persistence-admin.md).
-- The progress baseline remains 4 Completed, 0 Partial and 23 Pending = 14.8%. Design approval and open Draft PRs do not count as integrated implementation.
-- No PR #5 CI success, PostgreSQL migration, runtime persistence, Auth-Gateway integration, local Docker/Aspire execution or production readiness is claimed by this design review.
+- Authoritative implementation ref: `master`, exact SHA [`3782b643de0628f1326ef2e9d52c25244577ca42`](https://github.com/marcosbrandi/MusicHub/commit/3782b643de0628f1326ef2e9d52c25244577ca42). This includes the validated Repo-Governance v1.5.0 adoption documentation update.
+- PR #3 was already merged into `master` at [`51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`](https://github.com/marcosbrandi/MusicHub/commit/51192e3e71f466cdd2a7fc416a1b7a1f87d3510f); exact-merge-SHA CI [run #51645817177](https://github.com/marcosbrandi/MusicHub/actions/runs/51645817177) succeeded. The earlier proposal-only wording is corrected above.
+- PR #4 branch `design/provider-registry-foundation` was synchronized with current `master` using a normal two-parent merge commit [`4b5cb14e22f0409b0ce7908eae29321c113862fe`](https://github.com/marcosbrandi/MusicHub/commit/4b5cb14e22f0409b0ce7908eae29321c113862fe), with the previous PR #4 head as first parent and current master `3782b643de0628f1326ef2e9d52c25244577ca42` as second parent. The v1.5.0 shared-governance adoption record was retained from master. No rebase, force-push or master modification occurred.
+- The documentation-reconciled PR #4 head [`e5740ac27346df6645d3dc9f80292fe2083a8b8f`](https://github.com/marcosbrandi/MusicHub/commit/e5740ac27346df6645d3dc9f80292fe2083a8b8f) passed exact-head GitHub Actions CI [run #51719439900](https://github.com/marcosbrandi/MusicHub/actions/runs/51719439900): Restore, Build and Test all succeeded.
+- Progress is recalculated as 5 Completed, 1 Partial and 21 Pending = 5.5 / 27 = 20.4%. Criterion 1.1 is Partial because the normalized request/result contracts are integrated, but the capability taxonomy remains in the open PR #4. Criterion 1.2 is Completed based on the integrated Release search slice and exact-SHA CI above.
+- PR #4 remains open and Draft; its provider registry implementation is not integrated and is not counted as Completed. No live provider, PostgreSQL persistence, local Docker/Aspire, Auth-Gateway production contract or production readiness is claimed.
+
+
+## PR #4 integration and post-merge validation — 2026-12-25
+
+- PR #4, [Provider Registry and application grants](https://github.com/marcosbrandi/MusicHub/pull/4), was explicitly authorized by the repository owner, marked ready for review and merged into `master` using a normal merge commit.
+- Merge commit: [`fb6bfdb0fa009855cebebf386c322161ebb3f6da`](https://github.com/marcosbrandi/MusicHub/commit/fb6bfdb0fa009855cebebf386c322161ebb3f6da). PR head: `e8381a41c665200ecaab81221ee621573b04298e`.
+- Exact-merge-SHA GitHub Actions CI [run #51794808712](https://github.com/marcosbrandi/MusicHub/actions/runs/51794808712) succeeded on the merge commit: Restore, Build and Test all passed.
+- The integrated scope includes the configuration-backed provider registry, provider capability taxonomy, application grants, fail-closed effective availability, executable Release adapter mapping, authenticated provider catalog endpoint, startup validation and regression/API tests.
+- Criteria 1.1, 2.1 and 2.2 are now Completed. The overall roadmap is 8 Completed, 0 Partial and 19 Pending = 8 / 27 = 29.6%; Phase 1 is 50.0% and Phase 2 is 50.0%.
+- PostgreSQL persistence, administrative CRUD/auditing, live provider adapters, production Auth-Gateway integration, local Docker/Aspire validation and production readiness remain pending and are not implied by this integration.
+- The cleanup workflow [run #51794921358](https://github.com/marcosbrandi/MusicHub/actions/runs/51794921358) completed successfully after exact-SHA post-merge CI; a subsequent branch search confirmed that `design/provider-registry-foundation` is absent.
+
+
+## PR #5 approved persistence design — 2026-12-24
+
+- The owner approved the logical ownership boundary between MusicHub's operational provider registry and Auth-Gateway's future credential/connection services, without assuming a shared provider identifier or unpublished Auth-Gateway contract.
+- The approved design requires composite foreign keys that prove each granted capability belongs to the provider referenced by its grant; explicit issuer + exact external application identity bindings; database-enforced append-only audit privileges with mutation/audit atomicity; and PostgreSQL as the single runtime source after a controlled, insert-only configuration bootstrap/cutover.
+- The design also specifies terminal grant revocation, subsequent-request consistency, restricted audit database roles and a fail-closed rollback strategy. See [Provider Registry persistence and administration design](architecture/provider-registry-persistence-admin.md).
+- The PR #5 branch now targets `master`; its former base branch was removed after PR #4's successful post-merge validation and automated cleanup. A normal two-parent reconciliation commit preserves the PR #5 work and the current PR #4/documentation baseline. PR #5 remains Draft and unmerged.
+- This is a documentation/design decision only. No PostgreSQL schema, migration, runtime repository, admin endpoint, Auth-Gateway change, live provider or production capability is implemented.

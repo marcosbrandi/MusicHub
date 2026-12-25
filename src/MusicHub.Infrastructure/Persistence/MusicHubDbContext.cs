@@ -28,6 +28,8 @@ public sealed class MusicHubDbContext(DbContextOptions<MusicHubDbContext> option
             entity.Property(x => x.IsEnabled).HasColumnName("is_enabled");
             entity.Property(x => x.CreatedAt).HasColumnName("created_at");
             entity.Property(x => x.UpdatedAt).HasColumnName("updated_at");
+            entity.Property(x => x.CreatedBy).HasColumnName("created_by").HasMaxLength(300).IsRequired();
+            entity.Property(x => x.UpdatedBy).HasColumnName("updated_by").HasMaxLength(300).IsRequired();
             entity.Property(x => x.Version).HasColumnName("version").IsConcurrencyToken();
             entity.HasIndex(x => x.ProviderKey).IsUnique();
         });
@@ -90,6 +92,8 @@ public sealed class MusicHubDbContext(DbContextOptions<MusicHubDbContext> option
             entity.Property(x => x.CreatedAt).HasColumnName("created_at");
             entity.Property(x => x.UpdatedAt).HasColumnName("updated_at");
             entity.Property(x => x.RevokedAt).HasColumnName("revoked_at");
+            entity.Property(x => x.CreatedBy).HasColumnName("created_by").HasMaxLength(300).IsRequired();
+            entity.Property(x => x.UpdatedBy).HasColumnName("updated_by").HasMaxLength(300).IsRequired();
             entity.Property(x => x.Version).HasColumnName("version").IsConcurrencyToken();
             entity.HasIndex(x => new { x.ConsumerApplicationId, x.ProviderDefinitionId })
                 .IsUnique()
