@@ -20,6 +20,22 @@ public interface IReleaseSearchProvider : IProviderCapabilityAdapter
         ReleaseProviderSearchRequest request, CancellationToken cancellationToken);
 }
 
+public static class ReleaseSearchProviderIndex
+{
+    public static IReadOnlyDictionary<string, IReleaseSearchProvider> Create(
+        IEnumerable<IProviderCapabilityAdapter> adapters)
+    {
+        var providers = new Dictionary<string, IReleaseSearchProvider>(StringComparer.OrdinalIgnoreCase);
+        foreach (var provider in adapters.OfType<IReleaseSearchProvider>())
+        {
+            if (!providers.TryAdd(provider.Provider.Key, provider))
+                throw new InvalidOperationException($"Duplicate release search adapter key: {provider.Provider.Key}.");
+        }
+
+        return providers;
+    }
+}
+
 public interface IConsumerProviderAccess
 {
     Task<IReadOnlySet<string>> GetEnabledProviderKeysAsync(
@@ -79,8 +95,7 @@ public sealed class SearchReleasesHandler(
         if (pageSize is < 1 or > MaximumPageSize)
             throw new InvalidDiscoveryRequestException("invalid_page_size", $"Page size must be between 1 and {MaximumPageSize}.");
 
-        var allProviders = adapters.OfType<IReleaseSearchProvider>()
-            .ToDictionary(provider => provider.Provider.Key, StringComparer.OrdinalIgnoreCase);
+        var allProviders = ReleaseSearchProviderIndex.Create(adapters);
         var grantedKeys = await access.GetEnabledProviderKeysAsync(consumerId, MusicHub.Application.Providers.ProviderCapabilities.ReleaseSearch, cancellationToken);
         var enabledKeys = new HashSet<string>(grantedKeys, StringComparer.OrdinalIgnoreCase);
         var effectiveKeys = enabledKeys.Where(allProviders.ContainsKey).Order(StringComparer.OrdinalIgnoreCase).ToArray();

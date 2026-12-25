@@ -124,6 +124,21 @@ public sealed class ConfiguredProviderRegistryTests
         Assert.Empty(otherAppProviders);
     }
 
+    [Fact]
+    public async Task RejectsDuplicateRuntimeAdapterKeysInsteadOfAdvertisingAmbiguousProvider()
+    {
+        var options = CreateOptions([ProviderCapabilities.ReleaseSearch], [ProviderCapabilities.ReleaseSearch]);
+        var capabilities = new HashSet<string>([ProviderCapabilities.ReleaseSearch], StringComparer.OrdinalIgnoreCase);
+        var registry = new ConfiguredProviderRegistry(new TestOptionsMonitor<ProviderRegistryOptions>(options),
+            [new TestReleaseSearchAdapter(new("catalog-a", "First"), capabilities),
+             new TestReleaseSearchAdapter(new("CATALOG-A", "Second"), capabilities)]);
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() =>
+            registry.GetAvailableProvidersAsync("app-one", CancellationToken.None));
+        await Assert.ThrowsAsync<InvalidOperationException>(() =>
+            registry.GetEnabledProviderKeysAsync("app-one", ProviderCapabilities.ReleaseSearch, CancellationToken.None));
+    }
+
     private static ProviderRegistryOptions CreateOptions(
         IReadOnlyList<string> providerCapabilities,
         IReadOnlyList<string> grantedCapabilities) =>

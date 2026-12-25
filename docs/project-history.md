@@ -39,12 +39,30 @@ This file records significant completed milestones and corrections. Routine comm
 - PR #3 remains open and Draft. The final consolidated head still requires exact-SHA Restore/Build/Test validation; no merge or progress credit is claimed.
 
 
+## 2026-12-25 — PR #4 branch synchronized with current master
+
+- The PR #4 branch `design/provider-registry-foundation` was 3 commits behind `master` after the v1.5.0 adoption documentation updates. It was synchronized using normal merge commit [`4b5cb14e22f0409b0ce7908eae29321c113862fe`](https://github.com/marcosbrandi/MusicHub/commit/4b5cb14e22f0409b0ce7908eae29321c113862fe), preserving the PR branch as first parent and current master `3782b643de0628f1326ef2e9d52c25244577ca42` as second parent. No rebase, force-push or master modification occurred.
+- The v1.5.0 shared-governance adoption record from master was preserved. PR #4 remains open and Draft.
+- Corrected the stale PR #3 proposal status: PR #3 is integrated at [`51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`](https://github.com/marcosbrandi/MusicHub/commit/51192e3e71f466cdd2a7fc416a1b7a1f87d3510f), with exact-merge-SHA CI [run #51645817177](https://github.com/marcosbrandi/MusicHub/actions/runs/51645817177) successful.
+- Roadmap progress is corrected to 5 Completed, 1 Partial and 21 Pending = 20.4%; only the integrated Release search criterion is counted Completed. The remaining capability taxonomy work is identified as Partial and linked to PR #4.
+
+
+## 2026-12-25 — Provider Registry foundation integrated
+
+- PR #4 ([Provider Registry and application grants](https://github.com/marcosbrandi/MusicHub/pull/4)) was authorized by the repository owner and merged into `master` at [`fb6bfdb0fa009855cebebf386c322161ebb3f6da`](https://github.com/marcosbrandi/MusicHub/commit/fb6bfdb0fa009855cebebf386c322161ebb3f6da).
+- Exact-merge-SHA GitHub Actions CI [run #51794808712](https://github.com/marcosbrandi/MusicHub/actions/runs/51794808712) succeeded: Restore, Build and Test.
+- Delivered configuration-backed provider definitions, capability taxonomy, per-consumer grants, executable adapter intersection, authenticated provider catalog, startup validation and regression/API tests.
+- The source branch cleanup workflow [run #51794921358](https://github.com/marcosbrandi/MusicHub/actions/runs/51794921358) completed successfully after exact-SHA validation; branch search confirmed `design/provider-registry-foundation` is absent.
+- Roadmap criteria 1.1, 2.1 and 2.2 are Completed. Overall progress is 8/27 (29.6%).
+- PostgreSQL persistence/admin CRUD, live provider adapters, production Auth-Gateway integration, Docker/Aspire validation and production readiness remain outside this delivered scope.
+
+
 ## 2026-12-24 — Provider Registry persistence logical model approved
 
 - The owner approved the logical ownership boundary between MusicHub's operational provider registry and Auth-Gateway's future credential/connection services, without assuming a shared provider identifier or unpublished Auth-Gateway contract.
 - The approved design requires composite foreign keys that prove each granted capability belongs to the provider referenced by its grant; explicit issuer + exact external application identity bindings; database-enforced append-only audit privileges with mutation/audit atomicity; and PostgreSQL as the single runtime source after a controlled, insert-only configuration bootstrap/cutover.
 - The design also specifies terminal grant revocation, subsequent-request consistency, restricted audit database roles and a fail-closed rollback strategy. See [Provider Registry persistence and administration design](architecture/provider-registry-persistence-admin.md).
-- PR #5's source branch was reconciled with the current PR #4 branch by merge commit [`d6659a173d35958c2775a3e16336be1e00a65ce6`](https://github.com/marcosbrandi/MusicHub/commit/d6659a173d35958c2775a3e16336be1e00a65ce6). Its parents preserve both the former PR #5 head and the current PR #4 head. PR #4 and PR #5 remain open Draft; no PR was merged into `master`.
+- PR #5's source branch was reconciled with the current `master`/PR #4 integration baseline by a normal two-parent merge commit. PR #4 is merged; PR #5 remains open Draft and unmerged.
 - This is a documentation/design decision only. No PostgreSQL schema, migration, runtime repository, admin endpoint, Auth-Gateway change, live provider or production capability was implemented.
 
 
