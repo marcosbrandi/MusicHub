@@ -87,3 +87,12 @@ This file records significant completed milestones and corrections. Routine comm
 - The reconciliation carries the latest README/roadmap/history/project-memory baseline into PR #5 while preserving the owner-approved persistence design.
 - Exact-head GitHub Actions CI [run #51795527229](https://github.com/marcosbrandi/MusicHub/actions/runs/51795527229) succeeded on `1c99cdf5e65426d796faede580495275e6be0958`: Restore, Build and Test.
 - PR #5 remains Draft and unmerged. No schema, migration, runtime persistence, admin API/UI or Auth-Gateway integration is delivered.
+
+
+## 2026-12-25 — PR #5 reconciled-head validation
+
+- PR #5's base is now `master`; the former PR #4 base branch was removed only after PR #4's exact-merge-SHA validation and authorized cleanup.
+- PR #5 branch reconciliation commit [`1c99cdf5e65426d796faede580495275e6be0958`](https://github.com/marcosbrandi/MusicHub/commit/1c99cdf5e65426d796faede580495275e6be0958) preserves the prior PR #5 head and the documentation reconciliation branch as separate parents.
+- The subsequent documentation/identity-binding alignment checkpoint `08fce7540961df0fb83c7c71151ab3bc32485e2d` passed exact-head CI [run #51795726255](https://github.com/marcosbrandi/MusicHub/actions/runs/51795726255): Restore, Build and Test.
+- The design now explicitly records active-only uniqueness for external identity bindings, matching the PR #6 EF model's partial index on `RevokedAt IS NULL` while retaining revoked history.
+- PR #5 remains Draft and unmerged; no database schema, migration, runtime persistence, admin API/UI or production capability is delivered.
