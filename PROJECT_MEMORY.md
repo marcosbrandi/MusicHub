@@ -3,7 +3,7 @@
 **Canonical repository:** https://github.com/marcosbrandi/MusicHub  
 **Default/canonical branch:** `master`  
 **Status:** Public repository; MIT-licensed; initial scaffold and documentation governance integrated; PR #23 post-merge GitHub Actions Restore/Build/Test passed; PR #24 is an open documentation follow-up; local Docker/Aspire validation pending  
-**Last reconciled:** 2026-12-24
+**Last reconciled:** 2026-12-25
 
 ## 1. Repository state
 
@@ -318,3 +318,15 @@ This section supersedes the earlier proposal-status statements for PRs #11 and #
 - Documentation commit and current PR #4 head: `8d286097262f85c71eb34350b5f311c9bd30bf9f`; exact-head GitHub Actions CI [run #125](https://github.com/marcosbrandi/MusicHub/actions/runs/51667451545) succeeded: Restore, Build and Test.
 - Current comparison against `master` `51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`: 41 commits ahead, 0 behind. PR #4 remains open and Draft; `master` was not modified.
 - No local Docker/Aspire, live-provider, production Auth-Gateway, database migration or production-readiness validation is claimed.
+
+
+## 2026-12-25 — Current governance and PR #4 branch handoff
+
+- Current shared governance baseline adopted by MusicHub: Repo-Governance v1.5.0, exact SHA `40defd73fb4fbb11e5aa0f53969fd5989dab745b`; adoption is recorded in `docs/governance/SHARED-GOVERNANCE.md` and validated on master.
+- Current master SHA: `3782b643de0628f1326ef2e9d52c25244577ca42`. This includes PR #27 v1.5.0 adoption, PR #28 adoption evidence reconciliation and PR #29 active-baseline synchronization.
+- PR #3 is integrated at `51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`; exact merge-SHA CI run #51645817177 succeeded. README and roadmap wording was corrected accordingly.
+- PR #4 remains open and Draft. Its branch `design/provider-registry-foundation` was synchronized with current master using merge commit `4b5cb14e22f0409b0ce7908eae29321c113862fe` (first parent previous PR #4 head `89ea2cdfc407e5761e7ca385048626f046b2c9bd`; second parent master `3782b643de0628f1326ef2e9d52c25244577ca42`). No rebase or force-push was used; master was not modified.
+- At this handoff, PR #4 head is `4b5cb14e22f0409b0ce7908eae29321c113862fe`; exact-head CI after documentation reconciliation is pending. Previous code/test CI run #125 succeeded on `8d286097262f85c71eb34350b5f311c9bd30bf9f`; it does not validate the new merge commit.
+- The roadmap is recalculated to 5 Completed, 1 Partial and 21 Pending = 5.5/27 = 20.4%. Criterion 1.2 (Release search slice) is Completed from PR #3 exact-SHA evidence. Criterion 1.1 is Partial: normalized request/result contracts are integrated, while capability taxonomy remains in PR #4. PR #4 registry work is not integrated and is not counted Completed.
+- No local Docker/Aspire, PostgreSQL migration/runtime persistence, live-provider adapter, production Auth-Gateway contract or production-readiness validation is claimed.
+- Next action: finish technical/readiness review of PR #4, run CI on its updated exact head, and keep it open/Draft until a separate owner readiness decision. Do not merge or delete its source branch without the required authorization and validated lifecycle.
