@@ -330,3 +330,15 @@ This section supersedes the earlier proposal-status statements for PRs #11 and #
 - The roadmap is recalculated to 5 Completed, 1 Partial and 21 Pending = 5.5/27 = 20.4%. Criterion 1.2 (Release search slice) is Completed from PR #3 exact-SHA evidence. Criterion 1.1 is Partial: normalized request/result contracts are integrated, while capability taxonomy remains in PR #4. PR #4 registry work is not integrated and is not counted Completed.
 - No local Docker/Aspire, PostgreSQL migration/runtime persistence, live-provider adapter, production Auth-Gateway contract or production-readiness validation is claimed.
 - Next action: finish technical/readiness review of PR #4, record any remaining findings, and keep it open/Draft until a separate owner readiness decision. Do not merge or delete its source branch without the required authorization and validated lifecycle.
+
+
+## 2026-12-25 — PR #4 Provider Registry integration
+
+- PR #4 was explicitly authorized by the repository owner, marked ready and merged into `master` at exact merge commit `fb6bfdb0fa009855cebebf386c322161ebb3f6da`; PR head was `e8381a41c665200ecaab81221ee621573b04298e`.
+- Exact-merge-SHA GitHub Actions CI run [#51794808712](https://github.com/marcosbrandi/MusicHub/actions/runs/51794808712) succeeded on the merge commit: Restore, Build and Test all passed.
+- Integrated: configuration-backed Provider Registry; capability taxonomy; application-level per-consumer grants; fail-closed effective availability; executable Release adapter intersection; authenticated `GET /api/v1/providers`; startup validation; duplicate runtime adapter key rejection; regression and API tests.
+- PR #4 is closed/merged. The cleanup automation was triggered as workflow run [#51794921358](https://github.com/marcosbrandi/MusicHub/actions/runs/51794921358); source-branch deletion must be verified from that run and a subsequent branch lookup, not assumed from merge or CI success alone.
+- Roadmap criteria 1.1, 2.1 and 2.2 are Completed. Progress is 8 Completed, 0 Partial and 19 Pending = 29.6%.
+- Remaining: PostgreSQL persistence, registry administration/auditing, live provider adapters, production Auth-Gateway contract, local Docker/Aspire validation and production readiness.
+- The PR #4 source branch is `design/provider-registry-foundation`; do not delete manually while the authorized cleanup automation is running. Verify its final outcome.
+- Next queued gate: review PR #5's persistent registry administration design before treating stacked PR #6 as eligible for integration.
