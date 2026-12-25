@@ -45,3 +45,13 @@ This file records significant completed milestones and corrections. Routine comm
 - The v1.5.0 shared-governance adoption record from master was preserved. PR #4 remains open and Draft.
 - Corrected the stale PR #3 proposal status: PR #3 is integrated at [`51192e3e71f466cdd2a7fc416a1b7a1f87d3510f`](https://github.com/marcosbrandi/MusicHub/commit/51192e3e71f466cdd2a7fc416a1b7a1f87d3510f), with exact-merge-SHA CI [run #51645817177](https://github.com/marcosbrandi/MusicHub/actions/runs/51645817177) successful.
 - Roadmap progress is corrected to 5 Completed, 1 Partial and 21 Pending = 20.4%; only the integrated Release search criterion is counted Completed. The remaining capability taxonomy work is identified as Partial and linked to PR #4.
+
+
+## 2026-12-25 — Provider Registry foundation integrated
+
+- PR #4 ([Provider Registry and application grants](https://github.com/marcosbrandi/MusicHub/pull/4)) was authorized by the repository owner and merged into `master` at [`fb6bfdb0fa009855cebebf386c322161ebb3f6da`](https://github.com/marcosbrandi/MusicHub/commit/fb6bfdb0fa009855cebebf386c322161ebb3f6da).
+- Exact-merge-SHA GitHub Actions CI [run #51794808712](https://github.com/marcosbrandi/MusicHub/actions/runs/51794808712) succeeded: Restore, Build and Test.
+- Delivered configuration-backed provider definitions, capability taxonomy, per-consumer grants, executable adapter intersection, authenticated provider catalog, startup validation and regression/API tests.
+- The source branch cleanup workflow was triggered as [run #51794921358](https://github.com/marcosbrandi/MusicHub/actions/runs/51794921358); deletion remains subject to its exact-SHA and source-branch checks.
+- Roadmap criteria 1.1, 2.1 and 2.2 are Completed. Overall progress is 8/27 (29.6%).
+- PostgreSQL persistence/admin CRUD, live provider adapters, production Auth-Gateway integration, Docker/Aspire validation and production readiness remain outside this delivered scope.
