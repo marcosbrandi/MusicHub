@@ -8,6 +8,18 @@ namespace MusicHub.Application.Tests;
 public sealed class ReleaseSearchTests
 {
     [Fact]
+    public void RejectsDuplicateReleaseAdapterKeysIgnoringCase()
+    {
+        var first = new FakeProvider(new("catalog", "First"));
+        var second = new FakeProvider(new("CATALOG", "Second"));
+
+        var error = Assert.Throws<InvalidOperationException>(() =>
+            ReleaseSearchProviderIndex.Create([first, second]));
+
+        Assert.Contains("Duplicate release search adapter key", error.Message);
+    }
+
+    [Fact]
     public async Task ReturnsEmptyResultsWhenConsumerHasNoEligibleProviders()
     {
         var handler = CreateHandler([], []);
