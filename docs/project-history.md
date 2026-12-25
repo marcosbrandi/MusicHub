@@ -78,3 +78,12 @@ This file records significant completed milestones and corrections. Routine comm
 - The owner approved correction of a uniqueness contradiction in the PR #5 logical model: terminally revoked grants remain as history, but must not block a later newly approved grant for the same consumer application and provider.
 - The design now requires a partial unique index on `(ConsumerApplicationId, ProviderDefinitionId)` for non-revoked grants (`Enabled` or `Disabled`). This permits multiple historical revoked grants while allowing at most one current grant for each pair.
 - The same invariant is required in the EF Core model in Draft PR #6. No migration, database schema or runtime grant command is implemented by this design correction.
+
+
+## 2026-12-25 — PR #5 branch reconciled with integrated Provider Registry
+
+- After PR #4 merged into `master` at `fb6bfdb0fa009855cebebf386c322161ebb3f6da`, PR #5 was retargeted from the deleted PR #4 source branch to `master`.
+- Normal two-parent reconciliation commit: [`1c99cdf5e65426d796faede580495275e6be0958`](https://github.com/marcosbrandi/MusicHub/commit/1c99cdf5e65426d796faede580495275e6be0958), first parent prior PR #5 head `cb835c528810dff8eaa1b7117d4eb59055abf3a2`, second parent documentation reconciliation head `c20074c073c4064e533420a528990fd02fbb1952). No rebase or force-push was used.
+- The reconciliation carries the latest README/roadmap/history/project-memory baseline into PR #5 while preserving the owner-approved persistence design.
+- Exact-head GitHub Actions CI [run #51795527229](https://github.com/marcosbrandi/MusicHub/actions/runs/51795527229) succeeded on `1c99cdf5e65426d796faede580495275e6be0958`: Restore, Build and Test.
+- PR #5 remains Draft and unmerged. No schema, migration, runtime persistence, admin API/UI or Auth-Gateway integration is delivered.
