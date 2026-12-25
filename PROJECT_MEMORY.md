@@ -366,3 +366,14 @@ The PR #5 logical design and PR #6 EF Core model must enforce at most one non-re
 - No changes were made to Auth-Gateway or AI-Gateway. No PostgreSQL migration, live provider, local Docker/Aspire, production authentication or production readiness is claimed.
 
 
+
+
+## 2026-12-25 — PR #5 base and branch reconciliation after PR #4 merge
+
+- PR #4 is integrated at `fb6bfdb0fa009855cebebf386c322161ebb3f6da`; its source branch was removed by the authorized cleanup workflow after exact-SHA CI.
+- PR #5 was retargeted to `master` because its former base branch `design/provider-registry-foundation` was removed after merge. The PR remains Draft.
+- Normal two-parent reconciliation commit: `1c99cdf5e65426d796faede580495275e6be0958`; first parent prior PR #5 head `cb835c528810dff8eaa1b7117d4eb59055abf3a2`, second parent documentation reconciliation head `c20074c073c4064e533420a528990fd02fbb1952`. No rebase or force-push.
+- Exact-head GitHub Actions CI [run #51795527229](https://github.com/marcosbrandi/MusicHub/actions/runs/51795527229) succeeded on the reconciled head: Restore, Build and Test.
+- PR #5 now compares 28 commits ahead and 0 behind `master`; GitHub reports it mergeable. Its owner-approved logical model remains documentation-only.
+- The identity-binding model uses active-only uniqueness for `(IssuerAuthority, ExternalApplicationIdentifier)` filtered to `RevokedAt IS NULL`, retaining revoked history and permitting a replacement only after revocation. This matches the existing EF model mapping in Draft PR #6; migrations and live PostgreSQL constraint tests remain unimplemented.
+- PR #6 remains Draft and based on PR #5; its branch needs a separate reconciliation/re-review after the PR #5 design gate.
