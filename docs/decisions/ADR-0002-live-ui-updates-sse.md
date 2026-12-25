@@ -3,7 +3,7 @@
 - Status: Accepted
 - Date: 2026-12-25
 - Scope: MusicHub Web/Blazor UI and future server-to-browser live updates
-- Decision source: Ecosystem-wide owner decision recorded in [Rockpedia ADR-006](https://github.com/marcosbrandi/Rockpedia/blob/feat/dashboard-outbox-operations/docs/decisions/ADR-006-live-ui-updates-sse.md)
+- Decision source: Ecosystem-wide owner decision recorded in [Rockpedia ADR-006](https://github.com/marcosbrandi/Rockpedia/blob/517d04823e95cb273717c06bc1007176239eee6d/docs/decisions/ADR-006-live-ui-updates-sse.md)
 
 ## Context
 
