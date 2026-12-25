@@ -2,7 +2,7 @@
 
 **Status:** Owner-approved logical model; documentation-only proposal. No persistence schema, migration, administrative endpoint, authorization integration or UI is implemented.  
 **Date:** 2026-12-24  
-**Depends on:** PR #3 is merged into `master`; Draft PR #4 provides the configuration-backed Provider Registry foundation.
+**Depends on:** PR #3 and PR #4 are merged into `master`; PR #4 provides the integrated configuration-backed Provider Registry foundation.
 
 ## 1. Goals and non-goals
 
@@ -97,7 +97,7 @@ Model trusted external application identities as an explicit child/association:
 - Exact external application/client identifier as established by the reviewed identity contract.
 - Creation metadata and revocation lifecycle (including nullable `RevokedAt`).
 
-Allow multiple active bindings for one MusicHub consumer application when the approved integration requires them. Enforce uniqueness of the exact `(IssuerAuthority, ExternalApplicationIdentifier)` pair so one external identity cannot resolve ambiguously to multiple MusicHub applications. Revocation is terminal for a binding; a replacement binding is created when an identity must be re-established.
+Allow multiple active bindings for one MusicHub consumer application when the approved integration requires them. Enforce uniqueness of the exact `(IssuerAuthority, ExternalApplicationIdentifier)` pair among active bindings with a partial unique index filtered to `RevokedAt IS NULL`, so one active external identity cannot resolve ambiguously to multiple MusicHub applications. Retain revoked bindings as history; revocation is terminal, and a replacement binding may be created only after the previous binding has been revoked.
 
 The exact issuer representation, normalization/canonicalization rules, external identifier semantics, claim names, audience and token validation remain unresolved until a versioned Auth-Gateway contract is reviewed. Store and compare the values according to that contract; do not invent case folding, URI normalization or claim extraction rules in advance.
 
@@ -247,4 +247,4 @@ Until the PostgreSQL implementation and cutover are explicitly delivered, PR #4'
 6. Implement typed Client contracts and the JavaScript-free MudBlazor administration UI.
 7. Validate migrations, concurrency, audit atomicity, access isolation, revocation consistency and CI; later perform Docker/Aspire integration validation.
 
-Until these gates are satisfied, PR #4's configuration-backed foundation remains the only implemented Provider Registry source, with empty defaults and closed-by-default consumer authentication. PR #5 is a design proposal; PR #6 is not approved for merge or production use by this logical-model approval.
+Until these gates are satisfied, PR #4's configuration-backed foundation remains the only implemented Provider Registry source, with empty defaults and closed-by-default consumer authentication. PR #4 is integrated into `master`; PR #5 remains a Draft design proposal, and PR #6 is not approved for merge or production use by this logical-model approval.
