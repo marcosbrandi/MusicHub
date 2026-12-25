@@ -57,7 +57,7 @@ The following are not delivered capabilities: complete Discovery API workflows, 
 - OpenAPI
 - No JavaScript unless a genuine Blazor/.NET limitation requires an explicitly justified exception
 
-The canonical/default branch is `master`; repository implementation and architecture decisions remain owned by MusicHub.
+The canonical/default branch is `master`; repository implementation and architecture decisions remain owned by MusicHub. For future one-way server-to-browser live updates, SSE is the exclusive approved transport; commands and authoritative reads remain on HTTP. This does not imply an SSE endpoint is currently implemented. See [ADR-0002](docs/decisions/ADR-0002-live-ui-updates-sse.md).
 
 ### Auth-Gateway
 
