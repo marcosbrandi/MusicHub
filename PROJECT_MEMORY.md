@@ -330,3 +330,12 @@ This section supersedes the earlier proposal-status statements for PRs #11 and #
 - The roadmap is recalculated to 5 Completed, 1 Partial and 21 Pending = 5.5/27 = 20.4%. Criterion 1.2 (Release search slice) is Completed from PR #3 exact-SHA evidence. Criterion 1.1 is Partial: normalized request/result contracts are integrated, while capability taxonomy remains in PR #4. PR #4 registry work is not integrated and is not counted Completed.
 - No local Docker/Aspire, PostgreSQL migration/runtime persistence, live-provider adapter, production Auth-Gateway contract or production-readiness validation is claimed.
 - Next action: finish technical/readiness review of PR #4, record any remaining findings, and keep it open/Draft until a separate owner readiness decision. Do not merge or delete its source branch without the required authorization and validated lifecycle.
+
+
+## Ecosystem SSE-only architecture adoption — documentation branch (2026-12-25)
+
+- Branch: `docs/adopt-sse-only-architecture-2026-12-25`, based on `master` at `fb6bfdb0fa009855cebebf386c322161ebb3f6da`; proposed work is not integrated.
+- Added accepted project ADR-0002 adopting SSE as the exclusive transport for future one-way server-to-browser live updates. HTTP remains authoritative for commands and reads.
+- The decision is feature-driven: the current scaffold does not gain an SSE endpoint merely because the architecture is adopted. Provider credentials, secret configuration and authoritative catalog records must not be sent as event payloads.
+- Default-branch code search for `SignalR` returned no matches at the recorded base SHA. No SignalR migration or runtime live-update implementation is claimed.
+- README and decision index link to ADR-0002. No roadmap percentage changed; no runtime code changed.
