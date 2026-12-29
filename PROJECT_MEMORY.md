@@ -339,3 +339,11 @@ This section supersedes the earlier proposal-status statements for PRs #11 and #
 - The decision is feature-driven: the current scaffold does not gain an SSE endpoint merely because the architecture is adopted. Provider credentials, secret configuration and authoritative catalog records must not be sent as event payloads.
 - Default-branch code search for `SignalR` returned no matches at the recorded base SHA. No SignalR migration or runtime live-update implementation is claimed.
 - README and decision index link to ADR-0002. No roadmap percentage changed; no runtime code changed.
+
+
+## Validated merged-branch cleanup harmonization — 2026-12-29
+
+- Proposed on branch `automation/validated-branch-cleanup-2026-12-29`; this work is not integrated until its pull request is merged.
+- The cleanup workflow now supports immediate post-merge validation, scheduled backfill of successful exact-SHA push validations, and controlled manual verification by validation run ID (manual mode defaults to dry-run).
+- Deletion is limited to one confirmed merged same-repository PR for the exact validated merge SHA. Open-PR heads, protected/retained branches, and source branches whose current head differs from the merged PR head are preserved.
+- No branch was deleted by this change. The workflow change itself requires review and exact-SHA CI before merge.
